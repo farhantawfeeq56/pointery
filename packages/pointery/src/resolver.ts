@@ -7,6 +7,11 @@ const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9\s-]/g, " ").replac
 /** Minimum entry score to count as a match - filters single-word overlap noise. */
 const MIN_ENTRY_SCORE = 3;
 
+/** Filler words: they appear in purpose clauses and say nothing about intent. */
+const STOPWORDS = new Set(
+  "the and for are was can you your how what where who why when which this that with from into out our its get got want need please show find take let now one all any some looking today right there here have has about just".split(" "),
+);
+
 const score = (q: string, keywords: string[]) => {
   const query = norm(q);
   let best = 0;
@@ -17,10 +22,10 @@ const score = (q: string, keywords: string[]) => {
     if (query.includes(key) || key.includes(query)) best = Math.max(best, 10 + key.length);
   }
   // word overlap fallback
-  const words = query.split(/\s+/);
+  const words = query.split(/\s+/).filter((w) => w.length > 2 && !STOPWORDS.has(w));
   for (const k of keywords) {
     const key = norm(k);
-    const hit = words.filter((w) => w.length > 2 && key.includes(w)).length;
+    const hit = words.filter((w) => key.includes(w)).length;
     if (hit > 0) best = Math.max(best, hit);
   }
   return best;
@@ -31,7 +36,8 @@ const entryTerms = (e: PointeryEntry) => [e.id.replace(/-/g, " "), e.label, e.fo
 const entryScore = (q: string, e: PointeryEntry, page?: string) => {
   const s = score(q, entryTerms(e));
   // Same-page boost: when the user is already there, prefer nearby anchors.
-  return s > 0 && page && e.page === page ? s + 2 : s;
+  // Only real matches get it, so one shared word can't be boosted over the threshold.
+  return s >= MIN_ENTRY_SCORE && page && e.page === page ? s + 2 : s;
 };
 const flowScore = (q: string, f: PointeryFlow) =>
   score(q, [f.title, f.id.replace(/-/g, " "), ...(f.aliases ?? [])]);
@@ -59,10 +65,9 @@ export function splitClauses(query: string, max = 4): string[] {
 }
 
 /**
- * Rank the map for a query and return only the top candidates.
- * The LLM gets this slice - never the whole file - and writes the wording.
- * Clause-aware: each "and/then" clause contributes, unioned, so combo
- * queries don't drown the second intent.
+ * Rank the map for a query and return only the top candidates, never more
+ * than the budget. Clause-aware: each "and/then" clause takes turns, so a
+ * combo query doesn't drown its second intent.
  */
 export function retrieveCandidates(
   query: string,
@@ -73,19 +78,22 @@ export function retrieveCandidates(
   const { entries: nE = 8, flows: nF = 3, actions: nA = 3, page } = opts;
   if (!q) return { entries: [], flows: [], actions: [] } as Pick<PointeryContext, "entries" | "flows" | "actions">;
   const clauses = splitClauses(query);
-  const multi = clauses.length > 1;
   // Candidates favor recall (>0) - the LLM reranks. Direct resolve below uses MIN_ENTRY_SCORE.
-  const rankBy = <T>(items: T[], sc: (clause: string, item: T) => number, n: number) => {
-    const best = new Map<T, number>();
-    for (const c of clauses) {
-      for (const item of items) {
-        const s = sc(c, item);
-        if (s > 0) best.set(item, Math.max(best.get(item) ?? 0, s));
-      }
+  const rankBy = <T>(items: T[], sc: (clause: string, item: T) => number, n: number, near?: (item: T) => boolean) => {
+    const queues = clauses.map((c) =>
+      items
+        .map((item) => ({ item, s: sc(c, item) }))
+        .filter((x) => x.s > 0)
+        .sort((a, b) => b.s - a.s || Number(near?.(b.item) ?? 0) - Number(near?.(a.item) ?? 0))
+        .map((x) => x.item),
+    );
+    const picked = new Set<T>();
+    for (let i = 0; picked.size < n && queues.some((list) => i < list.length); i++) {
+      for (const list of queues) if (i < list.length && picked.size < n) picked.add(list[i]);
     }
-    return [...best.entries()].sort((a, b) => b[1] - a[1]).slice(0, multi ? n + 4 : n).map(([item]) => item);
+    return [...picked];
   };
-  const rankEntries = rankBy(context.entries ?? [], (c, e) => entryScore(c, e as PointeryEntry, page), nE);
+  const rankEntries = rankBy(context.entries ?? [], (c, e) => entryScore(c, e as PointeryEntry, page), nE, (e) => e.page === page);
   const rankFlows = rankBy(context.flows ?? [], (c, f) => flowScore(c, f as PointeryFlow), nF);
   const rankActions = rankBy(context.actions ?? [], (c, a) => actionScore(c, a as Action, context.entries ?? []), nA);
   return { entries: rankEntries, flows: rankFlows, actions: rankActions };

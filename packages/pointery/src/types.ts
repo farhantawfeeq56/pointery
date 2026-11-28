@@ -218,7 +218,7 @@ export type AskHandlerOptions = {
   llm?: PointeryLLMAdapter;
   /** When set, other actions are dropped server-side, keeping spot/go/guide. UI defaults to [] (blocked). */
   allowActions?: string[];
-  /** Cap the candidates slice forwarded to the LLM (defaults 8/3/3). */
+  /** Cap what is described to the LLM (defaults 5/2/2, combo queries 8/3/3). Other entries are listed by name only. */
   retrieve?: { entries?: number; flows?: number; actions?: number };
   /** Query/plan caps (defaults 200 chars / 4 steps). */
   limits?: { queryMax?: number; planMax?: number };

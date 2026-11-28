@@ -645,3 +645,13 @@ Launcher-variant discoverability: prompt first-run + init message (options 2+3).
 - `init` success message: new `Launcher shapes: closed.variant = fab (circle, default) | pill | tab | helper | ghost (hint only).` line after the snippet.
 - Drive-by: two one-phrase prompt drifts fixed (config-errors dash, model-id examples) so the shipped prompt is byte-identical to root again (excluding the intentional root-only trailing docs).
 - Verified: `node --check` bin, shipped-prompt identical, `lint` clean.
+
+## Pass 89 (16-llm-context, 2026-11-28)
+Cheaper-per-item, wider-coverage model context (#16). Kit change.
+
+- `resolver.ts` - filler words no longer count as matches; the same-page boost applies only to real matches, so one shared word can't skip the model ("what is the weather today" used to pulse Dashboard). `retrieveCandidates` never exceeds its budget (combos took +4) and clauses take turns.
+- `server.ts` - compact `|` lines instead of JSON; matched entries described, other entries named only (max 40); actions still offered only when matched; a spot's `go` now comes from the map.
+- Demo + starter config drop `brain.retrieve` (8/3/3 overrode the 5/2/2 single-query default). Setting it still works.
+- `npm run golden` (`-- --live` uses `.env.local`): 20 queries. Right anchor available 9/19 -> 18/18; live (z-ai/glm-5.3-flash, 3 runs) 30/60 -> 59/60.
+- Cost went up: avg prompt per call 162 -> 204 tokens (o200k), and more asks reach the model (33 -> 42 of 60) because wrong local hits are gone. Combo prompts 243 -> 237.
+- Full prompts did shrink: wordy demo question 409 -> 298; synthetic 40-entry map 542 -> 463 (one question), 1016 -> 543 (two-part).

@@ -112,6 +112,7 @@
       "properties": {
         "retrieve": {
           "type": "object",
+          "description": "Cap what is described to the model. Defaults 5/2/2, combo queries 8/3/3. Other entries are listed by name only.",
           "properties": {
             "entries": { "type": "number" },
             "flows": { "type": "number" },

@@ -46,11 +46,6 @@
   "paletteWidth": 560,
   "overlayBlur": 2,
   "brain": {
-    "retrieve": {
-      "entries": 8,
-      "flows": 3,
-      "actions": 3
-    },
     "limits": {
       "queryMax": 200,
       "planMax": 4

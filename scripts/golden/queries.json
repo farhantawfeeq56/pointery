@@ -1,0 +1,22 @@
+[
+  { "kind": "where", "query": "where is export?", "page": "/demo", "expect": { "spot": "export-button" } },
+  { "kind": "where", "query": "show me the pipeline table", "page": "/demo", "expect": { "spot": "pipeline-table" } },
+  { "kind": "how", "query": "how do I invite a teammate?", "page": "/demo", "expect": { "flow": "invite-teammate" } },
+  { "kind": "how", "query": "walk me through closing a deal", "page": "/demo/pipeline", "expect": { "flow": "close-deal" } },
+  { "kind": "act", "query": "mark deal as won", "page": "/demo/pipeline", "expect": { "action": "mark-won" } },
+  { "kind": "act", "query": "export the pipeline csv", "page": "/demo/pipeline", "expect": { "action": "export-pipeline", "spot": "export-button", "flow": "export-pipeline" } },
+  { "kind": "row", "query": "I'm looking for the Acme opportunity", "page": "/demo/pipeline", "expect": { "spot": "pipeline-table", "filter": "acme" } },
+  { "kind": "row", "query": "can you highlight Globex", "page": "/demo/pipeline", "expect": { "spot": "pipeline-table", "filter": "globex" } },
+  { "kind": "row", "query": "how big is the Initech one", "page": "/demo/pipeline", "expect": { "spot": "pipeline-table", "filter": "initech" } },
+  { "kind": "combo", "query": "add a new opportunity and then download the spreadsheet", "page": "/demo", "expect": { "plan": ["add-deal-button", "export-button"] } },
+  { "kind": "combo", "query": "email my colleague an invitation and then look someone up", "page": "/demo", "expect": { "plan": ["invite-button", "search-contacts"] } },
+  { "kind": "paraphrase", "query": "add a colleague", "page": "/demo", "expect": { "spot": "invite-button", "flow": "invite-teammate", "action": "invite-teammate" } },
+  { "kind": "paraphrase", "query": "get my data into a spreadsheet", "page": "/demo", "expect": { "spot": "export-button", "flow": "export-pipeline", "action": "export-pipeline" } },
+  { "kind": "paraphrase", "query": "how much money is in play right now", "page": "/demo/contacts", "expect": { "spot": "pipeline-value" } },
+  { "kind": "paraphrase", "query": "change my workspace configuration", "page": "/demo", "expect": { "spot": "nav-settings" } },
+  { "kind": "paraphrase", "query": "I want to log a fresh sales lead", "page": "/demo", "expect": { "spot": "add-deal-button" } },
+  { "kind": "paraphrase", "query": "find a person by name", "page": "/demo", "expect": { "spot": "search-contacts" } },
+  { "kind": "paraphrase", "query": "who can I reach out to", "page": "/demo", "expect": { "spot": "nav-contacts" } },
+  { "kind": "miss", "query": "what is the weather today", "page": "/demo", "expect": {} },
+  { "kind": "miss", "query": "reset my password", "page": "/demo", "expect": {} }
+]
