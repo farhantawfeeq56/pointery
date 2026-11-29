@@ -687,3 +687,8 @@ New concept for /animations/1: full rounded square arrives, a vertex escapes and
 
 - Scene: square path with top-right corner left out + separate corner piece overlapping the gap (seamless whole square at rest). Shared phase 2 for all variants: anticipation dip, jerk up with overshoot/rotate, hover float (delay), gravity drop arcing to center, squash-fade as Figtree "Pointery" crossfades in below. End state = open square + wordmark.
 - 5 phase-1 entrance variants: 1 draw-on, 2 wipe, 3 rise, 4 radar (conic @property mask, fades where unsupported), 5 stamp. Keys 1-5 + click replay; reduced-motion shows whole square + wordmark.
+
+## Pass 90f (animation-local, 2026-11-29)
+Vertex now becomes a dot before the wordmark (was direct squash-fade).
+
+- Shared phase 2: escape → hover → piece condenses (scale 0.15 + fade) as a dot pops in at the hover point → dot beats, drops with acceleration to text center, landing squash, horizontal stretch-fade as "Pointery" crossfades in. Timeline 5.2s → 5.6s.

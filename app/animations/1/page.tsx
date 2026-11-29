@@ -36,6 +36,7 @@ function Scene({ variant }: { variant: Variant }) {
         <g className="piece">
           <path d={CORNER_D} pathLength={variant === 1 ? 1 : undefined} />
         </g>
+        <circle className="dot" cx="125" cy="31" r="7" fill="#235789" stroke="none" />
         <text className="word" x="100" y="232" textAnchor="middle" stroke="none">
           Pointery
         </text>
@@ -75,25 +76,31 @@ export default function LogoAnimationPage() {
         .anim-scene svg { overflow: visible; }
 
         /* shared phase 2: vertex escapes up with a jerk, hovers, drops, becomes the wordmark */
-        .piece { transform-box: fill-box; transform-origin: center; animation: anim-escape 5.2s ease-out both; }
+        .piece { transform-box: fill-box; transform-origin: center; animation: anim-escape 5.6s ease-out both; }
         @keyframes anim-escape {
-          0%, 23% { transform: translate(0, 0); opacity: 1; }
-          25% { transform: translate(0, 4px); opacity: 1; }
-          31% { transform: translate(6px, -50px) rotate(8deg); opacity: 1; }
-          35%, 45% { transform: translate(0, -42px); opacity: 1; }
-          55% { transform: translate(0, -46px); opacity: 1; }
-          61% { transform: translate(-14px, 20px); opacity: 1; }
-          66% { transform: translate(-25px, 144px); opacity: 1; }
-          71%, 100% { transform: translate(-25px, 144px) scale(1.7, 0.35); opacity: 0; }
+          0%, 20% { transform: translate(0, 0); opacity: 1; }
+          22% { transform: translate(0, 4px); opacity: 1; }
+          27% { transform: translate(6px, -50px) rotate(8deg); opacity: 1; }
+          31%, 40% { transform: translate(0, -42px); opacity: 1; }
+          47%, 100% { transform: translate(0, -42px) scale(0.15); opacity: 0; }
+        }
+        .dot { transform-box: fill-box; transform-origin: center; opacity: 0; animation: anim-dot 5.6s ease-out both; }
+        @keyframes anim-dot {
+          0%, 43% { transform: translate(0, 0) scale(0); opacity: 0; }
+          48%, 54% { transform: translate(0, 0) scale(1); opacity: 1; }
+          60% { transform: translate(-14px, 70px) scale(1); opacity: 1; }
+          65% { transform: translate(-25px, 188px) scale(1); opacity: 1; }
+          67% { transform: translate(-25px, 188px) scale(1.35, 0.65); opacity: 1; }
+          74%, 100% { transform: translate(-25px, 188px) scale(3.4, 0.4); opacity: 0; }
         }
         .word {
           font-family: "Figtree", ui-sans-serif, system-ui, sans-serif;
           font-size: 36px; font-weight: 700; letter-spacing: -0.01em; fill: #020100;
-          opacity: 0; animation: anim-become 5.2s ease-out both;
+          opacity: 0; animation: anim-become 5.6s ease-out both;
         }
         @keyframes anim-become {
-          0%, 68% { opacity: 0; transform: translateY(16px); }
-          78%, 100% { opacity: 1; transform: none; }
+          0%, 66% { opacity: 0; transform: translateY(16px); }
+          76%, 100% { opacity: 1; transform: none; }
         }
 
         /* phase 1 variants: how the full square comes in (first ~1.2s) */
