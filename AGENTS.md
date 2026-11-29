@@ -76,7 +76,7 @@ Rules for that code:
 - The harness uses the workspace copy of `pointery`, not the registry one.
 - Subpath imports (`pointery/server`, `pointery/resolver`, `pointery/validate`) work without Next. The root import needs it.
 - Keep relative imports in the package `.js`-suffixed, so Node ESM resolves them.
-- `POINTERY_PROMPT.md` is also embedded in the CLI as `STARTER_PROMPT`. There is no sync script for it, so change both.
+- `POINTERY_PROMPT.md` is also embedded in the CLI as `STARTER_PROMPT`. Change both: `npm test` fails when they differ.
 - `npx pointery init --check` runs `init` first, so it writes any missing starter files before checking.
 - The LLM is set with `POINTERY_LLM_URL`, `POINTERY_LLM_KEY` and `POINTERY_LLM_MODEL` in `.env.local` (the model defaults to `gpt-4o-mini` on api.openai.com). Without them `/api/ask` returns 503 `LLM_NOT_CONFIGURED`.
 - Any route that writes to disk, including ones `init` scaffolds into a user's app, must require authentication or be disabled in production. The admin `PUT` routes refuse in production unconditionally (dev-only, no env-flag bypass) and have no login of their own.
@@ -149,6 +149,7 @@ npm install
 npm run dev      # dev server
 npm run build    # production build, includes type checking
 npm run lint     # ESLint
+npm test         # build the package, then run test/*.test.mjs
 npx next typegen && npx tsc --noEmit   # type check without a full build
 ```
 
@@ -162,7 +163,7 @@ npm run kit:build           # build the package to packages/pointery/dist
 
 Run `next typegen` before a bare `tsc`: global route types such as `LayoutProps<"/">` are generated, so `tsc` alone fails on a fresh clone.
 
-There is no test framework yet. Before calling a change done, run `npm run lint` and `npm run build`, and check UI changes in a browser. `.github/workflows/ci.yml` runs lint, the package build and the app build on every PR to `main`.
+Tests use Node's built-in runner (`node:test`) and live in `test/` at the repo root, outside `packages/pointery`, so adding a test doesn't trigger a release. They import the built package from `packages/pointery/dist`. Before calling a change done, run `npm test`, `npm run lint` and `npm run build`, and check UI changes in a browser. `.github/workflows/ci.yml` runs lint, the package build, the tests and the app build on every PR to `main`.
 
 ## Next.js setup in this repo
 

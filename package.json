@@ -11,7 +11,8 @@
     "start": "next start",
     "lint": "eslint",
     "golden": "node scripts/golden/run.mjs",
-    "kit:build": "npm run build -w pointery"
+    "kit:build": "npm run build -w pointery",
+    "test": "npm run kit:build && node --test test/*.test.mjs"
   },
   "dependencies": {
     "next": "16.4.6",

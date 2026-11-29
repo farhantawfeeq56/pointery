@@ -36,5 +36,8 @@ jobs:
       - name: Build package
         run: npm run build -w pointery
 
+      - name: Test
+        run: node --test test/*.test.mjs
+
       - name: Build app
         run: npm run build
