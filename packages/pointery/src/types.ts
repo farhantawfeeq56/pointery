@@ -157,7 +157,7 @@ export type PointeryLabels = {
 };
 
 export type PointeryProps = {
-  trigger?: string; // any "+"-joined combo, e.g. "shift+a" (default) or "ctrl+shift+p" - ctrl/cmd treated the same, plus cmd/ctrl+k always on
+  trigger?: string; // any "+"-joined combo, e.g. "shift+a" (default) or "ctrl+shift+p" - ctrl/cmd treated the same
   theme?: PointeryTheme;
   /** Extra `--pointery-*` overrides (keys may include the prefix or not). */
   cssVars?: Record<string, string>;

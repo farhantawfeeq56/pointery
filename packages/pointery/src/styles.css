@@ -115,6 +115,8 @@
 }
 
 /* palette - floats with a viewport gap, never flush to the app edge */
+/* Host apps without a CSS reset default to content-box, which pushes the input past the palette. */
+:where(.pointery-overlay, .pointery-guide, .pointery-confirm, .pointery-toast), :where(.pointery-overlay, .pointery-guide, .pointery-confirm) * { box-sizing: border-box; }
 .pointery-overlay { position: fixed; inset: 0; z-index: var(--pointery-z); display: flex; justify-content: center; background: rgb(11 5 0 / 0.25); backdrop-filter: blur(var(--pointery-overlay-blur)); padding: 0 1rem; }
 .pointery-pos-top { align-items: flex-start; padding-top: min(12vh, 6rem); }
 .pointery-pos-center { align-items: center; padding-bottom: 5vh; }

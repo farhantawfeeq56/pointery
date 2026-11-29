@@ -1,4 +1,4 @@
-# POINTERY_PROMPT.md - the map-maker (ships with `npx pointery init`, per stack)
+# POINTERY_PROMPT.md - the map-maker (ships with `npx pointery init`, Next.js)
 
 Paste this into your coding agent (Cursor / Claude / Copilot). It scans your
 app and fills `pointery.context.json` - the ship-time index of stable UI anchors
@@ -78,5 +78,4 @@ keyless mode). Re-run whenever your UI changes.
 > (required - no keyless mode; never strip tuning to match a shorter snippet), and confirm `npx pointery init --check` is clean, done.
 
 **Rules for the agent:** no fake selectors, `confirm:true` on destructive,
-re-run on UI change. This file is versioned per stack (Next / Vue / HTML) -
-update it without re-publishing npm.
+re-run on UI change.
