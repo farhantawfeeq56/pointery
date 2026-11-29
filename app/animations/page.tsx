@@ -10,8 +10,8 @@ export default function AnimationsIndex() {
           href="/animations/1"
           className="rounded-2xl border border-border bg-surface p-5 hover:bg-surface-muted"
         >
-          <p className="font-semibold">1 — Logo animation</p>
-          <p className="mt-1 text-sm text-muted-foreground">5 variants · keys 1–5 · floating switcher</p>
+          <p className="font-semibold">1 — Square → vertex → wordmark</p>
+          <p className="mt-1 text-sm text-muted-foreground">5 square entrances · shared escape · keys 1–5</p>
         </Link>
       </div>
     </div>

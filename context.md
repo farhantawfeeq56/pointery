@@ -681,3 +681,9 @@ Second replacement of variants 2-5 (mark-only, no text). Kept 1 draw-on.
 
 - 2 wipe (curtain reveal), 3 rise (fade + rise), 4 radar sweep (conic mask sweep via @property, graceful fallback to fade), 5 stamp (zoom-out settle).
 - Reduced-motion unmasks v4.
+
+## Pass 90e (animation-local, 2026-11-29)
+New concept for /animations/1: full rounded square arrives, a vertex escapes and becomes the wordmark.
+
+- Scene: square path with top-right corner left out + separate corner piece overlapping the gap (seamless whole square at rest). Shared phase 2 for all variants: anticipation dip, jerk up with overshoot/rotate, hover float (delay), gravity drop arcing to center, squash-fade as Figtree "Pointery" crossfades in below. End state = open square + wordmark.
+- 5 phase-1 entrance variants: 1 draw-on, 2 wipe, 3 rise, 4 radar (conic @property mask, fades where unsupported), 5 stamp. Keys 1-5 + click replay; reduced-motion shows whole square + wordmark.
