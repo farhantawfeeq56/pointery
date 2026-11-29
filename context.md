@@ -662,3 +662,10 @@ Logo animation lab: `/animations` index + `/animations/1` with 5 logo variants.
 - `app/animations/page.tsx` - index listing animation tests (1 so far).
 - `app/animations/1/page.tsx` (client) - logo lockup (SVG mark + "Pointery" wordmark in Figtree, loaded via Google Fonts like the landing page) with 5 CSS-only variants: 1 draw-on, 2 pulse halo, 3 orbit dot, 4 shimmer sweep (gradient text on wordmark, glint on mark), 5 drop bounce. Floating segmented toolbar bottom-right + keys 1-5. `prefers-reduced-motion` disables motion.
 - Verified: `next typegen` + `tsc --noEmit` clean, `eslint app/animations` clean.
+
+## Pass 90b (animation-local, 2026-11-29)
+Logo intros play once from nothing (were infinite loops).
+
+- All 5 variants now `both`-fill intro animations starting at opacity 0 / empty stroke and holding the final lockup: draw-on, halo arrive, orbit sweep-then-fade, wordmark fade + single sheen, drop bounce.
+- Replay: click the stage, or press the current variant's number (key remounts via `variant:nonce`).
+- `prefers-reduced-motion` shows the static lockup (halos/orbit hidden, wordmark forced visible).

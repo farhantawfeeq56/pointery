@@ -59,15 +59,20 @@ function Lockup({ variant }: { variant: Variant }) {
 
 export default function LogoAnimationPage() {
   const [variant, setVariant] = useState<Variant>(1);
+  const [nonce, setNonce] = useState(0);
+  const replay = () => setNonce((n) => n + 1);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const n = Number(e.key);
-      if (n >= 1 && n <= 5) setVariant(n as Variant);
+      if (n >= 1 && n <= 5) {
+        if (n === variant) setNonce((x) => x + 1);
+        else setVariant(n as Variant);
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  }, [variant]);
 
   return (
     <>
@@ -85,48 +90,49 @@ export default function LogoAnimationPage() {
         .anim-logo { display: grid; place-items: center; }
 
         /* v1 draw-on */
-        .v1 .anim-draw path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: anim-draw 2.2s ease-in-out infinite; }
-        .v1 .anim-wordmark { animation: anim-rise 2.2s ease-in-out infinite; }
-        @keyframes anim-draw { 0% { stroke-dashoffset: 1; } 55% { stroke-dashoffset: 0; } 80% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 1; } }
-        @keyframes anim-rise { 0% { opacity: 0; transform: translateY(10px); } 35% { opacity: 0; transform: translateY(10px); } 65%, 85% { opacity: 1; transform: none; } 100% { opacity: 1; } }
+        .v1 .anim-draw path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: anim-draw 2s ease-in-out both; }
+        .v1 .anim-wordmark { opacity: 0; animation: anim-rise 0.8s ease-out 0.5s both; }
+        @keyframes anim-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+        @keyframes anim-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
         /* v2 pulse halo */
-        .v2 .anim-logo { animation: anim-pulse 2s ease-in-out infinite; }
-        .v2 .anim-wordmark { animation: anim-fade 2s ease-in-out infinite; }
-        .anim-halo { position: absolute; top: 6px; width: 108px; height: 108px; border-radius: 999px; border: 2px solid #235789; opacity: 0; animation: anim-halo 2s ease-out infinite; }
-        .anim-halo.d2 { animation-delay: 1s; }
+        .v2 .anim-logo { animation: anim-arrive 0.9s ease-out both; }
+        .v2 .anim-wordmark { opacity: 0; animation: anim-rise 0.7s ease-out 0.35s both; }
+        .anim-halo { position: absolute; top: 6px; width: 108px; height: 108px; border-radius: 999px; border: 2px solid #235789; opacity: 0; animation: anim-halo 1.6s ease-out 0.3s both; }
+        .anim-halo.d2 { animation-delay: 0.9s; }
         @keyframes anim-halo { 0% { transform: scale(0.55); opacity: 0.55; } 100% { transform: scale(1.35); opacity: 0; } }
-        @keyframes anim-pulse { 0%, 100% { transform: scale(1); } 30% { transform: scale(1.07); } 55% { transform: scale(1); } }
-        @keyframes anim-fade { 0%, 100% { opacity: 1; } 30% { opacity: 0.65; } 55% { opacity: 1; } }
+        @keyframes anim-arrive { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: scale(1); } }
 
         /* v3 orbit dot */
-        .v3 .anim-orbit { position: absolute; top: -4px; width: 128px; height: 128px; animation: anim-spin 2.4s linear infinite; }
+        .v3 .anim-orbit { position: absolute; top: -4px; width: 128px; height: 128px; animation: anim-spin-once 1.4s ease-out both, anim-orbit-out 0.4s ease-in 1.4s both; }
         .anim-sat { position: absolute; top: 0; left: 50%; width: 12px; height: 12px; margin-left: -6px; border-radius: 999px; background: #ED1C24; }
-        .v3 .anim-logo { animation: anim-breathe 2.4s ease-in-out infinite; }
-        .v3 .anim-wordmark { animation: anim-fade 2.4s ease-in-out infinite; }
-        @keyframes anim-spin { to { transform: rotate(360deg); } }
-        @keyframes anim-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        .v3 .anim-logo { animation: anim-arrive 0.8s ease-out 0.2s both; }
+        .v3 .anim-wordmark { opacity: 0; animation: anim-rise 0.7s ease-out 0.6s both; }
+        @keyframes anim-spin-once { 0% { transform: rotate(-90deg); opacity: 0; } 15% { opacity: 1; } 100% { transform: rotate(270deg); opacity: 1; } }
+        @keyframes anim-orbit-out { to { opacity: 0; } }
 
         /* v4 shimmer sweep (wordmark gradient text, mark glints alongside) */
         .v4 .anim-wordmark {
           background: linear-gradient(100deg, #020100 35%, #235789 48%, #F1D302 52%, #020100 65%);
           background-size: 220% 100%;
           -webkit-background-clip: text; background-clip: text; color: transparent;
-          animation: anim-sheen 2.4s ease-in-out infinite;
+          animation: anim-word-in 0.6s ease-out both, anim-sheen 1.4s ease-in-out 0.6s both;
         }
-        .v4 .anim-logo { animation: anim-glint 2.4s ease-in-out infinite; }
-        @keyframes anim-glint { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+        .v4 .anim-logo { animation: anim-arrive 0.7s ease-out both; }
         @keyframes anim-sheen { 0% { background-position: 120% 0; } 100% { background-position: -120% 0; } }
+        @keyframes anim-word-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
         /* v5 drop bounce */
-        .v5 .anim-logo { animation: anim-drop 1.8s cubic-bezier(0.22, 1.2, 0.36, 1) infinite; }
-        .v5 .anim-wordmark { animation: anim-slide 1.8s ease-out infinite; }
+        .v5 .anim-logo { animation: anim-drop 1.1s cubic-bezier(0.22, 1.2, 0.36, 1) both; }
+        .v5 .anim-wordmark { opacity: 0; animation: anim-slide 0.7s ease-out 0.7s both; }
         @keyframes anim-drop { 0% { transform: translateY(-46px) scale(1); opacity: 0; } 25% { opacity: 1; } 55% { transform: translateY(0) scale(1.06, 0.94); } 70% { transform: translateY(-8px) scale(1); } 85% { transform: translateY(0); } 100% { transform: translateY(0); opacity: 1; } }
         @keyframes anim-slide { 0% { opacity: 0; transform: translateY(12px); } 45% { opacity: 0; transform: translateY(12px); } 75%, 100% { opacity: 1; transform: none; } }
 
         @media (prefers-reduced-motion: reduce) {
           .anim-stage *, .anim-stage { animation: none !important; }
           .v1 .anim-draw path { stroke-dashoffset: 0; }
+          .anim-wordmark { opacity: 1 !important; transform: none !important; }
+          .anim-halo, .v3 .anim-orbit { display: none; }
         }
       `}</style>
       <div className="anim-wrap flex min-h-screen flex-1 flex-col">
@@ -135,10 +141,10 @@ export default function LogoAnimationPage() {
             animations / 1 — logo
           </p>
           <p className="text-xs text-muted-foreground">
-            {variant} · {NAMES[variant]} — press 1–5
+            {variant} · {NAMES[variant]} — press 1–5 · click to replay
           </p>
         </header>
-        <main className="grid flex-1 place-items-center px-6 py-16" key={variant}>
+        <main className="grid flex-1 cursor-pointer place-items-center px-6 py-16" key={`${variant}:${nonce}`} onClick={replay} title="Click to replay">
           <Lockup variant={variant} />
         </main>
         <div
