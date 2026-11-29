@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Small-size directions (local only)</title>
+<style>
+  * { box-sizing:border-box; font-family:system-ui,-apple-system,sans-serif; }
+  body { margin:0; padding:32px 20px 64px; background:#F2F2EF; color:#020100; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  p.sub { color:#666663; margin:0 0 24px; font-size:14px; max-width:900px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; max-width:1000px; margin:0 auto; }
+  .card { border-radius:14px; padding:24px; border:1px solid #E5E5E2; }
+  .card h2 { font-size:14px; margin:0 0 2px; }
+  .card p { font-size:12.5px; margin:0 0 16px; opacity:.65; min-height:48px; }
+  .stage { height:130px; display:flex; align-items:center; justify-content:center; }
+  .stage svg { width:80px; height:80px; }
+  .fav { display:flex; align-items:center; gap:14px; margin-top:14px; padding-top:12px; border-top:1px solid rgba(128,128,128,.4); }
+  .fav .row { display:flex; align-items:center; gap:6px; font-size:11px; opacity:.75; }
+  .c-light { background:#FDFFFC; color:#020100; }
+  .c-dark { background:#020100; color:#FDFFFC; border-color:#020100; }
+</style>
+</head>
+<body>
+<h1>Small-size directions — mono per mode</h1>
+<p class="sub">Lesson from the favicon: at 16px there is only room for <b>one</b> color. Blue on light, white on dark. Current two-color mark included for comparison.</p>
+<div class="grid">
+
+  <div class="card c-light">
+    <h2>0 · Current (reference)</h2>
+    <p>Two-color. Dot fades at 16px — the problem.</p>
+    <div class="stage">
+      <svg viewBox="0 0 32 32" fill="none" stroke="#235789" stroke-width="5" stroke-linecap="round"><circle cx="15" cy="17" r="9"/><circle cx="21.4" cy="10.6" r="2.25" fill="#FDFFFC" stroke="none"/></svg>
+    </div>
+    <div class="fav">
+      <span class="row"><svg width="16" height="16" viewBox="0 0 32 32" fill="none" stroke="#235789" stroke-width="5"><circle cx="15" cy="17" r="9"/><circle cx="21.4" cy="10.6" r="2.25" fill="#FDFFFC" stroke="none"/></svg>16</span>
+      <span class="row"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#235789" stroke-width="5"><circle cx="15" cy="17" r="9"/><circle cx="21.4" cy="10.6" r="2.25" fill="#FDFFFC" stroke="none"/></svg>32</span>
+    </div>
+  </div>
+
+  <div class="card c-light">
+    <h2>A · Mono encased</h2>
+    <p>Same geometry, dot goes blue. Zero redesign, maximum legibility.</p>
+    <div class="stage">
+      <svg viewBox="0 0 32 32" fill="none" stroke="#235789" stroke-width="5" stroke-linecap="round"><circle cx="15" cy="17" r="9"/><circle cx="21.4" cy="10.6" r="2.5" fill="#235789" stroke="none"/></svg>
+    </div>
+    <div class="fav">
+      <span class="row"><svg width="16" height="16" viewBox="0 0 32 32" fill="none" stroke="#235789" stroke-width="5"><circle cx="15" cy="17" r="9"/><circle cx="21.4" cy="10.6" r="2.5" fill="#235789" stroke="none"/></svg>16</span>
+      <span class="row"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#235789" stroke-width="5"><circle cx="15" cy="17" r="9"/><circle cx="21.4" cy="10.6" r="2.5" fill="#235789" stroke="none"/></svg>32</span>
+    </div>
+  </div>
+
+  <div class="card c-light">
+    <h2>B · Spark tick</h2>
+    <p>Dot becomes a radial tick breaking out of the ring. Reads at any size, most distinctive.</p>
+    <div class="stage">
+      <svg viewBox="0 0 32 32" fill="none" stroke="#235789" stroke-width="5" stroke-linecap="round"><circle cx="15" cy="17" r="9"/><line x1="22.5" y1="9.5" x2="26" y2="6" stroke-width="4"/></svg>
+    </div>
+    <div class="fav">
+      <span class="row"><svg width="16" height="16" viewBox="0 0 32 32" fill="none" stroke="#235789" stroke-width="5" stroke-linecap="round"><circle cx="15" cy="17" r="9"/><line x1="22.5" y1="9.5" x2="26" y2="6" stroke-width="4"/></svg>16</span>
+      <span class="row"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#235789" stroke-width="5" stroke-linecap="round"><circle cx="15" cy="17" r="9"/><line x1="22.5" y1="9.5" x2="26" y2="6" stroke-width="4"/></svg>32</span>
+    </div>
+  </div>
+
+  <div class="card c-light">
+    <h2>C · Detached dot</h2>
+    <p>Bigger solid dot floating off the ring — the "landed elsewhere" story, loud and clear.</p>
+    <div class="stage">
+      <svg viewBox="0 0 32 32" fill="none" stroke="#235789" stroke-width="5" stroke-linecap="round"><circle cx="14" cy="18" r="9"/><circle cx="24" cy="7.5" r="3.5" fill="#235789" stroke="none"/></svg>
+    </div>
+    <div class="fav">
+      <span class="row"><svg width="16" height="16" viewBox="0 0 32 32" fill="none" stroke="#235789" stroke-width="5"><circle cx="14" cy="18" r="9"/><circle cx="24" cy="7.5" r="3.5" fill="#235789" stroke="none"/></svg>16</span>
+      <span class="row"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#235789" stroke-width="5"><circle cx="14" cy="18" r="9"/><circle cx="24" cy="7.5" r="3.5" fill="#235789" stroke="none"/></svg>32</span>
+    </div>
+  </div>
+
+</div>
+<p class="sub" style="margin:24px auto 0">My take: <b>B</b> is the only one that stays distinctive at 16px (a tick survives better than any dot). <b>A</b> if you want zero change. Dark mode for all three = same geometry, all white.</p>
+</body>
+</html>
