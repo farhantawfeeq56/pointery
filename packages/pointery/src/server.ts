@@ -16,9 +16,8 @@ function sanitizePlan(raw: unknown, context: PointeryContext, planMax = 4): Poin
     const spot = (s as { spot?: unknown }).spot;
     if (typeof spot !== "string" || !byId.has(spot)) return [];
     const e = byId.get(spot)!;
-    const go = typeof (s as { go?: unknown }).go === "string" && (context.entries ?? []).some((x) => x.page === (s as { go: string }).go)
-      ? (s as { go: string }).go
-      : e.page;
+    // A step's page comes from the map, like top-level go - the model picks the spot, never the page.
+    const go = e.page;
     const f = typeof (s as { filter?: unknown }).filter === "string" ? (s as { filter: string }).filter.trim().slice(0, 80) : "";
     return [{
       text: e.type === "button" ? `Click ${e.label}` : `Go to ${e.label}`,
@@ -78,6 +77,49 @@ function sanitizeResult(r: PointeryResult, context: PointeryContext, allowed?: s
   return out;
 }
 
+/** Max entries named in a prompt - the same cap the map itself has. */
+const INDEX_MAX = 40;
+
+const words = (s: string) => s.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+// Prompt lines are "|" and newline separated - keep map text from breaking the layout.
+const cell = (s: string) => s.replace(/[|\n\r]+/g, " ").trim();
+
+/** "export-button", plus "(Label)" only when the label says something the id doesn't. */
+function brief(id: string, label?: string): string {
+  const known = new Set(words(id));
+  const adds = words(label ?? "").some((w) => w.length > 2 && w !== "the" && w !== "your" && !known.has(w));
+  return adds ? `${id} (${cell(label!)})` : id;
+}
+
+/**
+ * System prompt for a model call. Matched entries are described; every other
+ * entry is only named, so a paraphrase that shares no words with the map still
+ * has something to pick. Actions are never padded: only matched ones are offered.
+ */
+function systemPromptFor(
+  context: PointeryContext,
+  matched: ReturnType<typeof retrieveCandidates>,
+  maxFlows: number,
+  page?: string,
+): string {
+  const rowsTag = (e: { rows?: boolean }) => (e.rows ? " [rows]" : "");
+  const seen = new Set(matched.entries.map((e) => e.id));
+  const others = (context.entries ?? [])
+    .filter((e) => !seen.has(e.id))
+    .sort((a, b) => Number(b.page === page) - Number(a.page === page))
+    .slice(0, Math.max(0, INDEX_MAX - matched.entries.length));
+  const flows = [...new Set([...matched.flows, ...(context.flows ?? [])])].slice(0, maxFlows);
+  const section = (title: string, items: string[], sep = ", ") => (items.length ? `\n${title}: ${items.join(sep)}` : "");
+  return (
+    `Route a user's in-app question. Reply with JSON only, using only the keys you need: {"spot","action","filter","answer","hint","guide":{"id"},"plan":{"title","steps":[{"spot"}]}}. ` +
+    `spot: an entry id. action: an action name, only if they ask to do it. guide.id: a flow id. plan: only for two or more separate tasks. filter: the row text to find, only with a [rows] spot. answer: at most two short sentences. Nothing fits: {}.` +
+    section("Best matches (id|page|label|purpose)", matched.entries.map((e) => `\n${[e.id, e.page, e.label, e.for ?? ""].map(cell).join("|")}${rowsTag(e)}`), "") +
+    section("Other entries", others.map((e) => brief(e.id, e.label) + rowsTag(e))) +
+    section("Flows", flows.map((f) => brief(f.id, f.title))) +
+    section("Actions", matched.actions.map((a) => brief(a.name, a.label)))
+  );
+}
+
 /**
  * Build a `POST(req)` handler for the consumer's `/api/ask` route.
  * The LLM is required: without `opts.llm` (`url` + `key` + `model`) every ask
@@ -85,8 +127,8 @@ function sanitizeResult(r: PointeryResult, context: PointeryContext, allowed?: s
  * returning a guessed keyword result. Keyword scoring still runs first
  * (curated `pins[]` before generic scoring, combo clauses before single)
  * to save cost - confident hits return at once - but misses need the model:
- * candidates (top-ranked slice, never the whole file) go as system context
- * in one LLM call to the customer's own endpoint (their key, their cost -
+ * the top-ranked candidates (described) plus the names of the other entries
+ * go as system context in one LLM call to the customer's own endpoint (their key, their cost -
  * nothing comes to us). OpenAI-compatible is the default wire; native
  * Anthropic/Gemini endpoints are auto-detected from the URL host.
  *
@@ -95,7 +137,8 @@ function sanitizeResult(r: PointeryResult, context: PointeryContext, allowed?: s
  * `filter` row search on `rows:true` spots, paraphrase and fuzzy queries,
  * and `plan` walkthroughs for "A and B" combo queries.
  * Token savers: queries capped at 200 chars, single-intent shortlist is
- * 5/2/2 (combos keep 8/3/3), LLM hits cached 5 min (repeats cost 0).
+ * 5/2/2 (combos 8/3/3; `retrieve` overrides both and is never exceeded),
+ * one compact line per item, LLM hits cached 5 min (repeats cost 0).
  *
  * ```ts
  * // app/api/ask/route.ts
@@ -209,17 +252,18 @@ export function createAskHandler(context: PointeryContext, opts: AskHandlerOptio
       }
       try {
         const single = !looksCombo;
+        const maxFlows = opts.retrieve?.flows ?? (single ? 2 : 3);
         const candidates = retrieveCandidates(q, context, {
           entries: single ? (opts.retrieve?.entries ?? 5) : (opts.retrieve?.entries ?? 8),
-          flows: single ? (opts.retrieve?.flows ?? 2) : (opts.retrieve?.flows ?? 3),
+          flows: maxFlows,
           actions: single ? (opts.retrieve?.actions ?? 2) : (opts.retrieve?.actions ?? 3),
           page,
         });
-        // Same prompt on every wire: candidates as system context, JSON-only reply.
+        // Same prompt on every wire: map slice as system context, JSON-only reply.
         // OpenAI-compatible is the default; native Anthropic/Gemini bodies are
         // built from the URL host, so hundreds of models work with no extra config.
         const provider = providerFor(opts.llm.url);
-        const systemPrompt = `You route in-app help. Candidates (JSON): ${JSON.stringify(candidates)}. Reply with JSON only: { "spot"?, "go"?, "action"?, "filter"?, "answer"?, "hint"?, "guide"?: { "id" }, "plan"?: { "title", "steps": [{ "spot", "go"? }] } }. spot must be an entry id, go an entry page, action a candidate action name, guide.id a candidate flow id. filter only alongside a rows:true spot, max 80 chars.`;
+        const systemPrompt = systemPromptFor(context, candidates, maxFlows, page);
         const userPrompt = `${q}${page ? ` (current page: ${page})` : ""}`;
         const headers: Record<string, string> = { "content-type": "application/json" };
         if (provider === "anthropic") {
@@ -273,6 +317,9 @@ export function createAskHandler(context: PointeryContext, opts: AskHandlerOptio
             if (typeof content === "string" && content.trim()) payload = parseJsonText(content);
           }
           const llm = sanitizeResult(payload as PointeryResult, context, opts.allowActions, planMax);
+          // A spot's page comes from the map, not the model.
+          const home = llm.spot ? context.entries?.find((e) => e.id === llm.spot)?.page : undefined;
+          if (home) llm.go = home;
           const override: PointeryResult | null = opts.guard?.(query, llm) ?? null;
           const final = override ?? llm;
           // LLM miss too: return the (empty) local result, guarded.

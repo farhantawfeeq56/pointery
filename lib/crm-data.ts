@@ -16,3 +16,18 @@ export const CONTACTS = [
 export const PIPELINE_TOTAL = DEALS.reduce((s, d) => s + d.value, 0); // 20,400
 
 export const money = (n: number) => "$" + n.toLocaleString("en-US");
+
+export type Task = { id: string; title: string; due: string; done: boolean; overdue?: boolean };
+
+export const TASKS: Task[] = [
+  { id: "t1", title: "Send Acme the revised quote", due: "Overdue", done: false, overdue: true },
+  { id: "t2", title: "Book Globex security review", due: "Today", done: false },
+  { id: "t3", title: "Draft Initech discovery notes", due: "Friday", done: false },
+  { id: "t4", title: "Log Umbrella intro call", due: "Done", done: true },
+];
+
+export const ACTIVITY = [
+  { who: "Ada Lovelace", what: "replied to the Acme quote", when: "2h ago" },
+  { who: "Grace Hopper", what: "viewed the Globex proposal", when: "5h ago" },
+  { who: "Alan Turing", what: "joined the Initech workspace", when: "Yesterday" },
+];

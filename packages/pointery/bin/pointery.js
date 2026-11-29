@@ -48,7 +48,6 @@ const STARTER_CONFIG = {
   paletteWidth: 560,
   overlayBlur: 2,
   brain: {
-    retrieve: { entries: 8, flows: 3, actions: 3 },
     limits: { queryMax: 200, planMax: 4 },
     cache: { ttlMs: 300000, max: 200 },
     llm: { temperature: 0, maxTokens: 300 },

@@ -10,6 +10,7 @@
     "build": "npm run kit:build && next build",
     "start": "next start",
     "lint": "eslint",
+    "golden": "node scripts/golden/run.mjs",
     "kit:build": "npm run build -w pointery"
   },
   "dependencies": {

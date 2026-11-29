@@ -79,6 +79,56 @@
       "type": "field"
     },
     {
+      "id": "tasks-list",
+      "page": "/demo",
+      "label": "Tasks",
+      "for": "To-do items and due dates",
+      "type": "table",
+      "rows": true,
+      "aliases": [
+        "todo"
+      ]
+    },
+    {
+      "id": "add-task-button",
+      "page": "/demo",
+      "label": "Add task",
+      "for": "Creates a new to-do",
+      "type": "button"
+    },
+    {
+      "id": "clear-completed-button",
+      "page": "/demo",
+      "label": "Clear completed",
+      "for": "Removes finished tasks",
+      "type": "button"
+    },
+    {
+      "id": "activity-feed",
+      "page": "/demo",
+      "label": "Recent activity",
+      "for": "What contacts did lately",
+      "type": "table",
+      "rows": true
+    },
+    {
+      "id": "stage-filter",
+      "page": "/demo/pipeline",
+      "label": "Filter by stage",
+      "for": "Narrows deals to one stage",
+      "type": "field"
+    },
+    {
+      "id": "workspace-name",
+      "page": "/demo/settings",
+      "label": "Workspace name",
+      "for": "Renames the workspace",
+      "type": "field",
+      "aliases": [
+        "rename"
+      ]
+    },
+    {
       "id": "pointery-settings-status",
       "page": "/pointery",
       "label": "Status",
@@ -137,6 +187,28 @@
         "nav-pipeline",
         "pipeline-table"
       ]
+    },
+    {
+      "id": "tidy-tasks",
+      "title": "Tidy up your tasks",
+      "aliases": [
+        "clean up tasks"
+      ],
+      "steps": [
+        "nav-dashboard",
+        "clear-completed-button"
+      ]
+    },
+    {
+      "id": "rename-workspace",
+      "title": "Rename the workspace",
+      "aliases": [
+        "rename"
+      ],
+      "steps": [
+        "nav-settings",
+        "workspace-name"
+      ]
     }
   ],
   "actions": [
@@ -164,6 +236,15 @@
       "at": "export-button",
       "aliases": [
         "export"
+      ]
+    },
+    {
+      "name": "clear-completed-tasks",
+      "label": "Clear completed tasks",
+      "confirm": true,
+      "at": "tasks-list",
+      "aliases": [
+        "delete done tasks"
       ]
     }
   ],
