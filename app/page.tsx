@@ -60,7 +60,7 @@ const WIRE = `npx pointery init   # context + config + prompt
 import { Pointery } from "pointery";
 import "pointery/styles.css";
 // wrapper returns null on "/" so the palette lives inside the app
-<Pointery trigger="shift+a" />  // Cmd/Ctrl+K always works too
+<Pointery trigger="shift+a" />  // or "cmd+k"
 
 // app/api/ask/route.ts - your endpoint, your key, your data
 import { createAskHandler } from "pointery/server";

@@ -98,7 +98,7 @@ function readConfig(cwd) {
 
 // One-shot map-maker prompt. Same content ships as POINTERY_PROMPT.md
 // so `init` alone gives the buyer everything: package + prompt.
-const STARTER_PROMPT = `# POINTERY_PROMPT.md - the map-maker (ships with \`npx pointery init\`, per stack)
+const STARTER_PROMPT = `# POINTERY_PROMPT.md - the map-maker (ships with \`npx pointery init\`, Next.js)
 
 Paste this into your coding agent (Cursor / Claude / Copilot). It scans your
 app and fills \`pointery.context.json\` - the ship-time index of stable UI anchors
@@ -178,8 +178,7 @@ keyless mode). Re-run whenever your UI changes.
 > (required - no keyless mode; never strip tuning to match a shorter snippet), and confirm \`npx pointery init --check\` is clean, done.
 
 **Rules for the agent:** no fake selectors, \`confirm:true\` on destructive,
-re-run on UI change. This file is versioned per stack (Next / Vue / HTML) -
-update it without re-publishing npm.
+re-run on UI change.
 `;
 
 // Persistent rule for the buyer's AGENTS.md: every prod UI change keeps the
@@ -203,10 +202,11 @@ import "pointery/styles.css";
 // passes pointery.config.json as props and listens for pointery:config):
 <Pointery />
 // API route (app/api/ask/route.ts):
-// import { createAskHandler } from "pointery";
+// import { createAskHandler, type AskHandlerOptions, type PointeryContext } from "pointery";
 // import context from "@/pointery.context.json";
 // import config from "@/pointery.config.json";
-// export const POST = createAskHandler(context, { llm: { url: process.env.POINTERY_LLM_URL ?? "", key: process.env.POINTERY_LLM_KEY ?? "", model: process.env.POINTERY_LLM_MODEL ?? "", temperature: config.brain?.llm?.temperature, maxTokens: config.brain?.llm?.maxTokens }, retrieve: config.brain?.retrieve, limits: config.brain?.limits, cache: config.brain?.cache });`;
+// const brain = config.brain as Pick<AskHandlerOptions, "retrieve" | "limits" | "cache"> & { llm?: { temperature?: number; maxTokens?: number } };
+// export const POST = createAskHandler(context as PointeryContext, { llm: { url: process.env.POINTERY_LLM_URL ?? "", key: process.env.POINTERY_LLM_KEY ?? "", model: process.env.POINTERY_LLM_MODEL ?? "", temperature: brain.llm?.temperature, maxTokens: brain.llm?.maxTokens }, retrieve: brain.retrieve, limits: brain.limits, cache: brain.cache });`;
 
 function write(name, data) {
   const p = path.join(cwd, name);
