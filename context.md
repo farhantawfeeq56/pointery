@@ -698,3 +698,10 @@ Removed logo animation lab; renamed branch for brand-asset work.
 
 - Deleted `app/animations/` (index + `/animations/1`) - animation exploration dropped.
 - Renamed local branch `animation-local` -> `brand-assets` (local only, not pushed).
+
+## Pass 92 (brand-assets, 2026-11-29)
+/brand/1: standalone palette showcase, no shortcut or overlay.
+
+- `app/brand/1/page.tsx` renders the open-palette markup directly as a component (same `.pointery-palette` classes, suggestions + placeholder from `pointery.config.json`, filter-as-you-type with arrow/mouse active state, submit is a no-op).
+- Page-local `<style>` hides the global mount's closed launchers so only this palette shows. No package or config changes.
+- `pointery init --check` ok (note: its `key: "..."` scan false-positives on synthetic KeyboardEvent literals - avoided by not dispatching one here).
