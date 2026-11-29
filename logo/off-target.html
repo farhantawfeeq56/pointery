@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Off-target in brand tokens (local only)</title>
+<style>
+  * { box-sizing:border-box; font-family:system-ui,-apple-system,sans-serif; }
+  body { margin:0; padding:32px 20px 64px; background:#F2F2EF; color:#020100; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  p.sub { color:#666663; margin:0 0 24px; font-size:14px; }
+  p.sub code { background:#E5E5E2; padding:1px 6px; border-radius:4px; font-size:12.5px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; max-width:1200px; margin:0 auto; }
+  .card { border-radius:14px; padding:24px; border:1px solid #E5E5E2; }
+  .card h2 { font-size:14px; margin:0 0 2px; }
+  .card p { font-size:12.5px; margin:0 0 16px; opacity:.65; }
+  .stage { height:140px; display:flex; align-items:center; justify-content:center; }
+  .stage svg { width:84px; height:84px; }
+  .fav { display:flex; align-items:center; gap:16px; margin-top:16px; padding-top:14px; border-top:1px solid currentColor; opacity:1; }
+  .fav .row { display:flex; align-items:center; gap:6px; font-size:11px; opacity:.7; }
+  .c-light { background:#FDFFFC; color:#020100; }
+  .c-brand { background:#235789; color:#FDFFFC; border-color:#235789; }
+  .c-dark { background:#020100; color:#FDFFFC; border-color:#020100; }
+  .sw { display:inline-block; width:11px; height:11px; border-radius:3px; vertical-align:-1px; margin-right:4px; border:1px solid rgba(0,0,0,.15); }
+</style>
+</head>
+<body>
+<h1>Off-target · in our tokens</h1>
+<p class="sub">
+  <span class="sw" style="background:#235789"></span><code>primary #235789</code>
+  <span class="sw" style="background:#ED1C24"></span><code>secondary #ED1C24</code>
+  <span class="sw" style="background:#F1D302"></span><code>accent #F1D302</code>
+  <span class="sw" style="background:#FDFFFC"></span><code>background #FDFFFC</code>
+  <span class="sw" style="background:#020100"></span><code>foreground #020100</code>
+</p>
+<div class="grid">
+
+  <div class="card c-light">
+    <h2>A · Brand duo (hero)</h2>
+    <p>Primary rings, secondary dot. The landing pops.</p>
+    <div class="stage">
+      <svg viewBox="0 0 32 32" fill="none" stroke="#235789" stroke-width="3.5" stroke-linecap="round"><circle cx="15" cy="17" r="9"/><circle cx="15" cy="17" r="4"/><circle cx="22" cy="10" r="3.5" fill="#ED1C24" stroke="none"/></svg>
+    </div>
+    <div class="fav">
+      <span class="row"><svg width="16" height="16" viewBox="0 0 32 32" fill="none" stroke="#235789" stroke-width="3.5"><circle cx="15" cy="17" r="9"/><circle cx="15" cy="17" r="4"/><circle cx="22" cy="10" r="3.5" fill="#ED1C24" stroke="none"/></svg>16</span>
+      <span class="row"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#235789" stroke-width="3.5"><circle cx="15" cy="17" r="9"/><circle cx="15" cy="17" r="4"/><circle cx="22" cy="10" r="3.5" fill="#ED1C24" stroke="none"/></svg>32</span>
+      <span class="row"><svg width="48" height="48" viewBox="0 0 32 32" fill="none" stroke="#235789" stroke-width="3.5"><circle cx="15" cy="17" r="9"/><circle cx="15" cy="17" r="4"/><circle cx="22" cy="10" r="3.5" fill="#ED1C24" stroke="none"/></svg>48</span>
+    </div>
+  </div>
+
+  <div class="card c-light">
+    <h2>B · Mono primary</h2>
+    <p>One-color version for tight spots (favicon, footer).</p>
+    <div class="stage">
+      <svg viewBox="0 0 32 32" fill="none" stroke="#235789" stroke-width="3.5" stroke-linecap="round"><circle cx="15" cy="17" r="9"/><circle cx="15" cy="17" r="4"/><circle cx="22" cy="10" r="3.5" fill="#235789" stroke="none"/></svg>
+    </div>
+    <div class="fav">
+      <span class="row"><svg width="16" height="16" viewBox="0 0 32 32" fill="none" stroke="#235789" stroke-width="3.5"><circle cx="15" cy="17" r="9"/><circle cx="15" cy="17" r="4"/><circle cx="22" cy="10" r="3.5" fill="#235789" stroke="none"/></svg>16</span>
+      <span class="row"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#235789" stroke-width="3.5"><circle cx="15" cy="17" r="9"/><circle cx="15" cy="17" r="4"/><circle cx="22" cy="10" r="3.5" fill="#235789" stroke="none"/></svg>32</span>
+    </div>
+  </div>
+
+  <div class="card c-brand">
+    <h2>C · Reversed on primary</h2>
+    <p>White rings, accent dot. For the palette launcher / dark headers.</p>
+    <div class="stage">
+      <svg viewBox="0 0 32 32" fill="none" stroke="#FDFFFC" stroke-width="3.5" stroke-linecap="round"><circle cx="15" cy="17" r="9"/><circle cx="15" cy="17" r="4"/><circle cx="22" cy="10" r="3.5" fill="#F1D302" stroke="none"/></svg>
+    </div>
+    <div class="fav">
+      <span class="row"><svg width="16" height="16" viewBox="0 0 32 32" fill="none" stroke="#FDFFFC" stroke-width="3.5"><circle cx="15" cy="17" r="9"/><circle cx="15" cy="17" r="4"/><circle cx="22" cy="10" r="3.5" fill="#F1D302" stroke="none"/></svg>16</span>
+      <span class="row"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#FDFFFC" stroke-width="3.5"><circle cx="15" cy="17" r="9"/><circle cx="15" cy="17" r="4"/><circle cx="22" cy="10" r="3.5" fill="#F1D302" stroke="none"/></svg>32</span>
+    </div>
+  </div>
+
+  <div class="card c-dark">
+    <h2>D · Dark surface</h2>
+    <p>Off-white rings, accent dot on foreground. Docs dark-mode, social avatar.</p>
+    <div class="stage">
+      <svg viewBox="0 0 32 32" fill="none" stroke="#FDFFFC" stroke-width="3.5" stroke-linecap="round"><circle cx="15" cy="17" r="9"/><circle cx="15" cy="17" r="4"/><circle cx="22" cy="10" r="3.5" fill="#F1D302" stroke="none"/></svg>
+    </div>
+    <div class="fav">
+      <span class="row"><svg width="16" height="16" viewBox="0 0 32 32" fill="none" stroke="#FDFFFC" stroke-width="3.5"><circle cx="15" cy="17" r="9"/><circle cx="15" cy="17" r="4"/><circle cx="22" cy="10" r="3.5" fill="#F1D302" stroke="none"/></svg>16</span>
+      <span class="row"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#FDFFFC" stroke-width="3.5"><circle cx="15" cy="17" r="9"/><circle cx="15" cy="17" r="4"/><circle cx="22" cy="10" r="3.5" fill="#F1D302" stroke="none"/></svg>32</span>
+    </div>
+  </div>
+
+</div>
+<p class="sub" style="max-width:1200px;margin:24px auto 0">Take: <b>A</b> as the hero, <b>B</b> where one color is forced. Accent yellow only ever sits on blue or black — never on light.</p>
+</body>
+</html>
