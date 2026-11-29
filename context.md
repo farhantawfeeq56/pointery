@@ -669,3 +669,9 @@ Logo intros play once from nothing (were infinite loops).
 - All 5 variants now `both`-fill intro animations starting at opacity 0 / empty stroke and holding the final lockup: draw-on, halo arrive, orbit sweep-then-fade, wordmark fade + single sheen, drop bounce.
 - Replay: click the stage, or press the current variant's number (key remounts via `variant:nonce`).
 - `prefers-reduced-motion` shows the static lockup (halos/orbit hidden, wordmark forced visible).
+
+## Pass 90c (animation-local, 2026-11-29)
+Replaced rejected logo variants 2-5 (kept 1 draw-on). All intros from blank, play once:
+
+- 2 focus pull (unblur + settle), 3 letter stagger (mark draws fast, "Pointery" letters rise each 55ms), 4 iris reveal (clip-path circle grows), 5 spring pop (scale overshoot, no bounce).
+- Removed halo/orbit/sheen/drop keyframes; reduced-motion shows static lockup.

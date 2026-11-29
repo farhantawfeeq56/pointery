@@ -7,10 +7,10 @@ type Variant = (typeof VARIANTS)[number];
 
 const NAMES: Record<Variant, string> = {
   1: "Draw-on",
-  2: "Pulse halo",
-  3: "Orbit dot",
-  4: "Shimmer sweep",
-  5: "Drop bounce",
+  2: "Focus pull",
+  3: "Letter stagger",
+  4: "Iris reveal",
+  5: "Spring pop",
 };
 
 function Mark({ draw = false }: { draw?: boolean }) {
@@ -38,21 +38,20 @@ function Mark({ draw = false }: { draw?: boolean }) {
 function Lockup({ variant }: { variant: Variant }) {
   return (
     <div className={`anim-stage v${variant}`}>
-      {variant === 2 && (
-        <>
-          <span className="anim-halo" />
-          <span className="anim-halo d2" />
-        </>
-      )}
-      {variant === 3 && (
-        <span className="anim-orbit">
-          <span className="anim-sat" />
-        </span>
-      )}
       <div className="anim-logo">
-        <Mark draw={variant === 1} />
+        <Mark draw={variant === 1 || variant === 3} />
       </div>
-      <p className="anim-wordmark">Pointery</p>
+      {variant === 3 ? (
+        <p className="anim-wordmark" aria-label="Pointery">
+          {"Pointery".split("").map((ch, i) => (
+            <span key={i} className="anim-ch" style={{ animationDelay: `${0.35 + i * 0.055}s` }}>
+              {ch}
+            </span>
+          ))}
+        </p>
+      ) : (
+        <p className="anim-wordmark">Pointery</p>
+      )}
     </div>
   );
 }
@@ -95,44 +94,29 @@ export default function LogoAnimationPage() {
         @keyframes anim-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
         @keyframes anim-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
-        /* v2 pulse halo */
-        .v2 .anim-logo { animation: anim-arrive 0.9s ease-out both; }
-        .v2 .anim-wordmark { opacity: 0; animation: anim-rise 0.7s ease-out 0.35s both; }
-        .anim-halo { position: absolute; top: 6px; width: 108px; height: 108px; border-radius: 999px; border: 2px solid #235789; opacity: 0; animation: anim-halo 1.6s ease-out 0.3s both; }
-        .anim-halo.d2 { animation-delay: 0.9s; }
-        @keyframes anim-halo { 0% { transform: scale(0.55); opacity: 0.55; } 100% { transform: scale(1.35); opacity: 0; } }
-        @keyframes anim-arrive { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: scale(1); } }
+        /* v2 focus pull */
+        .v2 .anim-logo { animation: anim-focus 1.1s ease-out both; }
+        .v2 .anim-wordmark { opacity: 0; animation: anim-focus 1.1s ease-out 0.3s both; }
+        @keyframes anim-focus { from { opacity: 0; transform: scale(0.92); filter: blur(14px); } 60% { filter: blur(2px); } to { opacity: 1; transform: scale(1); filter: blur(0); } }
 
-        /* v3 orbit dot */
-        .v3 .anim-orbit { position: absolute; top: -4px; width: 128px; height: 128px; animation: anim-spin-once 1.4s ease-out both, anim-orbit-out 0.4s ease-in 1.4s both; }
-        .anim-sat { position: absolute; top: 0; left: 50%; width: 12px; height: 12px; margin-left: -6px; border-radius: 999px; background: #ED1C24; }
-        .v3 .anim-logo { animation: anim-arrive 0.8s ease-out 0.2s both; }
-        .v3 .anim-wordmark { opacity: 0; animation: anim-rise 0.7s ease-out 0.6s both; }
-        @keyframes anim-spin-once { 0% { transform: rotate(-90deg); opacity: 0; } 15% { opacity: 1; } 100% { transform: rotate(270deg); opacity: 1; } }
-        @keyframes anim-orbit-out { to { opacity: 0; } }
+        /* v3 letter stagger */
+        .v3 .anim-draw path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: anim-draw 1.2s ease-in-out both; }
+        .v3 .anim-ch { display: inline-block; opacity: 0; animation: anim-rise 0.5s ease-out both; }
+        .v3 .anim-wordmark { opacity: 1; }
 
-        /* v4 shimmer sweep (wordmark gradient text, mark glints alongside) */
-        .v4 .anim-wordmark {
-          background: linear-gradient(100deg, #020100 35%, #235789 48%, #F1D302 52%, #020100 65%);
-          background-size: 220% 100%;
-          -webkit-background-clip: text; background-clip: text; color: transparent;
-          animation: anim-word-in 0.6s ease-out both, anim-sheen 1.4s ease-in-out 0.6s both;
-        }
-        .v4 .anim-logo { animation: anim-arrive 0.7s ease-out both; }
-        @keyframes anim-sheen { 0% { background-position: 120% 0; } 100% { background-position: -120% 0; } }
-        @keyframes anim-word-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+        /* v4 iris reveal */
+        .v4.anim-stage { animation: anim-iris 1.4s ease-out both; }
+        @keyframes anim-iris { from { clip-path: circle(0% at 50% 42%); opacity: 0; } 15% { opacity: 1; } to { clip-path: circle(75% at 50% 42%); opacity: 1; } }
 
-        /* v5 drop bounce */
-        .v5 .anim-logo { animation: anim-drop 1.1s cubic-bezier(0.22, 1.2, 0.36, 1) both; }
-        .v5 .anim-wordmark { opacity: 0; animation: anim-slide 0.7s ease-out 0.7s both; }
-        @keyframes anim-drop { 0% { transform: translateY(-46px) scale(1); opacity: 0; } 25% { opacity: 1; } 55% { transform: translateY(0) scale(1.06, 0.94); } 70% { transform: translateY(-8px) scale(1); } 85% { transform: translateY(0); } 100% { transform: translateY(0); opacity: 1; } }
-        @keyframes anim-slide { 0% { opacity: 0; transform: translateY(12px); } 45% { opacity: 0; transform: translateY(12px); } 75%, 100% { opacity: 1; transform: none; } }
+        /* v5 spring pop */
+        .v5 .anim-logo { animation: anim-pop 0.9s cubic-bezier(0.2, 1.4, 0.36, 1) both; }
+        .v5 .anim-wordmark { opacity: 0; animation: anim-rise 0.6s ease-out 0.45s both; }
+        @keyframes anim-pop { from { opacity: 0; transform: scale(0); } 60% { opacity: 1; transform: scale(1.08); } to { opacity: 1; transform: scale(1); } }
 
         @media (prefers-reduced-motion: reduce) {
           .anim-stage *, .anim-stage { animation: none !important; }
-          .v1 .anim-draw path { stroke-dashoffset: 0; }
-          .anim-wordmark { opacity: 1 !important; transform: none !important; }
-          .anim-halo, .v3 .anim-orbit { display: none; }
+          .v1 .anim-draw path, .v3 .anim-draw path { stroke-dashoffset: 0; }
+          .anim-wordmark, .anim-ch { opacity: 1 !important; transform: none !important; filter: none !important; }
         }
       `}</style>
       <div className="anim-wrap flex min-h-screen flex-1 flex-col">
