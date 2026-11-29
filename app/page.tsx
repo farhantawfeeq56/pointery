@@ -108,7 +108,10 @@ export default function Home() {
       <div className="pointery-landing w-full flex-1">
         <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-6">
           <header className="flex items-center justify-between py-5">
-            <span className="text-lg font-bold tracking-tight">◉ Pointery</span>
+            <span className="flex items-center gap-2 text-lg font-bold tracking-tight">
+              <svg width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="var(--color-primary)" strokeWidth="5" strokeLinecap="round" aria-hidden="true"><circle cx="15" cy="17" r="9" /><circle cx="21.4" cy="10.6" r="2.25" fill="var(--color-background)" stroke="none" /></svg>
+              Pointery
+            </span>
             <nav className="flex items-center gap-2 text-sm font-medium">
               {demo && <Link href="/demo" className="rounded-full px-4 py-2 text-muted-foreground hover:bg-surface-muted">Live demo</Link>}
               {demo && <Link href="/pointery" className="rounded-full px-4 py-2 text-muted-foreground hover:bg-surface-muted">Settings</Link>}
@@ -210,7 +213,10 @@ export default function Home() {
           </main>
 
           <footer className="flex items-center justify-between border-t border-border py-6 text-xs text-muted-foreground" style={{ borderColor: "var(--color-border)" }}>
-            <span>Pointery - self-hosted · BYOK · no data to us</span>
+            <span className="flex items-center gap-1.5">
+              <svg width="14" height="14" viewBox="0 0 32 32" fill="none" stroke="var(--color-primary)" strokeWidth="5" strokeLinecap="round" aria-hidden="true"><circle cx="15" cy="17" r="9" /><circle cx="21.4" cy="10.6" r="2.25" fill="var(--color-background)" stroke="none" /></svg>
+              Pointery - self-hosted · BYOK · no data to us
+            </span>
             <span>{demo && (<><Link href="/demo/settings" className="underline">Demo settings</Link> · </>)}<Link href="/pointery" className="underline">Settings</Link> · POINTERY_PROMPT.md ships on purchase</span>
           </footer>
         </div>
