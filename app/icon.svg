@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .ring { stroke: #235789; }
+    .dot { fill: #FDFFFC; }
+    @media (prefers-color-scheme: dark) {
+      .ring { stroke: #FDFFFC; }
+      .dot { fill: #235789; }
+    }
+  </style>
+  <circle class="ring" cx="15" cy="17" r="8" fill="none" stroke-width="7" stroke-linecap="round"/>
+  <circle class="dot" cx="20.7" cy="11.3" r="3" stroke="none"/>
+</svg>
