@@ -54,7 +54,7 @@ const TRIES = [
   "Mark deal as won",
 ];
 
-const WIRE = `npx pointery init   # context + config + prompt + settings page
+const WIRE = `npx pointery init   # context + config + prompt
 
 // layout.tsx - mount once, gated off marketing pages
 import { Pointery } from "pointery";
@@ -133,7 +133,7 @@ export default function Home() {
               {demo ? (
                 <>
                   <Link href="/demo" className="py-save rounded-full px-6 py-3 text-sm font-semibold text-white">Open the live demo</Link>
-                  <Link href="/pointery" className="rounded-full border border-border bg-surface px-6 py-3 text-sm font-semibold hover:bg-surface-muted" style={{ borderColor: "var(--color-border)" }}>Theme it in settings</Link>
+                  <Link href="/pointery" className="rounded-full border border-border bg-surface px-6 py-3 text-sm font-semibold hover:bg-surface-muted" style={{ borderColor: "var(--color-border)" }}>See status</Link>
                 </>
               ) : (
                 <>
@@ -176,10 +176,11 @@ export default function Home() {
 
             <div className="mt-4 grid w-full gap-4 text-left sm:grid-cols-2">
               <div className="py-card p-5">
-                <h2 className="font-semibold">Tune it in /pointery</h2>
+                <h2 className="font-semibold">Tune it in pointery.config.json</h2>
                 <p className="mt-2 text-sm leading-6" style={{ color: "var(--color-text-secondary)" }}>
-                  Shortcut recorder (Shift+A, Cmd+K, or your own combo), brand color + radius, position, suggestions -
-                  live preview, status pills for ask / LLM / context, auto-save to disk with a Save button.
+                  Shortcut, brand color + radius, closed launcher, position, suggestions, per-page routes -
+                  validated against the shipped schema with <code className="font-mono text-[13px]" style={{ color: "var(--color-text-primary)" }}>npx pointery config --validate</code>.
+                  /pointery shows live status: ask reachability, LLM setup, context counts.
                 </p>
                 {demo
                   ? <Link href="/pointery" className="mt-3 inline-block text-sm font-medium hover:underline" style={{ color: "var(--color-primary)" }}>Open settings →</Link>
@@ -199,8 +200,8 @@ export default function Home() {
               <div className="py-card mt-4 w-full p-5 text-left">
                 <h2 className="font-semibold">The demo CRM (dev-only)</h2>
                 <p className="mt-2 text-sm leading-6" style={{ color: "var(--color-text-secondary)" }}>
-                  Dashboard, pipeline (Export CSV, mark-won via event, row pulse), contacts (invite, search), settings stubs -
-                  18 anchors over 5 pages plus the /pointery ones, 3 guides (invite / export / close), 3 actions.
+                  Dashboard, pipeline (Export CSV, mark-won via event, row pulse), contacts (invite, search), tasks + stage filter, settings stubs -
+                  19 anchors over 5 pages, 5 guides (invite / export / close / tidy / rename), 4 actions.
                   It 404s in production unless <code className="font-mono text-[13px]" style={{ color: "var(--color-text-primary)" }}>POINTERY_DEMO=1</code>.
                 </p>
                 <Link href="/demo" className="mt-3 inline-block text-sm font-medium hover:underline" style={{ color: "var(--color-primary)" }}>Open the demo →</Link>
