@@ -16,9 +16,8 @@ function sanitizePlan(raw: unknown, context: PointeryContext, planMax = 4): Poin
     const spot = (s as { spot?: unknown }).spot;
     if (typeof spot !== "string" || !byId.has(spot)) return [];
     const e = byId.get(spot)!;
-    const go = typeof (s as { go?: unknown }).go === "string" && (context.entries ?? []).some((x) => x.page === (s as { go: string }).go)
-      ? (s as { go: string }).go
-      : e.page;
+    // A step's page comes from the map, like top-level go - the model picks the spot, never the page.
+    const go = e.page;
     const f = typeof (s as { filter?: unknown }).filter === "string" ? (s as { filter: string }).filter.trim().slice(0, 80) : "";
     return [{
       text: e.type === "button" ? `Click ${e.label}` : `Go to ${e.label}`,
@@ -113,7 +112,7 @@ function systemPromptFor(
   const section = (title: string, items: string[], sep = ", ") => (items.length ? `\n${title}: ${items.join(sep)}` : "");
   return (
     `Route a user's in-app question. Reply with JSON only, using only the keys you need: {"spot","action","filter","answer","hint","guide":{"id"},"plan":{"title","steps":[{"spot"}]}}. ` +
-    `spot: an entry id. action: an action name, only if they ask to do it. guide.id: a flow id. plan: only for two or more separate tasks. filter: the row text to find, only with a [rows] spot. Nothing fits: {}.` +
+    `spot: an entry id. action: an action name, only if they ask to do it. guide.id: a flow id. plan: only for two or more separate tasks. filter: the row text to find, only with a [rows] spot. answer: at most two short sentences. Nothing fits: {}.` +
     section("Best matches (id|page|label|purpose)", matched.entries.map((e) => `\n${[e.id, e.page, e.label, e.for ?? ""].map(cell).join("|")}${rowsTag(e)}`), "") +
     section("Other entries", others.map((e) => brief(e.id, e.label) + rowsTag(e))) +
     section("Flows", flows.map((f) => brief(f.id, f.title))) +
