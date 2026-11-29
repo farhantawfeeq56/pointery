@@ -83,7 +83,7 @@ Rules for that code:
 
 ## Releasing to npm
 
-`.github/workflows/publish.yml` publishes `packages/pointery` when a PR that changes it is merged into `main`. It bumps the version, runs lint and build, publishes, then commits the bump and a `pointery-v*` tag back to `main`.
+`.github/workflows/publish.yml` publishes `packages/pointery` when a PR that changes it is merged into `main`. It bumps the version, runs lint and build, publishes, then commits the bump and a `pointery-v*` tag back to `main` and creates a GitHub release for the tag.
 
 **Merging is releasing.** A published version goes straight to public npm and its number can't be reused. Don't merge a PR that touches `packages/pointery` until the maintainers have said to release.
 

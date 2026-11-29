@@ -157,3 +157,16 @@ jobs:
           # that is already on npm.
           git pull --rebase --autostash origin main
           git push origin HEAD:main
+
+      # Shows the version on the repository page. The package is already on npm
+      # by now, so a failure here must not fail the run.
+      - name: Create the GitHub release
+        if: steps.plan.outputs.release == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEXT: ${{ steps.version.outputs.next }}
+        run: |
+          set -euo pipefail
+          gh release create "pointery-v$NEXT" --verify-tag --title "pointery v$NEXT" \
+            --notes "Published to npm: https://www.npmjs.com/package/pointery/v/$NEXT"
