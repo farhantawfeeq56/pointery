@@ -15,7 +15,8 @@
   "allowActions": [
     "mark-won",
     "invite-teammate",
-    "export-pipeline"
+    "export-pipeline",
+    "clear-completed-tasks"
   ],
   "labels": {
     "placeholder": "Ask \"where is export?\" or \"how do I invite?\"",
@@ -24,11 +25,19 @@
   },
   "endpoint": "/api/ask",
   "routes": {
+    "/demo": {
+      "suggestions": [
+        "Where are my tasks?",
+        "Clear completed tasks",
+        "How do I invite a teammate?"
+      ]
+    },
     "/demo/pipeline": {
       "suggestions": [
         "Show me the pipeline table",
         "Where is the Acme deal?",
-        "Walk me through closing a deal"
+        "Walk me through closing a deal",
+        "Where is the stage filter?"
       ]
     }
   },
