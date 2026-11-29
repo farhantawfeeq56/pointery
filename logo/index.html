@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pointery — logo ideas (local only)</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --ink:#e6edf3; --dim:#8b949e; --acc:#7ee787; }
+  * { box-sizing:border-box; font-family:system-ui,-apple-system,sans-serif; }
+  body { background:var(--bg); color:var(--ink); margin:0; padding:32px 20px 64px; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  p.sub { color:var(--dim); margin:0 0 24px; font-size:14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; max-width:1200px; margin:0 auto; }
+  .card { background:var(--card); border:1px solid #30363d; border-radius:12px; padding:20px; }
+  .card h2 { font-size:15px; margin:0 0 2px; }
+  .card p { font-size:12.5px; color:var(--dim); margin:0 0 12px; min-height:32px; }
+  .stage { height:120px; display:flex; align-items:center; justify-content:center; color:var(--ink); }
+  .stage svg { width:72px; height:72px; }
+  .fav { display:flex; align-items:center; gap:14px; margin-top:12px; padding-top:12px; border-top:1px solid #30363d; }
+  .fav .chip { display:flex; align-items:center; gap:6px; font-size:11px; color:var(--dim); }
+  .on-light { background:#fff; border-radius:6px; padding:4px; display:inline-flex; color:#111; }
+  .on-dark { background:#000; border-radius:6px; padding:4px; display:inline-flex; color:#fff; }
+
+  /* 1 — landing dot: ring pings, dot pops */
+  @keyframes ping { 0%{transform:scale(.6);opacity:.9} 70%{transform:scale(1.25);opacity:0} 100%{transform:scale(1.25);opacity:0} }
+  @keyframes pop { 0%,100%{transform:scale(1)} 12%{transform:scale(1.5)} 24%{transform:scale(1)} }
+  .a1-ring { transform-origin:16px 16px; animation:ping 2s ease-out infinite; }
+  .a1-dot { transform-origin:16px 16px; animation:pop 2s ease-out infinite; }
+
+  /* 2 — path: line draws, arrival dot pops */
+  @keyframes draw { 0%{stroke-dashoffset:9} 35%{stroke-dashoffset:0} 80%{stroke-dashoffset:0} 100%{stroke-dashoffset:-9} }
+  .a2-line { stroke-dasharray:9; animation:draw 2.2s ease-in-out infinite; }
+  .a2-dot { transform-origin:25px 16px; animation:pop 2.2s ease-out infinite; }
+
+  /* 3 — ask gap: arc draws, dot blinks */
+  @keyframes blink { 0%,60%,100%{opacity:1} 70%,90%{opacity:.15} }
+  @keyframes drawarc { 0%{stroke-dashoffset:52} 45%{stroke-dashoffset:0} 85%{stroke-dashoffset:0} 100%{stroke-dashoffset:-52} }
+  .a3-arc { stroke-dasharray:52; animation:drawarc 2.4s ease-in-out infinite; }
+  .a3-dot { animation:blink 2.4s infinite; }
+
+  /* 4 — focus: corners breathe */
+  @keyframes breathe { 0%,100%{transform:translate(0,0)} 50%{transform:translate(var(--dx),var(--dy))} }
+  .a4 { animation:breathe 2s ease-in-out infinite; }
+  .a4.tl{--dx:1.6px;--dy:1.6px} .a4.tr{--dx:-1.6px;--dy:1.6px}
+  .a4.br{--dx:-1.6px;--dy:-1.6px} .a4.bl{--dx:1.6px;--dy:-1.6px}
+
+  /* 5 — sweep: arc orbits the dot */
+  @keyframes orbit { to { transform:rotate(360deg); } }
+  .a5-arc { transform-origin:16px 16px; animation:orbit 2s linear infinite; }
+  @keyframes pulse-dot { 0%,100%{transform:scale(1)} 50%{transform:scale(1.3)} }
+  .a5-dot { transform-origin:16px 16px; animation:pulse-dot 2s ease-in-out infinite; }
+</style>
+</head>
+<body>
+<h1>Pointery — 5 logo ideas</h1>
+<p class="sub">No pointer/cursor icon. All single-color (<code>currentColor</code>), stroke-based, CSS-animatable. Favicon row shows 32px + 16px on light &amp; dark.</p>
+<div class="grid">
+
+  <div class="card">
+    <h2>1 · Landing dot</h2>
+    <p>"Taken exactly there." Ring pings, dot lands. Best at 16px: solid center survives.</p>
+    <div class="stage">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+        <circle class="a1-ring" cx="16" cy="16" r="9"/>
+        <circle cx="16" cy="16" r="9" opacity=".35"/>
+        <circle class="a1-dot" cx="16" cy="16" r="3" fill="currentColor" stroke="none"/>
+      </svg>
+    </div>
+    <div class="fav">
+      <span class="chip"><span class="on-light"><svg width="16" height="16" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3"><circle cx="16" cy="16" r="9"/><circle cx="16" cy="16" r="3" fill="currentColor" stroke="none"/></svg></span>16</span>
+      <span class="chip"><span class="on-dark"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3"><circle cx="16" cy="16" r="9"/><circle cx="16" cy="16" r="3" fill="currentColor" stroke="none"/></svg></span>32</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2 · Path (ask → there)</h2>
+    <p>Hollow dot asks, line draws, solid dot arrives. Type → taken there, in one glyph.</p>
+    <div class="stage">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+        <circle cx="7" cy="16" r="3.5"/>
+        <line class="a2-line" x1="11.5" y1="16" x2="20.5" y2="16"/>
+        <circle class="a2-dot" cx="25" cy="16" r="3.5" fill="currentColor" stroke="none"/>
+      </svg>
+    </div>
+    <div class="fav">
+      <span class="chip"><span class="on-light"><svg width="16" height="16" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3"><circle cx="7" cy="16" r="3.5"/><line x1="11.5" y1="16" x2="20.5" y2="16"/><circle cx="25" cy="16" r="3.5" fill="currentColor" stroke="none"/></svg></span>16</span>
+      <span class="chip"><span class="on-dark"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3"><circle cx="7" cy="16" r="3.5"/><line x1="11.5" y1="16" x2="20.5" y2="16"/><circle cx="25" cy="16" r="3.5" fill="currentColor" stroke="none"/></svg></span>32</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>3 · Ask gap</h2>
+    <p>A "?" reduced to arc + dot. Arc draws, dot blinks. Most ownable, weakest at 16px.</p>
+    <div class="stage">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+        <path class="a3-arc" d="M 25 13 A 10 10 0 1 0 27 18"/>
+        <circle class="a3-dot" cx="16" cy="24.5" r="2.6" fill="currentColor" stroke="none"/>
+      </svg>
+    </div>
+    <div class="fav">
+      <span class="chip"><span class="on-light"><svg width="16" height="16" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M 25 13 A 10 10 0 1 0 27 18"/><circle cx="16" cy="24.5" r="2.6" fill="currentColor" stroke="none"/></svg></span>16</span>
+      <span class="chip"><span class="on-dark"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M 25 13 A 10 10 0 1 0 27 18"/><circle cx="16" cy="24.5" r="2.6" fill="currentColor" stroke="none"/></svg></span>32</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>4 · Focus frame</h2>
+    <p>Four corners close in on the right element — the highlight pulse, as a mark. Reads at any size.</p>
+    <div class="stage">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+        <path class="a4 tl" d="M 5 12 V 5 H 12"/>
+        <path class="a4 tr" d="M 20 5 H 27 V 12"/>
+        <path class="a4 br" d="M 27 20 V 27 H 20"/>
+        <path class="a4 bl" d="M 12 27 H 5 V 20"/>
+      </svg>
+    </div>
+    <div class="fav">
+      <span class="chip"><span class="on-light"><svg width="16" height="16" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M 5 12 V 5 H 12"/><path d="M 20 5 H 27 V 12"/><path d="M 27 20 V 27 H 20"/><path d="M 12 27 H 5 V 20"/></svg></span>16</span>
+      <span class="chip"><span class="on-dark"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M 5 12 V 5 H 12"/><path d="M 20 5 H 27 V 12"/><path d="M 27 20 V 27 H 20"/><path d="M 12 27 H 5 V 20"/></svg></span>32</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>5 · Sweep (guide)</h2>
+    <p>Dot with an orbiting trail — the walkthrough. Motion is the meaning; static form is just a dot + arc.</p>
+    <div class="stage">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+        <path class="a5-arc" d="M 16 3 A 13 13 0 0 1 29 16"/>
+        <circle class="a5-dot" cx="16" cy="16" r="3" fill="currentColor" stroke="none"/>
+      </svg>
+    </div>
+    <div class="fav">
+      <span class="chip"><span class="on-light"><svg width="16" height="16" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M 16 3 A 13 13 0 0 1 29 16"/><circle cx="16" cy="16" r="3" fill="currentColor" stroke="none"/></svg></span>16</span>
+      <span class="chip"><span class="on-dark"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M 16 3 A 13 13 0 0 1 29 16"/><circle cx="16" cy="16" r="3" fill="currentColor" stroke="none"/></svg></span>32</span>
+    </div>
+  </div>
+
+</div>
+<p class="sub" style="max-width:1200px;margin:24px auto 0">My take: <b>1</b> or <b>4</b> for favicon (solid, legible at 16px); <b>2</b> tells the product story best at large sizes. Open this file directly in a browser — animations run with pure CSS.</p>
+</body>
+</html>
