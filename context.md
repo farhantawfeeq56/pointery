@@ -692,3 +692,9 @@ New concept for /animations/1: full rounded square arrives, a vertex escapes and
 Vertex now becomes a dot before the wordmark (was direct squash-fade).
 
 - Shared phase 2: escape → hover → piece condenses (scale 0.15 + fade) as a dot pops in at the hover point → dot beats, drops with acceleration to text center, landing squash, horizontal stretch-fade as "Pointery" crossfades in. Timeline 5.2s → 5.6s.
+
+## Pass 91 (brand-assets, 2026-11-29)
+Removed logo animation lab; renamed branch for brand-asset work.
+
+- Deleted `app/animations/` (index + `/animations/1`) - animation exploration dropped.
+- Renamed local branch `animation-local` -> `brand-assets` (local only, not pushed).
