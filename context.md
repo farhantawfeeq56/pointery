@@ -705,3 +705,9 @@ Removed logo animation lab; renamed branch for brand-asset work.
 - `app/brand/1/page.tsx` renders the open-palette markup directly as a component (same `.pointery-palette` classes, suggestions + placeholder from `pointery.config.json`, filter-as-you-type with arrow/mouse active state, submit is a no-op).
 - Page-local `<style>` hides the global mount's closed launchers so only this palette shows. No package or config changes.
 - `pointery init --check` ok (note: its `key: "..."` scan false-positives on synthetic KeyboardEvent literals - avoided by not dispatching one here).
+
+## Pass 93 (brand-assets, 2026-11-29)
+/brand/2-7: standalone feedback showcases, same pattern as /brand/1.
+
+- /brand/2 toast (answer/asking/empty/unreachable switcher), /brand/3 pulse (kit `pulse()` on a mock anchor), /brand/4 navigate (mock URL bar + go-then-pulse), /brand/5 guide card (3-step Back/Next/Done), /brand/6 confirm dialog (Cancel/Confirm -> done), /brand/7 action outcomes (done/blocked/missing/ambiguous stacked, static-position demo override).
+- Each page hides the global mount's closed launchers like /brand/1. No package or config changes. `npm run lint` clean.
