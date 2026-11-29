@@ -1,28 +1,80 @@
 # Pointery - ask anything in-app, get taken there.
 
-Pointery is a drop-in kit for any SaaS. User presses Shift+A (or Cmd+K), types "where is export?" or "how do I invite a teammate?", and Pointery highlights the button, navigates to the right page, and walks them step-by-step. It can also answer ("pipeline is $20k") and act ("mark Acme as Won") with confirmation.
+Pointery is a drop-in, self-hosted kit for any SaaS. The user presses Shift+A (configurable), types "where is export?" or "how do I invite a teammate?", and Pointery highlights the button, navigates to the right page, and walks them step by step. It can also answer with a short sentence next to what it points at, and run allowlisted actions with confirmation.
+
+It is published on npm as [`pointery`](https://www.npmjs.com/package/pointery), public and MIT-licensed.
 
 CRM in the demo is just the demo. Pointery is the product.
 
 ## How it works - 3 parts
 
-1. **UI (pointery-kit npm):** `<Pointery/>` engine. Opens palette, shows toast, pulses `data-pointery="..."` element, navigates, walks guides Next/Back, runs allowlisted actions. Mount once in `layout.tsx`.
+1. **UI (`<Pointery/>`):** opens the palette, shows a toast, pulses the `data-pointery="..."` element, navigates, walks guides with Next/Back, and runs allowlisted actions. Mount it once in `layout.tsx`.
 
-2. **Map (pointery.context.json):** Where things live. `{entries[{id,page,label,for}], flows[{title,steps:[entryId]}], actions[{name,confirm,at}]}`. Built by their coding agent running our prompt, not by us.
+2. **Map (`pointery.context.json`, yours):** where things live. Built by your coding agent running our prompt, not by us.
 
-3. **Brain (their key):** `resolver(query, context)` - their LLM call in their `/api/ask` route (OpenAI/Anthropic/Gemini). We ship adapters, they pay key costs. No calls to us, no data to us.
+   ```
+   {
+     entries: [{ id, page, label, for, type?, aliases?, rows? }],
+     flows:   [{ id, title, steps: [entryId], aliases? }],
+     actions: [{ name, label?, confirm?, at?, aliases? }],
+     pins?:   [{ match, aliases?, spot?, go?, action?, guide?, hint? }]
+   }
+   ```
 
-Loop: type → resolver(query+context) → `{spot,go,action}` → UI pulses/navigates/executes.
+   It holds stable anchors only: no sentences, no live values, no per-record ids. `pins` are curated phrases that win before keyword scoring. Keep it to about 40 entries and 10 flows.
+
+3. **Brain (your key):** `createAskHandler` in your own `/api/ask` route. Keyword matching runs first, so confident `where/how/do` questions cost nothing. Anything it can't settle goes to your LLM: the best-matching entries with their purpose, the other entries by name only. OpenAI-compatible endpoints are the default, and Anthropic and Gemini URLs are detected from the host. You pay your provider. No calls to us, no data to us.
+
+Loop: type → `/api/ask` → `{ spot, go, action, guide, plan, answer }` → UI pulses, navigates or executes. Model output is untrusted: ids that aren't in the map are dropped.
+
+## Install
+
+```bash
+npm i pointery
+npx pointery init
+```
+
+`init` writes `pointery.context.json`, `pointery.config.json`, `POINTERY_PROMPT.md` and a sync block in `AGENTS.md`.
+
+```tsx
+// app/layout.tsx - mount once, next to {children}
+import { Pointery } from "pointery";
+import "pointery/styles.css";
+
+<Pointery />;
+```
+
+```ts
+// app/api/ask/route.ts - your endpoint, your key
+import { createAskHandler, type PointeryContext } from "pointery";
+import context from "@/pointery.context.json";
+
+export const POST = createAskHandler(context as PointeryContext, {
+  llm: {
+    url: process.env.POINTERY_LLM_URL ?? "",
+    key: process.env.POINTERY_LLM_KEY ?? "",
+    model: process.env.POINTERY_LLM_MODEL ?? "",
+  },
+});
+```
+
+The LLM settings are required: without them every question returns `LLM_NOT_CONFIGURED`. The model defaults to `gpt-4o-mini` on api.openai.com and must be set for other providers.
 
 ## POINTERY_PROMPT.md - the map-maker
 
-Separate .md we deliver on purchase. They paste into Cursor/Claude: "scan app/**, add stable data-pointery ids, output pointery.context.json, only real selectors, mark destructive confirm:true, re-run when UI changes." Kept separate from npm so we can update it without re-publishing. Different version per stack (Next/Vue/HTML).
+`npx pointery init` writes it into your project. Paste it into your coding agent: it scans `app/**`, adds stable `data-pointery` ids, writes `pointery.context.json` using only real selectors, marks destructive actions `confirm: true`, and keeps the map current when the UI changes. `npx pointery init --check` catches drift between the code and the map.
+
+There is one version, for Next.js. `<Pointery/>` is React and Next only.
 
 ## Customization
 
-All via props, no hosted dashboard:
-`<Pointery trigger="shift+a" theme={{primary,radius,fontFamily}} position animation suggestions allowActions labels />` + CSS vars `--pointery-*` for white-label.
-Options UI = `<PointeryStudio/>` in same package, mounted at `/pointery` - color pickers, shortcut recorder, toggles → writes `pointery.config.json` locally. Same as static playground on docs site. Separate import so no bundle bloat.
+All through props, with no hosted dashboard:
+
+`<Pointery trigger="shift+a" theme={{ primary, radius, fontFamily }} position animation closed suggestions allowActions labels routes />`
+
+CSS variables (`--pointery-*`) cover white-labelling. `pointery.config.json` holds the same settings for your app to pass in as props; `node_modules/pointery/schema.json` lists every key, and `npx pointery config --validate` checks the file.
+
+Actions are blocked unless listed in `allowActions`, and ask for confirmation unless the map sets `confirm: false`. Pass `onAction` to run your own logic.
 
 ## Error codes - support lookup
 
@@ -33,16 +85,12 @@ Every failure shows the user a plain sentence plus a stable code. User reports t
 | LLM_NOT_CONFIGURED | setup isn't finished | set `POINTERY_LLM_URL` + `POINTERY_LLM_KEY` + `POINTERY_LLM_MODEL` in `.env.local`, restart |
 | LLM_UNAUTHORIZED | the helper was refused | key invalid or no model access - check provider dashboard, rotate key |
 | LLM_RATE_LIMITED | the helper is busy | quota / rate limit - wait, retry, check plan |
-| LLM_UPSTREAM_ERROR | the helper failed | provider 5xx - check provider status, retry |
+| LLM_UPSTREAM_ERROR | the helper failed | provider error - check provider status, URL and model id, retry |
 | LLM_REQUEST_FAILED | couldn't get an answer | server can't reach the LLM endpoint - check URL, egress, DNS |
 | ASK_UNREACHABLE | can't reach the helper | `/api/ask` down or offline - check endpoint mounted, connection |
 | ASK_BAD_RESPONSE | unexpected reply | endpoint returned non-JSON - custom handler must return JSON |
 | ASK_TIMEOUT | taking too long | over `timing.askMs` (30s) - retry, or raise the timeout |
 
-## Business model
+## License
 
-Self-hosted, BYOK. Private npm / repo / zip.
-- One-time: as-is, no support.
-- Retainer: updates, new adapters, prompt fixes, framework ports.
-
-What npm install does: copies UI + adapters + CLI. `npx pointery init` drops starter context + prompt pointer. Agent fills context. Dev wires 10 lines. Done.
+MIT.
