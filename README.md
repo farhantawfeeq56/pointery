@@ -1,5 +1,7 @@
 # Pointery - ask anything in-app, get taken there.
 
+[![npm](https://img.shields.io/npm/v/pointery)](https://www.npmjs.com/package/pointery)
+
 Pointery is a drop-in, self-hosted kit for any SaaS. The user presses Shift+A (configurable), types "where is export?" or "how do I invite a teammate?", and Pointery highlights the button, navigates to the right page, and walks them step by step. It can also answer with a short sentence next to what it points at, and run allowlisted actions with confirmation.
 
 It is published on npm as [`pointery`](https://www.npmjs.com/package/pointery), public and MIT-licensed.
