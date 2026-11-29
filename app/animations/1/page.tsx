@@ -7,10 +7,10 @@ type Variant = (typeof VARIANTS)[number];
 
 const NAMES: Record<Variant, string> = {
   1: "Draw-on",
-  2: "Focus pull",
-  3: "Letter stagger",
-  4: "Iris reveal",
-  5: "Spring pop",
+  2: "Wipe",
+  3: "Rise",
+  4: "Radar sweep",
+  5: "Stamp",
 };
 
 function Mark({ draw = false }: { draw?: boolean }) {
@@ -39,19 +39,8 @@ function Lockup({ variant }: { variant: Variant }) {
   return (
     <div className={`anim-stage v${variant}`}>
       <div className="anim-logo">
-        <Mark draw={variant === 1 || variant === 3} />
+        <Mark draw={variant === 1} />
       </div>
-      {variant === 3 ? (
-        <p className="anim-wordmark" aria-label="Pointery">
-          {"Pointery".split("").map((ch, i) => (
-            <span key={i} className="anim-ch" style={{ animationDelay: `${0.35 + i * 0.055}s` }}>
-              {ch}
-            </span>
-          ))}
-        </p>
-      ) : (
-        <p className="anim-wordmark">Pointery</p>
-      )}
     </div>
   );
 }
@@ -75,48 +64,36 @@ export default function LogoAnimationPage() {
 
   return (
     <>
-      <link rel="preconnect" href="https://fonts.googleapis.com" />
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-      {/* eslint-disable-next-line @next/next/no-page-custom-font -- Figtree wordmark under test */}
-      <link
-        href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap"
-        rel="stylesheet"
-      />
       <style>{`
         .anim-wrap { font-family: "Figtree", ui-sans-serif, system-ui, sans-serif; background: #FDFFFC; color: #020100; }
         .anim-stage { position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; }
-        .anim-wordmark { font-family: "Figtree", ui-sans-serif, system-ui, sans-serif; font-weight: 700; font-size: 40px; letter-spacing: -0.02em; line-height: 1; }
         .anim-logo { display: grid; place-items: center; }
 
         /* v1 draw-on */
         .v1 .anim-draw path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: anim-draw 2s ease-in-out both; }
-        .v1 .anim-wordmark { opacity: 0; animation: anim-rise 0.8s ease-out 0.5s both; }
         @keyframes anim-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-        @keyframes anim-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
-        /* v2 focus pull */
-        .v2 .anim-logo { animation: anim-focus 1.1s ease-out both; }
-        .v2 .anim-wordmark { opacity: 0; animation: anim-focus 1.1s ease-out 0.3s both; }
-        @keyframes anim-focus { from { opacity: 0; transform: scale(0.92); filter: blur(14px); } 60% { filter: blur(2px); } to { opacity: 1; transform: scale(1); filter: blur(0); } }
+        /* v2 wipe */
+        .v2 .anim-logo { animation: anim-wipe 1s ease-out both; }
+        @keyframes anim-wipe { from { clip-path: inset(0 100% 0 0); opacity: 0; } 15% { opacity: 1; } to { clip-path: inset(0 0 0 0); opacity: 1; } }
 
-        /* v3 letter stagger */
-        .v3 .anim-draw path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: anim-draw 1.2s ease-in-out both; }
-        .v3 .anim-ch { display: inline-block; opacity: 0; animation: anim-rise 0.5s ease-out both; }
-        .v3 .anim-wordmark { opacity: 1; }
+        /* v3 rise */
+        .v3 .anim-logo { animation: anim-up 0.9s ease-out both; }
+        @keyframes anim-up { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
 
-        /* v4 iris reveal */
-        .v4.anim-stage { animation: anim-iris 1.4s ease-out both; }
-        @keyframes anim-iris { from { clip-path: circle(0% at 50% 42%); opacity: 0; } 15% { opacity: 1; } to { clip-path: circle(75% at 50% 42%); opacity: 1; } }
+        /* v4 radar sweep */
+        @property --sweep { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+        .v4 .anim-logo { animation: anim-sweep 1.2s ease-out both; -webkit-mask: conic-gradient(from 0deg at 50% 50%, #000 var(--sweep), transparent var(--sweep)); mask: conic-gradient(from 0deg at 50% 50%, #000 var(--sweep), transparent var(--sweep)); }
+        @keyframes anim-sweep { from { --sweep: 0deg; opacity: 0; } 10% { opacity: 1; } to { --sweep: 360deg; opacity: 1; } }
 
-        /* v5 spring pop */
-        .v5 .anim-logo { animation: anim-pop 0.9s cubic-bezier(0.2, 1.4, 0.36, 1) both; }
-        .v5 .anim-wordmark { opacity: 0; animation: anim-rise 0.6s ease-out 0.45s both; }
-        @keyframes anim-pop { from { opacity: 0; transform: scale(0); } 60% { opacity: 1; transform: scale(1.08); } to { opacity: 1; transform: scale(1); } }
+        /* v5 stamp */
+        .v5 .anim-logo { animation: anim-stamp 0.9s ease-out both; }
+        @keyframes anim-stamp { from { opacity: 0; transform: scale(2.4); } 60% { opacity: 1; } to { opacity: 1; transform: scale(1); } }
 
         @media (prefers-reduced-motion: reduce) {
           .anim-stage *, .anim-stage { animation: none !important; }
-          .v1 .anim-draw path, .v3 .anim-draw path { stroke-dashoffset: 0; }
-          .anim-wordmark, .anim-ch { opacity: 1 !important; transform: none !important; filter: none !important; }
+          .v1 .anim-draw path { stroke-dashoffset: 0; }
+          .v4 .anim-logo { -webkit-mask: none; mask: none; }
         }
       `}</style>
       <div className="anim-wrap flex min-h-screen flex-1 flex-col">

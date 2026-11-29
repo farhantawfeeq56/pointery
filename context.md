@@ -675,3 +675,9 @@ Replaced rejected logo variants 2-5 (kept 1 draw-on). All intros from blank, pla
 
 - 2 focus pull (unblur + settle), 3 letter stagger (mark draws fast, "Pointery" letters rise each 55ms), 4 iris reveal (clip-path circle grows), 5 spring pop (scale overshoot, no bounce).
 - Removed halo/orbit/sheen/drop keyframes; reduced-motion shows static lockup.
+
+## Pass 90d (animation-local, 2026-11-29)
+Second replacement of variants 2-5 (mark-only, no text). Kept 1 draw-on.
+
+- 2 wipe (curtain reveal), 3 rise (fade + rise), 4 radar sweep (conic mask sweep via @property, graceful fallback to fade), 5 stamp (zoom-out settle).
+- Reduced-motion unmasks v4.
