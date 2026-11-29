@@ -711,3 +711,8 @@ Removed logo animation lab; renamed branch for brand-asset work.
 
 - /brand/2 toast (answer/asking/empty/unreachable switcher), /brand/3 pulse (kit `pulse()` on a mock anchor), /brand/4 navigate (mock URL bar + go-then-pulse), /brand/5 guide card (3-step Back/Next/Done), /brand/6 confirm dialog (Cancel/Confirm -> done), /brand/7 action outcomes (done/blocked/missing/ambiguous stacked, static-position demo override).
 - Each page hides the global mount's closed launchers like /brand/1. No package or config changes. `npm run lint` clean.
+
+## Pass 94 (brand-assets, 2026-11-29)
+/brand/3: mock app screen with static pulse.
+
+- Replaced the click-to-pulse button with a fake browser window (/demo/pipeline: toolbar + Export anchor + deal rows). The anchor carries the kit's `.pointery-pulse` class with animation frozen and a static ring shadow so the full highlight is visible in the still. `npm run lint` clean.
