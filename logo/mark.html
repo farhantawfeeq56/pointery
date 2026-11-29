@@ -19,23 +19,24 @@
   .fav .row { display:flex; align-items:center; gap:6px; font-size:11px; opacity:.75; }
   .c-light { background:#FDFFFC; color:#020100; }
   .c-dark { background:#020100; color:#FDFFFC; border-color:#020100; }
+  .mk { fill:none; stroke-width:5; stroke-linecap:round; stroke-linejoin:round; }
 </style>
 </head>
 <body>
-<h1>Master mark · the ring</h1>
-<p class="sub">One shape, nothing inside. Blue on light, white on dark.</p>
+<h1>Master mark · open-corner square</h1>
+<p class="sub">Rounded square, top-right vertex missing. One path, one color per mode.</p>
 <div class="grid">
 
   <div class="card c-light">
     <h2>mark.svg · for light</h2>
     <p>Use on <code>#FDFFFC</code> / light surfaces.</p>
     <div class="stage">
-      <svg viewBox="0 0 32 32" fill="none" stroke="#235789" stroke-width="5" stroke-linecap="round"><circle cx="16" cy="16" r="9"/></svg>
+      <svg viewBox="0 0 32 32" class="mk" stroke="#235789"><path d="M 12 8 H 19 M 24 13 V 20 A 4 4 0 0 1 20 24 H 12 A 4 4 0 0 1 8 20 V 12 A 4 4 0 0 1 12 8"/></svg>
     </div>
     <div class="fav">
-      <span class="row"><svg width="16" height="16" viewBox="0 0 32 32" fill="none" stroke="#235789" stroke-width="5"><circle cx="16" cy="16" r="9"/></svg>16</span>
-      <span class="row"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#235789" stroke-width="5"><circle cx="16" cy="16" r="9"/></svg>32</span>
-      <span class="row"><svg width="48" height="48" viewBox="0 0 32 32" fill="none" stroke="#235789" stroke-width="5"><circle cx="16" cy="16" r="9"/></svg>48</span>
+      <span class="row"><svg width="16" height="16" viewBox="0 0 32 32" class="mk" stroke="#235789"><path d="M 12 8 H 19 M 24 13 V 20 A 4 4 0 0 1 20 24 H 12 A 4 4 0 0 1 8 20 V 12 A 4 4 0 0 1 12 8"/></svg>16</span>
+      <span class="row"><svg width="32" height="32" viewBox="0 0 32 32" class="mk" stroke="#235789"><path d="M 12 8 H 19 M 24 13 V 20 A 4 4 0 0 1 20 24 H 12 A 4 4 0 0 1 8 20 V 12 A 4 4 0 0 1 12 8"/></svg>32</span>
+      <span class="row"><svg width="48" height="48" viewBox="0 0 32 32" class="mk" stroke="#235789"><path d="M 12 8 H 19 M 24 13 V 20 A 4 4 0 0 1 20 24 H 12 A 4 4 0 0 1 8 20 V 12 A 4 4 0 0 1 12 8"/></svg>48</span>
     </div>
   </div>
 
@@ -43,12 +44,12 @@
     <h2>mark-dark.svg · for dark</h2>
     <p>Use on <code>#020100</code> / dark surfaces.</p>
     <div class="stage">
-      <svg viewBox="0 0 32 32" fill="none" stroke="#FDFFFC" stroke-width="5" stroke-linecap="round"><circle cx="16" cy="16" r="9"/></svg>
+      <svg viewBox="0 0 32 32" class="mk" stroke="#FDFFFC"><path d="M 12 8 H 19 M 24 13 V 20 A 4 4 0 0 1 20 24 H 12 A 4 4 0 0 1 8 20 V 12 A 4 4 0 0 1 12 8"/></svg>
     </div>
     <div class="fav">
-      <span class="row"><svg width="16" height="16" viewBox="0 0 32 32" fill="none" stroke="#FDFFFC" stroke-width="5"><circle cx="16" cy="16" r="9"/></svg>16</span>
-      <span class="row"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#FDFFFC" stroke-width="5"><circle cx="16" cy="16" r="9"/></svg>32</span>
-      <span class="row"><svg width="48" height="48" viewBox="0 0 32 32" fill="none" stroke="#FDFFFC" stroke-width="5"><circle cx="16" cy="16" r="9"/></svg>48</span>
+      <span class="row"><svg width="16" height="16" viewBox="0 0 32 32" class="mk" stroke="#FDFFFC"><path d="M 12 8 H 19 M 24 13 V 20 A 4 4 0 0 1 20 24 H 12 A 4 4 0 0 1 8 20 V 12 A 4 4 0 0 1 12 8"/></svg>16</span>
+      <span class="row"><svg width="32" height="32" viewBox="0 0 32 32" class="mk" stroke="#FDFFFC"><path d="M 12 8 H 19 M 24 13 V 20 A 4 4 0 0 1 20 24 H 12 A 4 4 0 0 1 8 20 V 12 A 4 4 0 0 1 12 8"/></svg>32</span>
+      <span class="row"><svg width="48" height="48" viewBox="0 0 32 32" class="mk" stroke="#FDFFFC"><path d="M 12 8 H 19 M 24 13 V 20 A 4 4 0 0 1 20 24 H 12 A 4 4 0 0 1 8 20 V 12 A 4 4 0 0 1 12 8"/></svg>48</span>
     </div>
   </div>
 
