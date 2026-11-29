@@ -655,3 +655,10 @@ Cheaper-per-item, wider-coverage model context (#16). Kit change.
 - `npm run golden` (`-- --live` uses `.env.local`): 20 queries. Right anchor available 9/19 -> 18/18; live (z-ai/glm-5.3-flash, 3 runs) 30/60 -> 59/60.
 - Cost went up: avg prompt per call 162 -> 204 tokens (o200k), and more asks reach the model (33 -> 42 of 60) because wrong local hits are gone. Combo prompts 243 -> 237.
 - Full prompts did shrink: wordy demo question 409 -> 298; synthetic 40-entry map 542 -> 463 (one question), 1016 -> 543 (two-part).
+
+## Pass 90 (animation-local, 2026-11-29)
+Logo animation lab: `/animations` index + `/animations/1` with 5 logo variants.
+
+- `app/animations/page.tsx` - index listing animation tests (1 so far).
+- `app/animations/1/page.tsx` (client) - logo lockup (SVG mark + "Pointery" wordmark in Figtree, loaded via Google Fonts like the landing page) with 5 CSS-only variants: 1 draw-on, 2 pulse halo, 3 orbit dot, 4 shimmer sweep (gradient text on wordmark, glint on mark), 5 drop bounce. Floating segmented toolbar bottom-right + keys 1-5. `prefers-reduced-motion` disables motion.
+- Verified: `next typegen` + `tsc --noEmit` clean, `eslint app/animations` clean.
