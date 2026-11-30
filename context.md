@@ -726,3 +726,10 @@ vinext Cloudflare Workers setup (minimal). Still needs `npx cf auth login`, then
 - `eslint.config.mjs` now ignores `.cloudflare/**`, `.vinext/**`, `dist/**` (same pattern as `packages/pointery/dist`).
 - Verified: `npm run build:vinext` ok, `vinext-cloudflare deploy --dry-run` ok, `npm run lint` clean, `npm run build` ok (all routes).
 - Blocked: `cf` CLI has no auth (`wrangler login` does not transfer). Raw `cf deploy --temporary-account` also fails: cf autoconfig refuses workspace roots. Only `cf auth login` (or CLOUDFLARE_API_TOKEN) unblocks `npm run deploy:vinext`.
+
+## Pass 96 (cloudflare deploy, 2026-11-30)
+Deployed live: https://pointery-harness.webdesignbyft.workers.dev
+
+- Unblocked by `npx cf auth login` (wrangler login does not transfer to cf; raw `cf deploy --temporary-account` is also a dead end: cf autoconfig refuses workspace roots).
+- `npm run deploy:vinext` green: 53 assets uploaded, KV namespace `pointery-harness-vinext-kv-cache` auto-provisioned for VINEXT_KV_CACHE, Worker `pointery-harness` version 850a10bd.
+- Verified: `/` 200, `/api/ask` 503 LLM_NOT_CONFIGURED (fail-closed by design; no POINTERY_LLM_* secrets set on the Worker - keyword resolver still answers locally).
