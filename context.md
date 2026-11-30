@@ -785,3 +785,9 @@ Hero mock cache-bust: rename to hero-mock-v2.png.
 
 - Root cause for "can't see the change": `next/image` caches optimized bytes by URL, so swapping `public/hero-mock.png` kept serving the stale render. Renamed to `public/hero-mock-v2.png` (`git mv`) + `src` update in `app/page.tsx` - new URL forces a fresh optimize everywhere (dev, browser, CDN).
 - Verified live: dev HTML references hero-mock-v2, `GET /hero-mock-v2.png` md5-matches disk, optimized `/_next/image` URL returns 200. `npm run lint` clean, `npm run build` ok.
+
+## Pass 105 (brand-assets, 2026-11-30)
+Landing stripped to blank for brick-by-brick rebuild.
+
+- `app/page.tsx` - replaced full landing with empty full-height div.
+- Verified: not run (trivial JSX, no lint/build).
