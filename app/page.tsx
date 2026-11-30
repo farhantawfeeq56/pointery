@@ -138,8 +138,8 @@ export default function Home() {
             <Image
               src="/hero-mock.png"
               alt="Pointery palette answering questions, walking through closing a deal, and confirming an action inside the demo CRM"
-              width={1440}
-              height={900}
+              width={5760}
+              height={3600}
               priority
               className="mt-8 w-full max-w-5xl"
             />

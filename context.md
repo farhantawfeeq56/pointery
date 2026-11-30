@@ -772,3 +772,10 @@ Hero tighten: pills removed, mock in fold.
 
 - `app/page.tsx` - removed the "Drop-in kit" badge pill and the try-phrase pills row (incl. unused TRIES const); hero is now h1 + sub + CTAs only with tightened rhythm (main pt-8, h1 no top margin, sub mt-4, CTAs mt-6, mock mt-8) so the mock starts inside a 608px fold. Harness-only, no package/context changes.
 - Verified: `npm run lint` clean, `npm run build` ok.
+
+## Pass 103 (brand-assets, 2026-11-30)
+Hero mock refresh to latest asset.
+
+- `public/hero-mock.png` - re-copied from `D:/farhan/Downloads/Pointery/assets/Website mock - 1.png` (md5-verified identical; new version adds the query list top-right). Now 5760x3600, 2.7MB.
+- `app/page.tsx` - Image dims updated to 5760x3600 (same 8:5 ratio, layout unchanged).
+- Verified: `npm run lint` clean, `npm run build` ok.
