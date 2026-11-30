@@ -716,3 +716,13 @@ Removed logo animation lab; renamed branch for brand-asset work.
 /brand/3: mock app screen with static pulse.
 
 - Replaced the click-to-pulse button with a fake browser window (/demo/pipeline: toolbar + Export anchor + deal rows). The anchor carries the kit's `.pointery-pulse` class with animation frozen and a static ring shadow so the full highlight is visible in the still. `npm run lint` clean.
+
+## Pass 95 (cloudflare deploy, 2026-11-30)
+vinext Cloudflare Workers setup (minimal). Still needs `npx cf auth login`, then `npm run deploy:vinext`.
+
+- `vinext init --platform=cloudflare --cdn-cache=none --data-cache=none --image-optimization=none --no-prerender` (non-destructive; `next dev` still works, adds `dev/build/start/deploy:vinext` scripts, `vite.config.ts`, `cloudflare.config.ts`, `postcss.config.mjs`, `"type": "module"`, react 19.3.0 -> ^19.3.1).
+- Deploy demanded a persistent cache backend (`cacheComponents: true` in next.config counts as ISR): added KV data adapter (`kvDataAdapter()` in vite.config + `VINEXT_KV_CACHE: bindings.kv()` in cloudflare.config). Deploy will provision one KV namespace.
+- `postcss.config.mjs` (Tailwind for vinext) broke `next dev` until `@tailwindcss/postcss` finished installing (init's install hit EPERM); restart dev server after install.
+- `eslint.config.mjs` now ignores `.cloudflare/**`, `.vinext/**`, `dist/**` (same pattern as `packages/pointery/dist`).
+- Verified: `npm run build:vinext` ok, `vinext-cloudflare deploy --dry-run` ok, `npm run lint` clean, `npm run build` ok (all routes).
+- Blocked: `cf` CLI has no auth (`wrangler login` does not transfer). Raw `cf deploy --temporary-account` also fails: cf autoconfig refuses workspace roots. Only `cf auth login` (or CLOUDFLARE_API_TOKEN) unblocks `npm run deploy:vinext`.

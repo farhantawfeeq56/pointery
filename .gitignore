@@ -42,3 +42,6 @@ next-env.d.ts
 
 # kit build output (rebuild with `npm run kit:build`)
 /packages/pointery/dist
+/dist/
+.vinext/
+.cloudflare/
