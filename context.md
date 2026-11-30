@@ -1,11 +1,5 @@
 # Pointery - context
 
-## Pass 98 (brand-assets, 2026-11-30)
-/design: app color system as a swatch sheet.
-
-- `app/design/page.tsx` - static server component; every swatch mirrors a `:root` token in `app/globals.css` (brand, backgrounds, text, borders, states; notes the destructive=secondary / success=primary aliases). Hides the global Pointery launchers like /brand/*; no package or config changes.
-- Verified: `npm run lint` clean, `npm run build` ok (route `/design` prerendered).
-
 ## What this is
 Pointery = drop-in in-app ask-anything kit. Demo CRM proves it. No paywall yet.
 
@@ -746,3 +740,9 @@ Live on https://pointery.farhantawfeeq.com (200, valid SSL, correct title).
 - DNS was on GoDaddy; Workers custom domains need the name on Cloudflare, and the dashboard "add site" flow rejects subdomains, so onboarded the root `farhantawfeeq.com` (Connect/free, registration stays at GoDaddy). Cloudflare auto-imported records; Vercel-hosted subdomain CNAMEs kept byte-identical and grey-clouded (proxy OFF - orange breaks Vercel SSL). Nameservers switched at GoDaddy (evelyn/brad).
 - Deleted the interim GoDaddy CNAME `pointery -> workers.dev` (obsolete once DNS moved). Workers > pointery-harness > Domains & Routes > Add custom domain `pointery.farhantawfeeq.com`: attached (enabled, cert provisioned, took ~3 min to serve 200).
 - No code changes: repo has no hardcoded host (no metadataBase/canonical), so the app serves from any hostname as-is. Note: wrangler OAuth token is read-only for workers/domains (POST 10405), so the attach itself was a dashboard click; verification done via API + curl from here.
+
+## Pass 98 (brand-assets, 2026-11-30)
+/design: app color system as a swatch sheet.
+
+- `app/design/page.tsx` - static server component; every swatch mirrors a `:root` token in `app/globals.css` (brand, backgrounds, text, borders, states; notes the destructive=secondary / success=primary aliases). Hides the global Pointery launchers like /brand/*; no package or config changes.
+- Verified: `npm run lint` clean, `npm run build` ok (route `/design` prerendered).
