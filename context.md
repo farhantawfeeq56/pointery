@@ -797,3 +797,9 @@ Landing brick 1: hero line.
 
 - `app/page.tsx` - Figtree 400 line "Let your users search & take actions inside your app" at left 51 / top 56, foreground color.
 - Verified: not run (trivial JSX).
+
+## Pass 107 (brand-assets, 2026-11-30)
+Landing brick 1 tweak: hero line to h1.
+
+- `app/page.tsx` - p to h1, text-5xl font-medium, Figtree 500/600 added.
+- Verified: not run (trivial JSX).
