@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { isDemoEnabled } from "@/lib/demo";
 
@@ -150,6 +151,15 @@ export default function Home() {
                 <span key={t} className="py-inset rounded-full px-3 py-1.5 font-medium">“{t}”</span>
               ))}
             </div>
+
+            <Image
+              src="/hero-mock.png"
+              alt="Pointery palette answering questions, walking through closing a deal, and confirming an action inside the demo CRM"
+              width={1440}
+              height={900}
+              priority
+              className="mt-12 w-full max-w-5xl"
+            />
 
             <p className="mt-14 w-full text-left text-xs font-medium uppercase tracking-wider text-muted-foreground">01 - What it does</p>
             <div className="mt-3 grid w-full gap-4 text-left sm:grid-cols-2 lg:grid-cols-3">

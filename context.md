@@ -759,3 +759,10 @@ Secondary background token for the color system.
 
 - `app/brand/stage-show/page.tsx` - client component, no new deps. 3-col bento (2-col at sm, stacked mobile): hero pipeline window spanning 2 with the grid's only motion (Export ↔ table pulse loop, frozen under prefers-reduced-motion), stat tile ($20,400), palette / dark guide / confirm components, outcomes collection (covers toast + outcomes stills), statement tile. One window chrome in the grid; run-in copy; each tile links its still(s). Reuses existing `data-pointery` ids only (export-button, pipeline-table), so `npx pointery init --check` stays ok; no config/context changes.
 - Verified: `npx tsc --noEmit` + `npm run lint` clean, `/brand/stage-show` 200 on dev.
+
+## Pass 101 (brand-assets, 2026-11-30)
+Landing hero mock below the CTAs.
+
+- `public/hero-mock.png` - copied from `D:/farhan/Downloads/Pointery/assets/Website mock - 1.png` (palette + toasts + confirm + guide over the demo pipeline).
+- `app/page.tsx` - `next/image` (1440x900, priority) right below the hero CTA / try-phrase pills, full-width up to max-w-5xl. Harness-only landing change, no package or context changes.
+- Verified: `npm run lint` clean, `npm run build` ok.
