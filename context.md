@@ -766,3 +766,9 @@ Landing hero mock below the CTAs.
 - `public/hero-mock.png` - copied from `D:/farhan/Downloads/Pointery/assets/Website mock - 1.png` (palette + toasts + confirm + guide over the demo pipeline).
 - `app/page.tsx` - `next/image` (1440x900, priority) right below the hero CTA / try-phrase pills, full-width up to max-w-5xl. Harness-only landing change, no package or context changes.
 - Verified: `npm run lint` clean, `npm run build` ok.
+
+## Pass 102 (brand-assets, 2026-11-30)
+Hero tighten: pills removed, mock in fold.
+
+- `app/page.tsx` - removed the "Drop-in kit" badge pill and the try-phrase pills row (incl. unused TRIES const); hero is now h1 + sub + CTAs only with tightened rhythm (main pt-8, h1 no top margin, sub mt-4, CTAs mt-6, mock mt-8) so the mock starts inside a 608px fold. Harness-only, no package/context changes.
+- Verified: `npm run lint` clean, `npm run build` ok.

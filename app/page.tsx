@@ -47,14 +47,6 @@ const DOES = [
   },
 ];
 
-const TRIES = [
-  "Where is export?",
-  "How do I invite a teammate?",
-  "Walk me through closing a deal",
-  "Where is the Acme deal?",
-  "Mark deal as won",
-];
-
 const WIRE = `npx pointery init   # context + config + prompt
 
 // layout.tsx - mount once, gated off marketing pages
@@ -122,18 +114,15 @@ export default function Home() {
             </nav>
           </header>
 
-          <main className="flex flex-col items-center py-16 text-center">
-            <p className="py-inset rounded-full px-4 py-1.5 text-xs font-medium shadow-sm">
-              Drop-in kit for any SaaS · the palette lives inside the app, not this page{demo && <> - open the demo and press <kbd className="rounded bg-surface px-1.5 py-0.5 font-mono">Shift+A</kbd></>}
-            </p>
-            <h1 className="mt-6 max-w-2xl text-5xl font-bold leading-[1.05] tracking-tight">
+          <main className="flex flex-col items-center pb-16 pt-8 text-center">
+            <h1 className="max-w-2xl text-5xl font-bold leading-[1.05] tracking-tight">
               Users ask.<br />Pointery takes them there.
             </h1>
-            <p className="mt-5 max-w-xl text-lg leading-8" style={{ color: "var(--color-text-secondary)" }}>
+            <p className="mt-4 max-w-xl text-lg leading-8" style={{ color: "var(--color-text-secondary)" }}>
               Find, walk, act, pin down rows, answer - with confirmation where it matters.
               The CRM here is just the demo - <strong style={{ color: "var(--color-text-primary)" }}>Pointery is the product.</strong>
             </p>
-            <div className="mt-8 flex gap-3">
+            <div className="mt-6 flex gap-3">
               {demo ? (
                 <>
                   <Link href="/demo" className="py-save rounded-full px-6 py-3 text-sm font-semibold text-white">Open the live demo</Link>
@@ -146,19 +135,13 @@ export default function Home() {
                 </>
               )}
             </div>
-            <div className="mt-6 flex max-w-2xl flex-wrap justify-center gap-2 text-xs">
-              {TRIES.map((t) => (
-                <span key={t} className="py-inset rounded-full px-3 py-1.5 font-medium">“{t}”</span>
-              ))}
-            </div>
-
             <Image
               src="/hero-mock.png"
               alt="Pointery palette answering questions, walking through closing a deal, and confirming an action inside the demo CRM"
               width={1440}
               height={900}
               priority
-              className="mt-12 w-full max-w-5xl"
+              className="mt-8 w-full max-w-5xl"
             />
 
             <p className="mt-14 w-full text-left text-xs font-medium uppercase tracking-wider text-muted-foreground">01 - What it does</p>
