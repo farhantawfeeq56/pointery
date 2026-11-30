@@ -23,6 +23,32 @@
   /* States */
   --color-destructive: #ED1C24;
   --color-success: #235789;
+
+  /* Selection — Clay-style tag palette (8), all deep like brand #235789 */
+  --color-sel-blue: #235789;
+  --color-sel-blue-bg: #E1EBF3;
+  --color-sel-blue-text: #1E4A74;
+  --color-sel-teal: #0E5A64;
+  --color-sel-teal-bg: #D9EFF2;
+  --color-sel-teal-text: #0C4A53;
+  --color-sel-green: #175E3A;
+  --color-sel-green-bg: #DDF0E2;
+  --color-sel-green-text: #124E30;
+  --color-sel-yellow: #7A6200;
+  --color-sel-yellow-bg: #FEF3B8;
+  --color-sel-yellow-text: #5C4A00;
+  --color-sel-orange: #9A4E08;
+  --color-sel-orange-bg: #FDEAD3;
+  --color-sel-orange-text: #7A3D06;
+  --color-sel-red: #A91D22;
+  --color-sel-red-bg: #FDE3E4;
+  --color-sel-red-text: #861519;
+  --color-sel-purple: #4F37A8;
+  --color-sel-purple-bg: #E8E4FA;
+  --color-sel-purple-text: #3E2A85;
+  --color-sel-slate: #3F3F3D;
+  --color-sel-slate-bg: #E9E9E6;
+  --color-sel-slate-text: #2F2F2D;
 }
 
 @theme inline {
