@@ -1,5 +1,11 @@
 # Pointery - context
 
+## Pass 98 (brand-assets, 2026-11-30)
+/design: app color system as a swatch sheet.
+
+- `app/design/page.tsx` - static server component; every swatch mirrors a `:root` token in `app/globals.css` (brand, backgrounds, text, borders, states; notes the destructive=secondary / success=primary aliases). Hides the global Pointery launchers like /brand/*; no package or config changes.
+- Verified: `npm run lint` clean, `npm run build` ok (route `/design` prerendered).
+
 ## What this is
 Pointery = drop-in in-app ask-anything kit. Demo CRM proves it. No paywall yet.
 
