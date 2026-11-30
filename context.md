@@ -753,3 +753,9 @@ Secondary background token for the color system.
 - `app/globals.css` - new `--color-surface-secondary: #ECF2F3` (pale brand-blue tint of primary) in `:root` + `@theme inline` (so `bg-surface-secondary` works) + pinned in `.demo-crm`. Named `surface-secondary` because the landing page already claims `--color-background-secondary` as a page-local `:root` override - reusing that name would let the hidden landing route override the global value.
 - `app/design/page.tsx` - "Surface secondary" swatch added to Backgrounds.
 - Verified: `npm run lint` clean, `npm run build` ok (route `/design` prerendered).
+
+## Pass 100 (brand-assets, 2026-11-30)
+/brand/stage-show: one animated take on everything in /brand/1-7.
+
+- `app/brand/stage-show/page.tsx` - client component, no new deps. One pipeline window (same chrome as /brand/3-4), five auto-advancing beats (Ask → Spot → Go → Walk → Act) with one floating UI at a time, pause + beat tabs, nav grid linking all seven stills. Reuses existing `data-pointery` ids only (export-button, pipeline-table), so `npx pointery init --check` stays ok; no config/context changes.
+- Verified: `npx tsc --noEmit` + `npm run lint` clean, `/brand/stage-show` 200 on dev.
