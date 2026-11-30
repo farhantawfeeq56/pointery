@@ -733,3 +733,10 @@ Deployed live: https://pointery-harness.webdesignbyft.workers.dev
 - Unblocked by `npx cf auth login` (wrangler login does not transfer to cf; raw `cf deploy --temporary-account` is also a dead end: cf autoconfig refuses workspace roots).
 - `npm run deploy:vinext` green: 53 assets uploaded, KV namespace `pointery-harness-vinext-kv-cache` auto-provisioned for VINEXT_KV_CACHE, Worker `pointery-harness` version 850a10bd.
 - Verified: `/` 200, `/api/ask` 503 LLM_NOT_CONFIGURED (fail-closed by design; no POINTERY_LLM_* secrets set on the Worker - keyword resolver still answers locally).
+
+## Pass 97 (custom domain, 2026-11-30)
+Live on https://pointery.farhantawfeeq.com (200, valid SSL, correct title).
+
+- DNS was on GoDaddy; Workers custom domains need the name on Cloudflare, and the dashboard "add site" flow rejects subdomains, so onboarded the root `farhantawfeeq.com` (Connect/free, registration stays at GoDaddy). Cloudflare auto-imported records; Vercel-hosted subdomain CNAMEs kept byte-identical and grey-clouded (proxy OFF - orange breaks Vercel SSL). Nameservers switched at GoDaddy (evelyn/brad).
+- Deleted the interim GoDaddy CNAME `pointery -> workers.dev` (obsolete once DNS moved). Workers > pointery-harness > Domains & Routes > Add custom domain `pointery.farhantawfeeq.com`: attached (enabled, cert provisioned, took ~3 min to serve 200).
+- No code changes: repo has no hardcoded host (no metadataBase/canonical), so the app serves from any hostname as-is. Note: wrangler OAuth token is read-only for workers/domains (POST 10405), so the attach itself was a dashboard click; verification done via API + curl from here.
