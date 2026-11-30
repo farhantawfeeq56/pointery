@@ -746,3 +746,10 @@ Live on https://pointery.farhantawfeeq.com (200, valid SSL, correct title).
 
 - `app/design/page.tsx` - static server component; every swatch mirrors a `:root` token in `app/globals.css` (brand, backgrounds, text, borders, states; notes the destructive=secondary / success=primary aliases). Hides the global Pointery launchers like /brand/*; no package or config changes.
 - Verified: `npm run lint` clean, `npm run build` ok (route `/design` prerendered).
+
+## Pass 99 (brand-assets, 2026-11-30)
+Secondary background token for the color system.
+
+- `app/globals.css` - new `--color-surface-secondary: #ECF2F3` (pale brand-blue tint of primary) in `:root` + `@theme inline` (so `bg-surface-secondary` works) + pinned in `.demo-crm`. Named `surface-secondary` because the landing page already claims `--color-background-secondary` as a page-local `:root` override - reusing that name would let the hidden landing route override the global value.
+- `app/design/page.tsx` - "Surface secondary" swatch added to Backgrounds.
+- Verified: `npm run lint` clean, `npm run build` ok (route `/design` prerendered).

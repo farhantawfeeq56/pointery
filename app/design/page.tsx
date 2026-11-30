@@ -14,6 +14,7 @@ const GROUPS: { title: string; note?: string; colors: { name: string; hex: strin
       { name: "Background", hex: "#FDFFFC", token: "--color-background" },
       { name: "Surface", hex: "#FDFFFC", token: "--color-surface" },
       { name: "Surface muted", hex: "#F2F2EF", token: "--color-surface-muted" },
+      { name: "Surface secondary", hex: "#ECF2F3", token: "--color-surface-secondary" },
     ],
   },
   {
