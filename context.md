@@ -755,7 +755,7 @@ Secondary background token for the color system.
 - Verified: `npm run lint` clean, `npm run build` ok (route `/design` prerendered).
 
 ## Pass 100 (brand-assets, 2026-11-30)
-/brand/stage-show: one animated take on everything in /brand/1-7.
+/brand/stage-show: bento of everything in /brand/1-7.
 
-- `app/brand/stage-show/page.tsx` - client component, no new deps. One pipeline window (same chrome as /brand/3-4), five auto-advancing beats (Ask → Spot → Go → Walk → Act) with one floating UI at a time, pause + beat tabs, nav grid linking all seven stills. Reuses existing `data-pointery` ids only (export-button, pipeline-table), so `npx pointery init --check` stays ok; no config/context changes.
+- `app/brand/stage-show/page.tsx` - client component, no new deps. 3-col bento (2-col at sm, stacked mobile): hero pipeline window spanning 2 with the grid's only motion (Export ↔ table pulse loop, frozen under prefers-reduced-motion), stat tile ($20,400), palette / dark guide / confirm components, outcomes collection (covers toast + outcomes stills), statement tile. One window chrome in the grid; run-in copy; each tile links its still(s). Reuses existing `data-pointery` ids only (export-button, pipeline-table), so `npx pointery init --check` stays ok; no config/context changes.
 - Verified: `npx tsc --noEmit` + `npm run lint` clean, `/brand/stage-show` 200 on dev.
