@@ -791,3 +791,9 @@ Landing stripped to blank for brick-by-brick rebuild.
 
 - `app/page.tsx` - replaced full landing with empty full-height div.
 - Verified: not run (trivial JSX, no lint/build).
+
+## Pass 106 (brand-assets, 2026-11-30)
+Landing brick 1: hero line.
+
+- `app/page.tsx` - Figtree 400 line "Let your users search & take actions inside your app" at left 51 / top 56, foreground color.
+- Verified: not run (trivial JSX).
