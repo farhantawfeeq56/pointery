@@ -136,7 +136,7 @@ export default function Home() {
               )}
             </div>
             <Image
-              src="/hero-mock.png"
+              src="/hero-mock-v2.png"
               alt="Pointery palette answering questions, walking through closing a deal, and confirming an action inside the demo CRM"
               width={5760}
               height={3600}
