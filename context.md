@@ -803,3 +803,10 @@ Landing brick 1 tweak: hero line to h1.
 
 - `app/page.tsx` - p to h1, text-5xl font-medium, Figtree 500/600 added.
 - Verified: not run (trivial JSX).
+
+## Pass 108 (brand-assets, 2026-11-30)
+Selection palette deepened to brand depth, shown in /design.
+
+- `app/globals.css` - 8 `--color-sel-*` tokens (blue/teal/green/yellow/orange/red/purple/slate), all dots dark like `#235789`; pastel bg fills kept for Clay-style tags.
+- `app/design/page.tsx` - new Selection section rendering each as dot pill on its fill with token + use.
+- Verified: `npm run lint` clean, `tsc` clean.
