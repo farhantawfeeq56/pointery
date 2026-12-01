@@ -1024,3 +1024,11 @@ Hero copy-prompt button below heading.
 
 - `app/page.tsx` - "Copy prompt to get started" button under the h1; click copies "Run npx pointery in ths app and initialize with the prompt in POINTERY_PROMPT.md." via clipboard, shows "Copied!" for 2s. No data-pointery id (palette hidden on /).
 - Verified: tsc + eslint clean. Not run: build, browser.
+
+## Pass 139 (brand-assets, 2026-12-01)
+Hero uses interior CopyButton, brand blue.
+
+- `components/interior/copy-button.tsx` (new) - verbatim interior CopyButton (MIT) + `useCopyToClipboard`: copy-to-tick, width locked via shared grid cell, reverts after 2s, clipboard fallback, live-region announce. One deviation: latest-callback refs assigned in an effect - render-time ref writes fail this repo's lint.
+- `app/page.tsx` - hero button replaced with `<CopyButton value=prompt label="Copy prompt to get started">`, `className` override to brand blue (`bg-[#235789]!`, white text, `hover:bg-[#1b456e]!`; `!` so it beats the white default in the cascade).
+- `motion` 14.14.0 added (npm) - required by the component.
+- Verified: tsc + eslint clean. Not run: build, browser.
