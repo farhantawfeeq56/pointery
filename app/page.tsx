@@ -66,7 +66,7 @@ export default function Home() {
         </h1>
         <div className="relative mx-auto mt-10 w-full max-w-5xl overflow-hidden rounded-2xl border border-border shadow-[0_32px_80px_-32px_rgb(11_5_0/0.35)]">
           <Image
-            src="/brand/vintage-biplane.png"
+            src="/brand/vintage-biplane-fields.webp"
             alt=""
             aria-hidden
             fill
