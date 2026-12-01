@@ -78,9 +78,10 @@ function Draggable({
 export function BrandFullMini() {
   const [q, setQ] = useState("");
   const [sel, setSel] = useState(0);
-  const [guideI, setGuideI] = useState(2);
+  const [guideI, setGuideI] = useState(0);
   const [guideOpen, setGuideOpen] = useState(true);
   const [confirmed, setConfirmed] = useState(false);
+  const [added, setAdded] = useState(0);
 
   const needle = q.trim().toLowerCase();
   const rows = SUGGESTIONS.filter(
@@ -103,9 +104,7 @@ export function BrandFullMini() {
           <span className="flex-1 text-center font-mono text-[10px] text-muted-foreground">
             /demo/pipeline
           </span>
-          <kbd className="rounded border border-border px-1 py-px font-mono text-[9px] text-muted-foreground">
-            Ctrl K
-          </kbd>
+
         </div>
         <div aria-hidden className="mt-1.5 border-b border-border" />
         <div className="flex flex-col gap-1.5 px-2.5 pb-2.5 pt-1.5">
@@ -113,7 +112,7 @@ export function BrandFullMini() {
             <p className="text-[13px] font-semibold">
               Pipeline{" "}
               <span className="font-normal text-muted-foreground">
-                {DEALS.length} of {DEALS.length}
+                {DEALS.length + added} of {DEALS.length + added}
               </span>
             </p>
             <span className="flex gap-1">
@@ -121,6 +120,7 @@ export function BrandFullMini() {
                 type="button"
                 className="demo-btn !px-2 !py-0.5 !text-[10px]"
                 tabIndex={-1}
+                onClick={() => setAdded((n) => n + 1)}
               >
                 + Add deal
               </button>
@@ -227,11 +227,7 @@ export function BrandFullMini() {
                 </li>
               ))}
             </ul>
-          ) : (
-            <p className="px-1.5 pb-0.5 pt-1.5 text-[13px] text-muted-foreground">
-              No match — try “export”.
-            </p>
-          )}
+          ) : null}
         </div>
       </Draggable>
 
