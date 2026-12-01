@@ -1,5 +1,7 @@
 import { Figtree } from "next/font/google";
+import Image from "next/image";
 import Link from "next/link";
+import { BrandFullMini } from "./brand-full-mini";
 
 const figtree = Figtree({
   subsets: ["latin"],
@@ -19,9 +21,26 @@ export default function Home() {
           <Link href="#">Install</Link>
         </div>
       </nav>
-      <h1 className="absolute left-[51px] top-[56px] text-5xl font-medium leading-tight text-foreground">
+      <h1 className="absolute left-[51px] top-[56px] max-w-xl text-5xl font-medium leading-tight text-foreground">
         Let your users search &amp; take actions inside your app
       </h1>
+      {/* Hero visual: biplane bg with the live mini collage floating above it */}
+      <div className="absolute right-[51px] top-[56px] hidden w-[420px] lg:block">
+        <div className="relative overflow-hidden rounded-2xl border border-border shadow-[0_32px_80px_-32px_rgb(11_5_0/0.35)]">
+          <Image
+            src="/brand/vintage-biplane.png"
+            alt="Vintage biplane over pastoral fields"
+            width={1200}
+            height={800}
+            priority
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+          <div aria-hidden className="absolute inset-0 bg-white/25" />
+          <div className="relative flex justify-center px-6 py-8">
+            <BrandFullMini />
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
