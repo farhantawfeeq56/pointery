@@ -12,8 +12,11 @@ const figtree = Figtree({
   weight: ["400", "500", "600"],
 });
 
+const BENTO_SIZES = [1, 0.875, 0.75, 0.625, 0.5];
+
 export default function Home() {
   const [scrolled, setScrolled] = useState(false);
+  const [bentoVariant, setBentoVariant] = useState(0);
 
   useEffect(() => {
     let raf = 0;
@@ -31,6 +34,19 @@ export default function Home() {
       cancelAnimationFrame(raf);
     };
   }, []);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA")) return;
+      const n = Number(e.key);
+      if (n >= 1 && n <= 5) setBentoVariant(n - 1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  const bentoScale = BENTO_SIZES[bentoVariant];
 
   return (
     <div className={`${figtree.className} min-h-screen bg-[#FDFFFC] text-[#020100]`}>
@@ -89,14 +105,34 @@ export default function Home() {
         <h2 className={`${figtree.className} mx-auto max-w-3xl text-center text-4xl font-medium leading-tight tracking-tight text-foreground`}>
           For all types of questions they ask
         </h2>
-        <div className="mx-auto mt-10 grid w-full max-w-5xl grid-cols-12 gap-4">
-          <div className="col-span-8 h-52 rounded-2xl bg-[#DDDDDD]" />
-          <div className="col-span-4 row-span-2 min-h-[27rem] rounded-2xl bg-[#DDDDDD]" />
-          <div className="col-span-4 row-span-2 min-h-[27rem] rounded-2xl bg-[#DDDDDD]" />
-          <div className="col-span-4 h-52 rounded-2xl bg-[#DDDDDD]" />
-          <div className="col-span-8 h-60 rounded-2xl bg-[#DDDDDD]" />
+        <div
+          className="mx-auto mt-10 grid w-full grid-cols-12"
+          style={{ maxWidth: `${bentoScale * 64}rem`, gap: `${bentoScale * 1}rem` }}
+        >
+          <div className="col-span-8 bg-[#DDDDDD]" style={{ height: `${bentoScale * 13}rem`, borderRadius: `${bentoScale * 1}rem` }} />
+          <div className="col-span-4 row-span-2 bg-[#DDDDDD]" style={{ minHeight: `${bentoScale * 27}rem`, borderRadius: `${bentoScale * 1}rem` }} />
+          <div className="col-span-4 row-span-2 bg-[#DDDDDD]" style={{ minHeight: `${bentoScale * 27}rem`, borderRadius: `${bentoScale * 1}rem` }} />
+          <div className="col-span-4 bg-[#DDDDDD]" style={{ height: `${bentoScale * 13}rem`, borderRadius: `${bentoScale * 1}rem` }} />
+          <div className="col-span-8 bg-[#DDDDDD]" style={{ height: `${bentoScale * 15}rem`, borderRadius: `${bentoScale * 1}rem` }} />
         </div>
       </div>
+      <div className="fixed bottom-4 right-4 z-50 flex gap-1 rounded-full border border-border bg-white p-1 shadow-md">
+        {BENTO_SIZES.map((s, i) => (
+          <button
+            key={s}
+            type="button"
+            onClick={() => setBentoVariant(i)}
+            aria-pressed={i === bentoVariant}
+            title={`Variant ${i + 1} (${Math.round(s * 100)}%, key ${i + 1})`}
+            className={
+              i === bentoVariant
+                ? "rounded-full bg-[#235789] px-3 py-1 text-xs font-semibold text-white"
+                : "rounded-full px-3 py-1 text-xs font-semibold text-muted-foreground hover:bg-surface-muted"
+            }
+          >
+            {i + 1}
+          </button>
+        ))}
     </div>
   );
 }
