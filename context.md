@@ -915,3 +915,9 @@ Hero CRM bigger + lower again (repeat page feedback).
 
 - `app/brand-full-mini.tsx` - demo CRM 330px → 350px, top 84px → 100px, title 13→14, table 11→12.
 - Verified: tsc + eslint clean. Not run: build, browser.
+
+## Pass 124 (brand-assets, 2026-12-01)
+Hero CRM right so Export clears the palette (page feedback).
+
+- `app/brand-full-mini.tsx` - mock 400px → 460px wide, CRM docked flush right (spans 110-460, Export ~370+ sits past the palette edge at 360 instead of under it).
+- Verified: tsc + eslint clean. Not run: build, browser.

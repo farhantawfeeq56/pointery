@@ -31,7 +31,7 @@ export function BrandFullMini() {
   const active = rows.length ? Math.min(sel, rows.length - 1) : 0;
 
   return (
-    <div className="relative h-[370px] w-[400px] max-w-full text-left">
+    <div className="relative h-[370px] w-[460px] max-w-full text-left">
       <style>{`.pointery-fab,.pointery-closed-pill,.pointery-closed-tab,.pointery-closed-helper,.pointery-closed-ghost{display:none!important}.pointery-pulse{animation:none!important;box-shadow:0 0 0 3px color-mix(in srgb, var(--pointery-primary) 35%, transparent)!important}`}</style>
 
       {/* Base window: pipeline card, right-aligned like the full mock */}
