@@ -92,8 +92,8 @@ export default function Home() {
         <div className="mx-auto mt-10 grid w-full grid-cols-12" style={{ gap: "0.875rem" }}>
           <div className="col-span-8" style={{ height: "11.375rem", borderRadius: "0.875rem", background: "#F2F2EF" }} />
           <div className="col-span-4 row-span-2" style={{ minHeight: "23.625rem", borderRadius: "0.875rem", background: "#D9EFF2" }} />
-          <div className="col-span-4 row-span-2" style={{ minHeight: "23.625rem", borderRadius: "0.875rem", background: "linear-gradient(135deg, #FDEAD3, #FEF3B8)" }} />
-          <div className="col-span-4" style={{ height: "11.375rem", borderRadius: "0.875rem", background: "linear-gradient(135deg, #DDF0E2, #D9EFF2)" }} />
+          <div className="col-span-4 row-span-2" style={{ minHeight: "23.625rem", borderRadius: "0.875rem", background: "linear-gradient(135deg, #9A4E08 0%, #FDEAD3 50%, #9A4E08 100%)" }} />
+          <div className="col-span-4" style={{ height: "11.375rem", borderRadius: "0.875rem", background: "linear-gradient(135deg, #175E3A 0%, #DDF0E2 50%, #175E3A 100%)" }} />
           <div className="col-span-8" style={{ height: "13.125rem", borderRadius: "0.875rem", background: "#E8E4FA" }} />
         </div>
       </div>
