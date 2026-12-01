@@ -981,3 +981,11 @@ Hero nudge pass (page feedback, 3 items).
 - Confirm almost touches palette: 2px gap (left--107px vs palette at 95).
 - Palette re-centered in the wider mock (left-95px); guide down 8px (bottom-2px).
 - Verified: tsc + eslint clean. Not run: build, browser.
+
+## Pass 133 (brand-assets, 2026-12-01)
+Hero nudge pass 2 (page feedback, repeat 3 items).
+
+- Mock 510px → 530px, CRM flush right (+10px). Palette re-centered (left-105px).
+- Confirm exactly touches palette edge (left--95px = palette left − width).
+- Guide down another 8px (bottom--6px, slight bleed off mock).
+- Verified: tsc + eslint clean. Not run: build, browser.
