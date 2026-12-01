@@ -61,7 +61,7 @@ export default function Home() {
           Let your users search &amp;
           <br />take actions inside your app
         </h1>
-        <div className="relative mx-auto mt-10 h-[52vh] w-full max-w-4xl overflow-hidden rounded-2xl border border-border shadow-[0_32px_80px_-32px_rgb(11_5_0/0.35)]">
+        <div className="relative mx-auto mt-10 h-[68vh] w-full max-w-4xl overflow-hidden rounded-2xl border border-border shadow-[0_32px_80px_-32px_rgb(11_5_0/0.35)]">
           <Image
             src="/brand/vintage-biplane.png"
             alt="Vintage biplane over pastoral fields"
