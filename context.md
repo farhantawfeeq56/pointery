@@ -816,3 +816,11 @@ Landing brick 2: minimal nav.
 
 - `app/page.tsx` - nav with logo+text left, Docs + Install links right; h1 kept at 51/56.
 - Verified: not run (trivial JSX).
+
+## Pass 109 (brand-assets, 2026-12-01)
+Hero corner: biplane bg + live mini collage.
+
+- `public/brand/vintage-biplane.png` - copied from Downloads (2.8M, unoptimized - Next Image handles serve; skipped compression).
+- `app/brand-full-mini.tsx` (new) - 340px cut of /brand/full: 3-row pipeline card, live-filter palette (top 3), answer toast + 3/3 guide chip. Same real classes, pulse softened.
+- `app/page.tsx` - right-corner card (420px, lg-only): biplane cover + white/25 wash, mini centered above it (px-6 py-8). h1 capped max-w-xl so it clears the card.
+- Verified: `npm run lint` + `tsc` clean. Not run: build, browser.
