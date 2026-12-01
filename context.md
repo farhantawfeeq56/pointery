@@ -863,3 +863,9 @@ Hero back to plain text on default bg.
 
 - Dropped the vartest5 inline treatments + the brand-blue bg override (separate bg color lives elsewhere). Plain Gambetta headline, &-break, 1.1 leading, centered image.
 - Verified: lint + tsc clean. Not run: build, browser.
+
+## Pass 116 (brand-assets, 2026-12-01)
+Navbar vartest10 + lock-in.
+
+- 10 variants tried (toolbar + keys 1-9/0); kept #2 floating pill, Install as brand-blue (#235789) pill button.
+- Verified: lint + tsc clean. Not run: build, browser.
