@@ -24,8 +24,8 @@ export default function Home() {
         Let your users search &amp; take actions inside your app
       </h1>
       {/* Hero visual: biplane fields, full height to the fold */}
-      <div className="absolute bottom-0 right-[51px] top-[56px] hidden w-[560px] lg:block">
-        <div className="relative h-full overflow-hidden rounded-t-2xl border border-b-0 border-border shadow-[0_32px_80px_-32px_rgb(11_5_0/0.35)]">
+      <div className="absolute bottom-0 right-0 top-[56px] hidden w-[560px] lg:block">
+        <div className="relative h-full overflow-hidden rounded-tl-2xl border border-b-0 border-r-0 border-border shadow-[0_32px_80px_-32px_rgb(11_5_0/0.35)]">
           <Image
             src="/brand/vintage-biplane.png"
             alt="Vintage biplane over pastoral fields"
