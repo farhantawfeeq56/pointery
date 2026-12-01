@@ -35,30 +35,30 @@ export function BrandFullMini() {
       <style>{`.pointery-fab,.pointery-closed-pill,.pointery-closed-tab,.pointery-closed-helper,.pointery-closed-ghost{display:none!important}.pointery-pulse{animation:none!important;box-shadow:0 0 0 3px color-mix(in srgb, var(--pointery-primary) 35%, transparent)!important}`}</style>
 
       {/* Base window: pipeline card, right-aligned like the full mock */}
-      <div className="demo-crm absolute right-0 top-[64px] w-[300px] overflow-hidden rounded-lg border border-border bg-surface shadow-[0_16px_40px_-16px_rgb(11_5_0/0.4)]">
+      <div className="demo-crm absolute right-0 top-[84px] w-[330px] overflow-hidden rounded-lg border border-border bg-surface shadow-[0_16px_40px_-16px_rgb(11_5_0/0.4)]">
         <div className="flex items-center gap-1.5 px-2.5 pt-2">
           <span className="flex gap-1" aria-hidden>
-            <span className="h-1.5 w-1.5 rounded-full bg-[#FF5F57]" />
-            <span className="h-1.5 w-1.5 rounded-full bg-[#FEBC2E]" />
-            <span className="h-1.5 w-1.5 rounded-full bg-[#28C840]" />
+            <span className="h-2 w-2 rounded-full bg-[#FF5F57]" />
+            <span className="h-2 w-2 rounded-full bg-[#FEBC2E]" />
+            <span className="h-2 w-2 rounded-full bg-[#28C840]" />
           </span>
-          <span className="flex-1 text-center font-mono text-[9px] text-muted-foreground">
+          <span className="flex-1 text-center font-mono text-[10px] text-muted-foreground">
             /demo/pipeline
           </span>
         </div>
         <div aria-hidden className="mt-1.5 border-b border-border" />
         <div className="flex items-center justify-between px-2.5 py-1.5">
-          <p className="text-[11px] font-semibold">Pipeline</p>
+          <p className="text-[13px] font-semibold">Pipeline</p>
           <button
             type="button"
             data-pointery="export-button"
-            className="demo-btn demo-btn-primary pointery-pulse !px-2 !py-0.5 !text-[10px]"
+            className="demo-btn demo-btn-primary pointery-pulse !px-2.5 !py-1 !text-[11px]"
             tabIndex={-1}
           >
             Export
           </button>
         </div>
-        <table className="w-full text-[9px]">
+        <table className="w-full text-[11px]">
           <tbody className="divide-y divide-border">
             {DEALS.slice(0, 3).map((d) => (
               <tr key={d.id}>
@@ -137,11 +137,11 @@ export function BrandFullMini() {
       </div>
 
       {/* Top-left: confirm */}
-      <div className="absolute left-0 top-0 z-30 w-[128px]">
+      <div className="absolute left-0 top-0 z-30 w-[150px]">
         {confirmed ? (
           <button
             type="button"
-            className="pointery-toast block w-full !text-[9px]"
+            className="pointery-toast block w-full !text-[11px]"
             style={{ position: "static", transform: "none" }}
             role="status"
             onClick={() => setConfirmed(false)}
@@ -151,7 +151,7 @@ export function BrandFullMini() {
           </button>
         ) : (
           <div
-            className="pointery-confirm !p-2 !text-[9px]"
+            className="pointery-confirm !p-2.5 !text-[11px]"
             style={{ position: "static", width: "100%" }}
             role="alertdialog"
             aria-label="Run this action?"
@@ -164,14 +164,14 @@ export function BrandFullMini() {
             <div className="pointery-guide-row !mt-1.5">
               <button
                 type="button"
-                className="!text-[9px]"
+                className="!text-[11px]"
                 onClick={() => setConfirmed(true)}
               >
                 Cancel
               </button>
               <button
                 type="button"
-                className="primary !text-[9px]"
+                className="primary !text-[11px]"
                 onClick={() => setConfirmed(true)}
               >
                 Confirm
@@ -184,7 +184,7 @@ export function BrandFullMini() {
       {/* Top-right: answer toast */}
       <div className="absolute right-0 top-[6px] z-30">
         <div
-          className="pointery-toast !text-[9px]"
+          className="pointery-toast !text-[11px]"
           style={{ position: "static", transform: "none" }}
           role="status"
         >
@@ -195,7 +195,7 @@ export function BrandFullMini() {
       {/* Mid-left: outcome toast */}
       <div className="absolute left-0 top-[148px] z-30">
         <div
-          className="pointery-toast !text-[9px]"
+          className="pointery-toast !text-[11px]"
           style={{ position: "static", transform: "none" }}
           role="status"
         >
@@ -206,21 +206,21 @@ export function BrandFullMini() {
 
       {/* Bottom-center: live guide */}
       <div
-        className="pointery-guide absolute bottom-[10px] left-[140px] z-30 !p-2 !text-[9px]"
-        style={{ position: "absolute", width: "140px" }}
+        className="pointery-guide absolute bottom-[10px] left-[125px] z-30 !p-2.5 !text-[11px]"
+        style={{ position: "absolute", width: "170px" }}
         role="dialog"
         aria-label="Walk me through closing a deal"
       >
-        <div className="pointery-guide-title !text-[10px]">
+        <div className="pointery-guide-title !text-[12px]">
           Closing <span>· {guideI + 1}/3</span>
         </div>
-        <p className="pointery-guide-step !text-[9px] !leading-4">
+        <p className="pointery-guide-step !text-[11px] !leading-5">
           {GUIDE_STEPS[guideI]}
         </p>
         <div className="pointery-guide-row">
           <button
             type="button"
-            className="!text-[9px]"
+            className="!text-[11px]"
             disabled={guideI === 0}
             onClick={() => setGuideI((n) => n - 1)}
           >
@@ -229,7 +229,7 @@ export function BrandFullMini() {
           {guideI < GUIDE_STEPS.length - 1 ? (
             <button
               type="button"
-              className="primary !text-[9px]"
+              className="primary !text-[11px]"
               onClick={() => setGuideI((n) => n + 1)}
             >
               Next
@@ -237,7 +237,7 @@ export function BrandFullMini() {
           ) : (
             <button
               type="button"
-              className="primary !text-[9px]"
+              className="primary !text-[11px]"
               onClick={() => setGuideI(0)}
             >
               Replay

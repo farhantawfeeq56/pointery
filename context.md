@@ -903,3 +903,9 @@ Hero palette bigger (page feedback: Ask Pointery size).
 - `app/brand-full-mini.tsx` - palette 230px/11px → 320px/15px (input 15px, rows 13px, more padding), wrapper 330px → 370px tall so the guide keeps clearance.
 - `app/page.tsx` - hero visual height 380/420px → 400/440px to fit the taller mini.
 - Verified: tsc + eslint clean. Not run: build, browser.
+
+## Pass 122 (brand-assets, 2026-12-01)
+Hero mock upsized (page feedback: CRM + everything else).
+
+- `app/brand-full-mini.tsx` - demo CRM 300px → 330px, top 64px → 84px, type bumped (title 11→13, table 9→11, dots bigger); confirm/toasts/guide all 9px → 11px (guide title 10→12, card 140px → 170px, confirm 128px → 150px).
+- Verified: tsc + eslint clean. Not run: build, browser.
