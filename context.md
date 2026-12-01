@@ -954,3 +954,9 @@ Hero toast-buttons synced (page feedback: meant the two button-toasts, not CRM).
 - Reverted the CRM button upsizing (card back to 350px compact buttons, mock 370px, panel 400px).
 - Confirm-done + guide-done toast-buttons dropped `!text-[11px]` → stock kit size like /brand/5 + /brand/6. Plain answer/outcome toasts stay 11px.
 - Verified: tsc + eslint clean. Not run: build, browser.
+
+## Pass 129 (brand-assets, 2026-12-01)
+Hero toast-buttons back to 11px (page feedback: bigger than sibling toasts).
+
+- Confirm-done + guide-done buttons match the plain toasts at `!text-[11px]`.
+- Verified: tsc + eslint clean. Not run: build, browser.
