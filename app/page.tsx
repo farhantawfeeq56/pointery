@@ -57,7 +57,7 @@ export default function Home() {
           Let your users search &amp;
           <br />take actions inside your app
         </h1>
-        <p className="mx-auto mt-4 max-w-xl text-lg text-muted-foreground">
+        <p className="mx-auto mt-4 max-w-xl text-lg leading-snug text-muted-foreground">
           One palette for your whole app with answers, walkthroughs, and
           actions, right where your users are.
         </p>
