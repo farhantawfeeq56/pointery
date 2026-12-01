@@ -850,3 +850,10 @@ Hero vartest3 + lock-in.
 - vartest3: image right (current) / left (mirror) / center (conventional stacked) with floating toolbar + keys 1-3.
 - Picked variant 3: centered text, biplane centered below (max-w-4xl, 52vh). Vartest state + toolbar removed, page back to server component.
 - Verified: lint + tsc clean. Not run: build, browser.
+
+## Pass 114 (brand-assets, 2026-12-01)
+Hero heading in Gambetta.
+
+- `public/fonts/gambetta/` - Regular + Medium woff2 copied from Downloads (Fontshare WEB pack).
+- `app/page.tsx` - h1 uses `next/font/local` Gambetta (400/500); nav/body stay Figtree.
+- Verified: lint + tsc clean. Not run: build, browser.
