@@ -831,3 +831,9 @@ Hero corner: wider backdrop, smaller unclamped mini.
 - `app/page.tsx` - backdrop 420px → 560px, inner air px-6/py-8 → px-10/py-10.
 - `app/brand-full-mini.tsx` - mini 320-340px → 280px; palette un-overlapped (mx-4 mt-2, no -mt cover of table rows), suggestion truncate removed so text wraps, toast + guide stacked full-width instead of squeezed side-by-side.
 - Verified: lint + tsc clean. Not run: build, browser.
+
+## Pass 111 (brand-assets, 2026-12-01)
+Hero mini mirrors /brand/full collage at small type.
+
+- `app/brand-full-mini.tsx` - rewritten as a 400x330 absolute collage in full-page positions: pipeline base right, palette overlapping center (live filter), confirm top-left (toggles), answer toast top-right, outcome toast mid-left, query list bottom-left (drives palette), guide bottom-center (Back/Next live). Type cut to 9-11px, kit paddings overridden.
+- Verified: lint + tsc clean. Not run: build, browser.
