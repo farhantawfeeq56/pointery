@@ -22,6 +22,7 @@ const gambetta = localFont({
 
 export default function Home() {
   const [scrolled, setScrolled] = useState(false);
+  const [hFont, setHFont] = useState(0); // vartest: 0 = Gambetta, 1 = Figtree
 
   useEffect(() => {
     let raf = 0;
@@ -38,6 +39,18 @@ export default function Home() {
       window.removeEventListener("scroll", onScroll);
       cancelAnimationFrame(raf);
     };
+  }, []);
+
+  // vartest keys 1-2: switch hero heading font.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA")) return;
+      if (e.key === "1") setHFont(0);
+      if (e.key === "2") setHFont(1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
   }, []);
 
   return (
@@ -60,7 +73,7 @@ export default function Home() {
       {/* Hero: headline on top, live brand 1-7 collage as the visual in the backdrop panel */}
       <div className="px-6 pb-16 pt-[120px] text-center">
         <h1
-          className={`${gambetta.className} mx-auto max-w-3xl text-5xl font-medium leading-[1.1] tracking-tight text-foreground`}
+          className={`${hFont === 0 ? gambetta.className : figtree.className} mx-auto max-w-3xl text-5xl font-medium leading-[1.1] tracking-tight text-foreground`}
         >
           Let your users search &amp;
           <br />take actions inside your app
@@ -87,6 +100,25 @@ export default function Home() {
             </div>
           </div>
         </div>
+      </div>
+      {/* vartest toolbar: hero heading font variants (keys 1-2) */}
+      <div className="fixed bottom-4 right-4 z-50 flex gap-1 rounded-full border border-border bg-white/90 p-1 shadow-md backdrop-blur" role="group" aria-label="Heading font variants">
+        {["Gambetta", "Figtree"].map((label, i) => (
+          <button
+            key={label}
+            type="button"
+            onClick={() => setHFont(i)}
+            aria-pressed={i === hFont}
+            title={`${label} (key ${i + 1})`}
+            className={
+              i === hFont
+                ? "rounded-full bg-[#235789] px-3 py-1 text-xs font-semibold text-white"
+                : "rounded-full px-3 py-1 text-xs font-semibold text-muted-foreground hover:bg-surface-muted"
+            }
+          >
+            {i + 1}
+          </button>
+        ))}
       </div>
     </div>
   );
