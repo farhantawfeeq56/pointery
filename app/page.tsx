@@ -30,7 +30,7 @@ export default function Home() {
       </nav>
       {/* Conventional centered hero: text on top, biplane image centered below */}
       <div className="px-6 pb-16 pt-[120px] text-center">
-        <h1 className={`${gambetta.className} mx-auto max-w-3xl text-5xl font-medium leading-tight tracking-tight text-foreground`}>
+        <h1 className={`${gambetta.className} mx-auto max-w-3xl text-5xl font-medium leading-[1.1] tracking-tight text-foreground`}>
           Let your users search &amp;
           <br />take actions inside your app
         </h1>
