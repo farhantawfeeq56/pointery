@@ -837,3 +837,9 @@ Hero mini mirrors /brand/full collage at small type.
 
 - `app/brand-full-mini.tsx` - rewritten as a 400x330 absolute collage in full-page positions: pipeline base right, palette overlapping center (live filter), confirm top-left (toggles), answer toast top-right, outcome toast mid-left, query list bottom-left (drives palette), guide bottom-center (Back/Next live). Type cut to 9-11px, kit paddings overridden.
 - Verified: lint + tsc clean. Not run: build, browser.
+
+## Pass 112 (brand-assets, 2026-12-01)
+Hero: mock out, biplane runs to the fold.
+
+- `app/page.tsx` - BrandFullMini unmounted (file kept), visual is the biplane image alone stretching top-56px to bottom-0, rounded-t-2xl.
+- Verified: lint + tsc clean. Not run: build, browser.
