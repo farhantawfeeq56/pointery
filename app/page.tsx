@@ -25,7 +25,7 @@ export default function Home() {
         Let your users search &amp; take actions inside your app
       </h1>
       {/* Hero visual: biplane bg with the live mini collage floating above it */}
-      <div className="absolute right-[51px] top-[56px] hidden w-[420px] lg:block">
+      <div className="absolute right-[51px] top-[56px] hidden w-[560px] lg:block">
         <div className="relative overflow-hidden rounded-2xl border border-border shadow-[0_32px_80px_-32px_rgb(11_5_0/0.35)]">
           <Image
             src="/brand/vintage-biplane.png"
@@ -36,7 +36,7 @@ export default function Home() {
             className="absolute inset-0 h-full w-full object-cover"
           />
           <div aria-hidden className="absolute inset-0 bg-white/25" />
-          <div className="relative flex justify-center px-6 py-8">
+          <div className="relative flex justify-center px-10 py-10">
             <BrandFullMini />
           </div>
         </div>

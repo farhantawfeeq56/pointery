@@ -9,7 +9,7 @@ const PLACEHOLDER: string =
   config.labels?.placeholder ?? 'Ask "where is export?"';
 
 // Compact cut of /brand/full for the hero corner: same real pieces
-// (pipeline rows, live-filter palette, toast + guide), ~340px wide.
+// (pipeline rows, live-filter palette, toast + guide), ~280px wide.
 export function BrandFullMini() {
   const [q, setQ] = useState("");
   const [sel, setSel] = useState(0);
@@ -21,7 +21,7 @@ export function BrandFullMini() {
   const active = rows.length ? Math.min(sel, rows.length - 1) : 0;
 
   return (
-    <div className="w-[320px] max-w-full text-left sm:w-[340px]">
+    <div className="w-[280px] max-w-full text-left">
       <style>{`.pointery-fab,.pointery-closed-pill,.pointery-closed-tab,.pointery-closed-helper,.pointery-closed-ghost{display:none!important}.pointery-pulse{animation:none!important;box-shadow:0 0 0 4px color-mix(in srgb, var(--pointery-primary) 35%, transparent)!important}`}</style>
 
       {/* Pipeline card */}
@@ -65,7 +65,7 @@ export function BrandFullMini() {
 
       {/* Palette */}
       <div
-        className="pointery-palette relative z-10 mx-3 -mt-3 !text-[13px] shadow-[0_16px_40px_-16px_rgb(11_5_0/0.4)]"
+        className="pointery-palette relative z-10 mx-4 mt-2 !text-[12px] shadow-[0_16px_40px_-16px_rgb(11_5_0/0.4)]"
         role="dialog"
         aria-label="Ask Pointery"
       >
@@ -106,7 +106,7 @@ export function BrandFullMini() {
                     }}
                   >
                     <span className="pointery-row-dot" aria-hidden />
-                    <span className="pointery-row-text truncate">{s}</span>
+                    <span className="pointery-row-text">{s}</span>
                     <kbd>↵</kbd>
                   </button>
                 </li>
@@ -120,18 +120,18 @@ export function BrandFullMini() {
         </div>
       </div>
 
-      {/* Toast + guide row */}
-      <div className="mx-3 mt-2 flex items-start gap-2">
+      {/* Toast + guide stacked so neither gets squeezed */}
+      <div className="mx-4 mt-2 flex flex-col gap-2">
         <div
-          className="pointery-toast flex-1 !text-[11px]"
+          className="pointery-toast w-full !text-[11px]"
           style={{ position: "static", transform: "none" }}
           role="status"
         >
           Pipeline is $20k across 4 open deals.
         </div>
         <div
-          className="pointery-guide w-[148px] shrink-0 !p-2 !text-[11px]"
-          style={{ position: "static", width: "148px" }}
+          className="pointery-guide w-full !p-2.5 !text-[11px]"
+          style={{ position: "static", width: "100%" }}
           role="dialog"
           aria-label="Walk me through closing a deal"
         >
