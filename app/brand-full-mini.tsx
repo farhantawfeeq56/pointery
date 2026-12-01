@@ -208,12 +208,16 @@ export function BrandFullMini() {
               “Mark deal Acme as Won”.
             </p>
             <div className="pointery-guide-row">
-              <button type="button" onClick={() => setConfirmed(true)}>
+              <button
+                type="button"
+                className="!text-[11px]"
+                onClick={() => setConfirmed(true)}
+              >
                 Cancel
               </button>
               <button
                 type="button"
-                className="primary"
+                className="primary !text-[11px]"
                 onClick={() => setConfirmed(true)}
               >
                 Confirm
@@ -272,6 +276,7 @@ export function BrandFullMini() {
           <div className="pointery-guide-row">
             <button
               type="button"
+              className="!text-[11px]"
               disabled={guideI === 0}
               onClick={() => setGuideI((n) => n - 1)}
             >
@@ -280,7 +285,7 @@ export function BrandFullMini() {
             {guideI < GUIDE_STEPS.length - 1 ? (
               <button
                 type="button"
-                className="primary"
+                className="primary !text-[11px]"
                 onClick={() => setGuideI((n) => n + 1)}
               >
                 Next
@@ -288,7 +293,7 @@ export function BrandFullMini() {
             ) : (
               <button
                 type="button"
-                className="primary"
+                className="primary !text-[11px]"
                 onClick={() => setGuideOpen(false)}
               >
                 Done

@@ -960,3 +960,9 @@ Hero toast-buttons back to 11px (page feedback: bigger than sibling toasts).
 
 - Confirm-done + guide-done buttons match the plain toasts at `!text-[11px]`.
 - Verified: tsc + eslint clean. Not run: build, browser.
+
+## Pass 130 (brand-assets, 2026-12-01)
+Hero card buttons to 11px (page feedback: kit 12.8px buttons vs 11px text).
+
+- Guide Back/Next/Done + confirm Cancel/Confirm all `!text-[11px]`.
+- Verified: tsc + eslint clean. Not run: build, browser.
