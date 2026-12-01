@@ -12,27 +12,8 @@ const figtree = Figtree({
   weight: ["400", "500", "600"],
 });
 
-const BENTO_TILES = [
-  { cls: "col-span-8", style: { height: "11.375rem", borderRadius: "0.875rem" } as const },
-  { cls: "col-span-4 row-span-2", style: { minHeight: "23.625rem", borderRadius: "0.875rem" } as const },
-  { cls: "col-span-4 row-span-2", style: { minHeight: "23.625rem", borderRadius: "0.875rem" } as const },
-  { cls: "col-span-4", style: { height: "11.375rem", borderRadius: "0.875rem" } as const },
-  { cls: "col-span-8", style: { height: "13.125rem", borderRadius: "0.875rem" } as const },
-];
-
-// vartest: bento tile colors from the design system (globals.css tokens).
-const BENTO_COLORS = [
-  ["#DDDDDD", "#DDDDDD", "#DDDDDD", "#DDDDDD", "#DDDDDD"],
-  ["#F2F2EF", "#ECF2F3", "#F2F2EF", "#ECF2F3", "#F2F2EF"],
-  ["#E1EBF3", "#E1EBF3", "#E1EBF3", "#E1EBF3", "#E1EBF3"],
-  ["#E1EBF3", "#D9EFF2", "#DDF0E2", "#FEF3B8", "#FDEAD3"],
-  ["#235789", "#235789", "#235789", "#235789", "#235789"],
-];
-const BENTO_BORDERS = ["transparent", "#E5E5E2", "transparent", "transparent", "transparent"];
-
 export default function Home() {
   const [scrolled, setScrolled] = useState(false);
-  const [bentoVariant, setBentoVariant] = useState(0);
 
   useEffect(() => {
     let raf = 0;
@@ -49,17 +30,6 @@ export default function Home() {
       window.removeEventListener("scroll", onScroll);
       cancelAnimationFrame(raf);
     };
-  }, []);
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      const t = e.target as HTMLElement | null;
-      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA")) return;
-      const n = Number(e.key);
-      if (n >= 1 && n <= 5) setBentoVariant(n - 1);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
   }, []);
 
   return (
@@ -120,32 +90,13 @@ export default function Home() {
           For all types of questions they ask
         </h2>
         <div className="mx-auto mt-10 grid w-full grid-cols-12" style={{ gap: "0.875rem" }}>
-          {BENTO_TILES.map((t, i) => (
-            <div
-              key={i}
-              className={t.cls}
-              style={{ ...t.style, background: BENTO_COLORS[bentoVariant][i], border: `1px solid ${BENTO_BORDERS[bentoVariant]}` }}
-            />
-          ))}
+          <div className="col-span-8 bg-[#DDDDDD]" style={{ height: "11.375rem", borderRadius: "0.875rem" }} />
+          <div className="col-span-4 row-span-2 bg-[#DDDDDD]" style={{ minHeight: "23.625rem", borderRadius: "0.875rem" }} />
+          <div className="col-span-4 row-span-2 bg-[#DDDDDD]" style={{ minHeight: "23.625rem", borderRadius: "0.875rem" }} />
+          <div className="col-span-4 bg-[#DDDDDD]" style={{ height: "11.375rem", borderRadius: "0.875rem" }} />
+          <div className="col-span-8 bg-[#DDDDDD]" style={{ height: "13.125rem", borderRadius: "0.875rem" }} />
         </div>
       </div>
-      <div className="fixed bottom-4 right-4 z-50 flex gap-1 rounded-full border border-border bg-white p-1 shadow-md">
-        {BENTO_COLORS.map((_, i) => (
-          <button
-            key={i}
-            type="button"
-            onClick={() => setBentoVariant(i)}
-            aria-pressed={i === bentoVariant}
-            title={`Color variant ${i + 1} (key ${i + 1})`}
-            className={
-              i === bentoVariant
-                ? "rounded-full bg-[#235789] px-3 py-1 text-xs font-semibold text-white"
-                : "rounded-full px-3 py-1 text-xs font-semibold text-muted-foreground hover:bg-surface-muted"
-            }
-          >
-            {i + 1}
-          </button>
-        ))}
       </div>
     </div>
   );
