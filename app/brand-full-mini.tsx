@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState, type CSSProperties, type HTMLAttributes, type ReactNode } from "react";
 import { DEALS, money } from "@/lib/crm-data";
 import config from "@/pointery.config.json";
 
@@ -17,6 +17,59 @@ const GUIDE_STEPS = [
 const TITLE: string = config.labels?.confirmTitle ?? "Run this action?";
 
 const STAGES = ["All", "Qualification", "Discovery", "Proposal", "Negotiation"];
+
+// Free-move wrapper for the hero collage: keeps the authored absolute
+// position and adds a translate offset via pointer drag. Interactive
+// children (input/buttons) stay clickable; drag starts on background.
+function Draggable({
+  className = "",
+  style,
+  children,
+  ...rest
+}: {
+  className?: string;
+  style?: CSSProperties;
+  children: ReactNode;
+} & HTMLAttributes<HTMLDivElement>) {
+  const [off, setOff] = useState({ x: 0, y: 0 });
+  const [active, setActive] = useState(false);
+  const drag = useRef<{ sx: number; sy: number; ox: number; oy: number } | null>(null);
+  return (
+    <div
+      {...rest}
+      className={`${className} touch-none`}
+      style={{
+        ...style,
+        transform: `translate(${off.x}px, ${off.y}px)`,
+        cursor: "default",
+        ...(active ? { zIndex: 50 } : null),
+      }}
+      onPointerDown={(e) => {
+        const t = e.target as HTMLElement;
+        if (t.closest("input,button,textarea,a,select,kbd")) return;
+        drag.current = { sx: e.clientX, sy: e.clientY, ox: off.x, oy: off.y };
+        setActive(true);
+        e.currentTarget.setPointerCapture(e.pointerId);
+      }}
+      onPointerMove={(e) => {
+        const d = drag.current;
+        if (!d) return;
+        e.preventDefault();
+        setOff({ x: d.ox + e.clientX - d.sx, y: d.oy + e.clientY - d.sy });
+      }}
+      onPointerUp={() => {
+        drag.current = null;
+        setActive(false);
+      }}
+      onPointerCancel={() => {
+        drag.current = null;
+        setActive(false);
+      }}
+    >
+      {children}
+    </div>
+  );
+}
 
 
 // Mini mirror of /brand/3: same collage arrangement (pipeline base,
@@ -40,7 +93,7 @@ export function BrandFullMini() {
       <style>{`.pointery-fab,.pointery-closed-pill,.pointery-closed-tab,.pointery-closed-helper,.pointery-closed-ghost{display:none!important}.pointery-pulse{animation:none!important;box-shadow:0 0 0 3px color-mix(in srgb, var(--pointery-primary) 35%, transparent)!important}`}</style>
 
       {/* Base window: /brand/3 pipeline screen, right-aligned like the full mock */}
-      <div className="demo-crm absolute right-0 top-[100px] w-[350px] overflow-hidden rounded-lg border border-border bg-surface shadow-[0_16px_40px_-16px_rgb(11_5_0/0.4)]">
+      <Draggable className="demo-crm absolute right-0 top-[100px] w-[350px] overflow-hidden rounded-lg border border-border bg-surface shadow-[0_16px_40px_-16px_rgb(11_5_0/0.4)]">
         <div className="flex items-center gap-1.5 px-2.5 pt-2">
           <span className="flex gap-1" aria-hidden>
             <span className="h-2 w-2 rounded-full bg-[#FF5F57]" />
@@ -117,10 +170,10 @@ export function BrandFullMini() {
             </tbody>
           </table>
         </div>
-      </div>
+      </Draggable>
 
       {/* Center: live palette overlapping the pipeline */}
-      <div
+      <Draggable
         className="pointery-palette absolute left-[115px] top-[70px] z-20 !p-3 !text-[15px] shadow-[0_16px_40px_-16px_rgb(11_5_0/0.4)]"
         style={{ width: "320px" }}
         role="dialog"
@@ -180,10 +233,10 @@ export function BrandFullMini() {
             </p>
           )}
         </div>
-      </div>
+      </Draggable>
 
       {/* Top-left: confirm (mirrors /brand/6) */}
-      <div className="absolute left-[-77px] top-0 z-30 w-[200px]">
+      <Draggable className="absolute left-[-77px] top-0 z-30 w-[200px]">
         {confirmed ? (
           <button
             type="button"
@@ -225,10 +278,10 @@ export function BrandFullMini() {
             </div>
           </div>
         )}
-      </div>
+      </Draggable>
 
       {/* Top-right: answer toast */}
-      <div className="absolute right-0 top-[6px] z-30">
+      <Draggable className="absolute right-0 top-[6px] z-30">
         <div
           className="pointery-toast !text-[11px]"
           style={{ position: "static", transform: "none" }}
@@ -236,10 +289,10 @@ export function BrandFullMini() {
         >
           Pipeline is $20k across 4 open deals.
         </div>
-      </div>
+      </Draggable>
 
       {/* Mid-left: outcome toast */}
-      <div className="absolute left-[-22px] top-[156px] z-30">
+      <Draggable className="absolute left-[-22px] top-[156px] z-30">
         <div
           className="pointery-toast !text-[11px]"
           style={{ position: "static", transform: "none" }}
@@ -247,12 +300,12 @@ export function BrandFullMini() {
         >
           Completed “Mark as Won”.
         </div>
-      </div>
+      </Draggable>
 
 
       {/* Bottom-center: live guide (mirrors /brand/5) */}
       {guideOpen ? (
-        <div
+        <Draggable
           className="pointery-guide absolute bottom-[-14px] left-[140px] z-30 !text-[11px]"
           style={{ position: "absolute", width: "210px" }}
           role="dialog"
@@ -300,9 +353,9 @@ export function BrandFullMini() {
               </button>
             )}
           </div>
-        </div>
+        </Draggable>
       ) : (
-        <div className="absolute bottom-[-14px] left-[140px] z-30">
+        <Draggable className="absolute bottom-[-14px] left-[140px] z-30">
           <button
             type="button"
             className="pointery-toast !text-[11px]"
@@ -316,7 +369,7 @@ export function BrandFullMini() {
           >
             Guide completed.
           </button>
-        </div>
+        </Draggable>
       )}
     </div>
   );
