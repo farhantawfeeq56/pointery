@@ -30,6 +30,7 @@ export default function Home() {
 
   return (
     <div className={`${figtree.className} min-h-screen bg-[#FDFFFC] text-[#020100]`}>
+      <style>{`::selection{background:#235789;color:#fff}`}</style>
       <nav className="fixed inset-x-0 top-0 z-20 flex justify-center px-4">
         <div className={`flex w-full items-center py-2.5 backdrop-blur transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${scrolled ? "mt-0 max-w-full justify-between rounded-none border-b border-x-0 border-t-0 border-border bg-white/90 px-[51px] shadow-sm" : "mt-4 max-w-[440px] justify-center gap-8 rounded-xl border border-border bg-white/80 px-5 shadow-sm"}`}>
           <span className="flex items-center gap-2 text-base font-semibold text-foreground">
