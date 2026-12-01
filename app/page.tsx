@@ -13,10 +13,11 @@ const figtree = Figtree({
 });
 
 const BENTO_SIZES = [1, 0.875, 0.75, 0.625, 0.5];
+const BENTO_WIDTHS = ["64rem", "100%", "48rem", "40rem", "32rem"];
 
 export default function Home() {
   const [scrolled, setScrolled] = useState(false);
-  const [bentoVariant, setBentoVariant] = useState(0);
+  const [bentoVariant, setBentoVariant] = useState(1);
 
   useEffect(() => {
     let raf = 0;
@@ -107,7 +108,7 @@ export default function Home() {
         </h2>
         <div
           className="mx-auto mt-10 grid w-full grid-cols-12"
-          style={{ maxWidth: `${bentoScale * 64}rem`, gap: `${bentoScale * 1}rem` }}
+          style={{ maxWidth: BENTO_WIDTHS[bentoVariant], gap: `${bentoScale * 1}rem` }}
         >
           <div className="col-span-8 bg-[#DDDDDD]" style={{ height: `${bentoScale * 13}rem`, borderRadius: `${bentoScale * 1}rem` }} />
           <div className="col-span-4 row-span-2 bg-[#DDDDDD]" style={{ minHeight: `${bentoScale * 27}rem`, borderRadius: `${bentoScale * 1}rem` }} />
