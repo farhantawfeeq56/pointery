@@ -890,3 +890,9 @@ Navbar animation: hysteresis + true full-width bar.
 - Scroll toggle was a single 24px threshold firing raw scroll events - hovering near it restarted the 500ms morph back and forth. Now rAF-throttled with hysteresis (engage past 40px, release below 16px); updater form bails out when unchanged.
 - Outer nav animates `px-4` to `px-0` on the same 500ms expo ease, so the scrolled bar truly spans edge to edge instead of stopping 16px short with a floating underline.
 - Verified: eslint clean; tsc shows only the pre-existing stale brand/full route errors. Not run: build, browser.
+
+## Pass 120 (brand-assets, 2026-12-01)
+Navbar shadow: bar state drops to shadow-none.
+
+- Scrolled bar carried border-b + shadow-sm together, muddying the hairline edge. Floating pill keeps shadow-sm (it needs the lift); docked bar relies on the border alone.
+- Verified: eslint clean. Not run: tsc, build, browser.
