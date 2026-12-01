@@ -19,14 +19,8 @@ const gambetta = localFont({
   ],
 });
 
-const BACKDROPS = [
-  "/brand/vintage-biplane-fields.webp",
-  "/brand/vintage-biplane.png",
-];
-
 export default function Home() {
   const [scrolled, setScrolled] = useState(false);
-  const [bd, setBd] = useState(0);
 
   useEffect(() => {
     let raf = 0;
@@ -43,17 +37,6 @@ export default function Home() {
       window.removeEventListener("scroll", onScroll);
       cancelAnimationFrame(raf);
     };
-  }, []);
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      const t = e.target as HTMLElement | null;
-      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA")) return;
-      if (e.key === "1") setBd(0);
-      if (e.key === "2") setBd(1);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
   }, []);
 
   return (
@@ -83,8 +66,7 @@ export default function Home() {
         </h1>
         <div className="relative mx-auto mt-10 w-full max-w-5xl overflow-hidden rounded-2xl border border-border shadow-[0_32px_80px_-32px_rgb(11_5_0/0.35)]">
           <Image
-            key={BACKDROPS[bd]}
-            src={BACKDROPS[bd]}
+            src="/brand/vintage-biplane-fields.webp"
             alt=""
             aria-hidden
             fill
@@ -97,24 +79,6 @@ export default function Home() {
             </div>
           </div>
         </div>
-      </div>
-      <div className="fixed bottom-4 right-4 z-50 flex gap-1 rounded-full border border-border bg-surface p-1 shadow-md">
-        {BACKDROPS.map((src, i) => (
-          <button
-            key={src}
-            type="button"
-            onClick={() => setBd(i)}
-            aria-pressed={i === bd}
-            title={`Backdrop ${i + 1} (key ${i + 1})`}
-            className={
-              i === bd
-                ? "rounded-full bg-[#235789] px-3 py-1 text-xs font-semibold text-white"
-                : "rounded-full px-3 py-1 text-xs font-semibold text-muted-foreground hover:bg-surface-muted"
-            }
-          >
-            {i + 1}
-          </button>
-        ))}
       </div>
     </div>
   );
