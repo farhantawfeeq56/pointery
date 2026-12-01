@@ -112,7 +112,7 @@ export function BrandFullMini() {
             <p className="text-[13px] font-semibold">
               Pipeline{" "}
               <span className="font-normal text-muted-foreground">
-                {DEALS.length + added} of {DEALS.length + added}
+                {DEALS.length} of {DEALS.length + added}
               </span>
             </p>
             <span className="flex gap-1">
