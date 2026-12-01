@@ -896,3 +896,10 @@ Navbar shadow: bar state drops to shadow-none.
 
 - Scrolled bar carried border-b + shadow-sm together, muddying the hairline edge. Floating pill keeps shadow-sm (it needs the lift); docked bar relies on the border alone.
 - Verified: eslint clean. Not run: tsc, build, browser.
+
+## Pass 121 (brand-assets, 2026-12-01)
+Hero palette bigger (page feedback: Ask Pointery size).
+
+- `app/brand-full-mini.tsx` - palette 230px/11px → 320px/15px (input 15px, rows 13px, more padding), wrapper 330px → 370px tall so the guide keeps clearance.
+- `app/page.tsx` - hero visual height 380/420px → 400/440px to fit the taller mini.
+- Verified: tsc + eslint clean. Not run: build, browser.

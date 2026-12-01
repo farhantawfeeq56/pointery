@@ -14,12 +14,6 @@ const GUIDE_STEPS = [
   "Click Mark as Won.",
 ];
 
-const QUERIES = [
-  "Where is the export button?",
-  "Walk me through closing a deal",
-  "Mark deal Acme as Won",
-  "Where is the Acme deal?",
-];
 
 // Mini mirror of /brand/full: same collage arrangement (pipeline base,
 // palette overlapping center, confirm top-left, toasts top-right/mid-left,
@@ -37,7 +31,7 @@ export function BrandFullMini() {
   const active = rows.length ? Math.min(sel, rows.length - 1) : 0;
 
   return (
-    <div className="relative h-[330px] w-[400px] max-w-full text-left">
+    <div className="relative h-[370px] w-[400px] max-w-full text-left">
       <style>{`.pointery-fab,.pointery-closed-pill,.pointery-closed-tab,.pointery-closed-helper,.pointery-closed-ghost{display:none!important}.pointery-pulse{animation:none!important;box-shadow:0 0 0 3px color-mix(in srgb, var(--pointery-primary) 35%, transparent)!important}`}</style>
 
       {/* Base window: pipeline card, right-aligned like the full mock */}
@@ -81,8 +75,8 @@ export function BrandFullMini() {
 
       {/* Center: live palette overlapping the pipeline */}
       <div
-        className="pointery-palette absolute left-[80px] top-[52px] z-20 !p-1.5 !text-[11px] shadow-[0_16px_40px_-16px_rgb(11_5_0/0.4)]"
-        style={{ width: "230px" }}
+        className="pointery-palette absolute left-[40px] top-[32px] z-20 !p-3 !text-[15px] shadow-[0_16px_40px_-16px_rgb(11_5_0/0.4)]"
+        style={{ width: "320px" }}
         role="dialog"
         aria-label="Ask Pointery"
       >
@@ -105,7 +99,7 @@ export function BrandFullMini() {
             }}
             placeholder={PLACEHOLDER}
             aria-label="Ask Pointery"
-            className="!px-2 !py-1.5 !text-[11px]"
+            className="!px-2.5 !py-2 !text-[15px]"
           />
         </form>
         <div className="pointery-view">
@@ -119,7 +113,7 @@ export function BrandFullMini() {
                 <li key={s} role="option" aria-selected={i === active}>
                   <button
                     type="button"
-                    className="pointery-row !gap-1.5 !p-1.5 !text-[10px]"
+                    className="pointery-row !gap-2 !p-2.5 !text-[13px]"
                     data-active={i === active}
                     onMouseEnter={() => setSel(i)}
                     onClick={() => {
@@ -135,7 +129,7 @@ export function BrandFullMini() {
               ))}
             </ul>
           ) : (
-            <p className="px-1.5 pb-0.5 pt-1.5 text-[10px] text-muted-foreground">
+            <p className="px-1.5 pb-0.5 pt-1.5 text-[13px] text-muted-foreground">
               No match — try “export”.
             </p>
           )}
@@ -209,24 +203,6 @@ export function BrandFullMini() {
         </div>
       </div>
 
-      {/* Bottom-left: queries that drive the palette */}
-      <ul className="absolute bottom-0 left-0 z-10 w-[128px] space-y-0.5 text-[9px] leading-4">
-        {QUERIES.map((t) => (
-          <li key={t}>
-            <button
-              type="button"
-              onClick={() => {
-                setQ(t);
-                setSel(0);
-              }}
-              className="rounded text-left hover:bg-black/5 hover:underline"
-              title={`Ask “${t}”`}
-            >
-              {t}
-            </button>
-          </li>
-        ))}
-      </ul>
 
       {/* Bottom-center: live guide */}
       <div

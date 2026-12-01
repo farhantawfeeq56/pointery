@@ -5,6 +5,7 @@ import { Figtree } from "next/font/google";
 import localFont from "next/font/local";
 import Image from "next/image";
 import Link from "next/link";
+import { BrandFullMini } from "./brand-full-mini";
 
 const figtree = Figtree({
   subsets: ["latin"],
@@ -55,21 +56,28 @@ export default function Home() {
           </div>
         </div>
       </nav>
-      {/* Conventional centered hero: text on top, biplane image centered below */}
+      {/* Hero: headline on top, live brand 1-7 collage as the visual in the backdrop panel */}
       <div className="px-6 pb-16 pt-[120px] text-center">
-        <h1 className={`${gambetta.className} mx-auto max-w-3xl text-5xl font-medium leading-[1.1] tracking-tight text-foreground`}>
+        <h1
+          className={`${gambetta.className} mx-auto max-w-3xl text-5xl font-medium leading-[1.1] tracking-tight text-foreground`}
+        >
           Let your users search &amp;
           <br />take actions inside your app
         </h1>
-        <div className="relative mx-auto mt-10 h-[68vh] w-full max-w-4xl overflow-hidden rounded-2xl border border-border shadow-[0_32px_80px_-32px_rgb(11_5_0/0.35)]">
+        <div className="relative mx-auto mt-10 w-full max-w-5xl overflow-hidden rounded-2xl border border-border shadow-[0_32px_80px_-32px_rgb(11_5_0/0.35)]">
           <Image
             src="/brand/vintage-biplane.png"
-            alt="Vintage biplane over pastoral fields"
-            width={1600}
-            height={900}
+            alt=""
+            aria-hidden
+            fill
             priority
             className="absolute inset-0 h-full w-full object-cover"
           />
+          <div className="relative flex h-[400px] items-center justify-center overflow-hidden px-4 md:h-[440px]">
+            <div className="relative origin-center scale-90 sm:scale-95 md:scale-100">
+              <BrandFullMini />
+            </div>
+          </div>
         </div>
       </div>
     </div>
