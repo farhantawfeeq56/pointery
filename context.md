@@ -966,3 +966,10 @@ Hero card buttons to 11px (page feedback: kit 12.8px buttons vs 11px text).
 
 - Guide Back/Next/Done + confirm Cancel/Confirm all `!text-[11px]`.
 - Verified: tsc + eslint clean. Not run: build, browser.
+
+## Pass 131 (brand-assets, 2026-12-01)
+Hero palette centered, confirm moved aside (page feedback, 2 items).
+
+- Palette left-40/top-32 → left-85/top-70: centered in the 490px mock, vertically middled (3 rows ≈ 222px tall).
+- Confirm left-0 → left--120px: floats left of the mock, palette fully clear.
+- Verified: tsc + eslint clean. Not run: build, browser.

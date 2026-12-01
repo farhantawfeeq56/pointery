@@ -121,7 +121,7 @@ export function BrandFullMini() {
 
       {/* Center: live palette overlapping the pipeline */}
       <div
-        className="pointery-palette absolute left-[40px] top-[32px] z-20 !p-3 !text-[15px] shadow-[0_16px_40px_-16px_rgb(11_5_0/0.4)]"
+        className="pointery-palette absolute left-[85px] top-[70px] z-20 !p-3 !text-[15px] shadow-[0_16px_40px_-16px_rgb(11_5_0/0.4)]"
         style={{ width: "320px" }}
         role="dialog"
         aria-label="Ask Pointery"
@@ -183,7 +183,7 @@ export function BrandFullMini() {
       </div>
 
       {/* Top-left: confirm (mirrors /brand/6) */}
-      <div className="absolute left-0 top-0 z-30 w-[200px]">
+      <div className="absolute left-[-120px] top-0 z-30 w-[200px]">
         {confirmed ? (
           <button
             type="button"
