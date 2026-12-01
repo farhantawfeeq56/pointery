@@ -14,6 +14,8 @@ const GUIDE_STEPS = [
   "Click Mark as Won.",
 ];
 
+const TITLE: string = config.labels?.confirmTitle ?? "Run this action?";
+
 const STAGES = ["All", "Qualification", "Discovery", "Proposal", "Negotiation"];
 
 
@@ -24,6 +26,7 @@ export function BrandFullMini() {
   const [q, setQ] = useState("");
   const [sel, setSel] = useState(0);
   const [guideI, setGuideI] = useState(2);
+  const [guideOpen, setGuideOpen] = useState(true);
   const [confirmed, setConfirmed] = useState(false);
 
   const needle = q.trim().toLowerCase();
@@ -179,8 +182,8 @@ export function BrandFullMini() {
         </div>
       </div>
 
-      {/* Top-left: confirm */}
-      <div className="absolute left-0 top-0 z-30 w-[150px]">
+      {/* Top-left: confirm (mirrors /brand/6) */}
+      <div className="absolute left-0 top-0 z-30 w-[230px]">
         {confirmed ? (
           <button
             type="button"
@@ -190,31 +193,27 @@ export function BrandFullMini() {
             onClick={() => setConfirmed(false)}
             title="Reset the confirm demo"
           >
-            Completed “Mark as Won”.
+            Completed “Mark deal Acme as Won on Pipeline table”.
           </button>
         ) : (
           <div
-            className="pointery-confirm !p-2.5 !text-[11px]"
+            className="pointery-confirm"
             style={{ position: "static", width: "100%" }}
             role="alertdialog"
-            aria-label="Run this action?"
+            aria-label={TITLE}
           >
             <p>
-              <strong>Run this action?</strong>
+              <strong>{TITLE}</strong>
               <br />
-              “Mark deal Acme as Won”.
+              “Mark deal Acme as Won on Pipeline table” needs your confirmation.
             </p>
-            <div className="pointery-guide-row !mt-1.5">
-              <button
-                type="button"
-                className="!text-[11px]"
-                onClick={() => setConfirmed(true)}
-              >
+            <div className="pointery-guide-row">
+              <button type="button" onClick={() => setConfirmed(true)}>
                 Cancel
               </button>
               <button
                 type="button"
-                className="primary !text-[11px]"
+                className="primary"
                 onClick={() => setConfirmed(true)}
               >
                 Confirm
@@ -236,7 +235,7 @@ export function BrandFullMini() {
       </div>
 
       {/* Mid-left: outcome toast */}
-      <div className="absolute left-0 top-[148px] z-30">
+      <div className="absolute left-[-14px] top-[148px] z-30">
         <div
           className="pointery-toast !text-[11px]"
           style={{ position: "static", transform: "none" }}
@@ -247,47 +246,73 @@ export function BrandFullMini() {
       </div>
 
 
-      {/* Bottom-center: live guide */}
-      <div
-        className="pointery-guide absolute bottom-[10px] left-[125px] z-30 !p-2.5 !text-[11px]"
-        style={{ position: "absolute", width: "170px" }}
-        role="dialog"
-        aria-label="Walk me through closing a deal"
-      >
-        <div className="pointery-guide-title !text-[12px]">
-          Closing <span>· {guideI + 1}/3</span>
-        </div>
-        <p className="pointery-guide-step !text-[11px] !leading-5">
-          {GUIDE_STEPS[guideI]}
-        </p>
-        <div className="pointery-guide-row">
+      {/* Bottom-center: live guide (mirrors /brand/5) */}
+      {guideOpen ? (
+        <div
+          className="pointery-guide absolute bottom-[10px] left-[95px] z-30"
+          style={{ position: "absolute", width: "300px" }}
+          role="dialog"
+          aria-label="Walk me through closing a deal"
+        >
           <button
             type="button"
-            className="!text-[11px]"
-            disabled={guideI === 0}
-            onClick={() => setGuideI((n) => n - 1)}
+            className="pointery-guide-close"
+            onClick={() => setGuideOpen(false)}
+            aria-label="Close guide"
           >
-            Back
+            ✕
           </button>
-          {guideI < GUIDE_STEPS.length - 1 ? (
+          <div className="pointery-guide-title">
+            Walk me through closing a deal{" "}
+            <span>
+              · {guideI + 1}/{GUIDE_STEPS.length}
+            </span>
+          </div>
+          <p className="pointery-guide-step">{GUIDE_STEPS[guideI]}</p>
+          <div className="pointery-guide-row">
             <button
               type="button"
-              className="primary !text-[11px]"
-              onClick={() => setGuideI((n) => n + 1)}
+              disabled={guideI === 0}
+              onClick={() => setGuideI((n) => n - 1)}
             >
-              Next
+              Back
             </button>
-          ) : (
-            <button
-              type="button"
-              className="primary !text-[11px]"
-              onClick={() => setGuideI(0)}
-            >
-              Replay
-            </button>
-          )}
+            {guideI < GUIDE_STEPS.length - 1 ? (
+              <button
+                type="button"
+                className="primary"
+                onClick={() => setGuideI((n) => n + 1)}
+              >
+                Next
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="primary"
+                onClick={() => setGuideOpen(false)}
+              >
+                Done
+              </button>
+            )}
+          </div>
         </div>
-      </div>
+      ) : (
+        <div className="absolute bottom-[10px] left-[95px] z-30">
+          <button
+            type="button"
+            className="pointery-toast !text-[11px]"
+            style={{ position: "static", transform: "none" }}
+            role="status"
+            onClick={() => {
+              setGuideI(0);
+              setGuideOpen(true);
+            }}
+            title="Replay the guide"
+          >
+            Guide completed.
+          </button>
+        </div>
+      )}
     </div>
   );
 }

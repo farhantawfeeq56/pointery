@@ -932,3 +932,11 @@ Hero mock wider so the /brand/3 card sits further right (page feedback).
 
 - `app/brand-full-mini.tsx` - mock 460px → 490px wide, pipeline card stays flush right (moves +15px right, Export stays unclipped).
 - Verified: tsc + eslint clean. Not run: build, browser.
+
+## Pass 126 (brand-assets, 2026-12-01)
+Hero mock synced to brand pages (page feedback, 3 items).
+
+- Status toast nudged left (left-0 → -14px) so it sits off the palette edge.
+- Confirm mirrors /brand/6: config title, "on Pipeline table needs your confirmation" copy, stock kit buttons (custom size overrides dropped), matching done toast.
+- Guide mirrors /brand/5: full title + step count, ✕ close, Done closes to "Guide completed." toast (click reopens), stock kit sizing (300px).
+- Verified: tsc + eslint clean. Not run: build, browser.
