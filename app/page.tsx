@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { Figtree } from "next/font/google";
 import localFont from "next/font/local";
 import Image from "next/image";
@@ -16,17 +19,26 @@ const gambetta = localFont({
 });
 
 export default function Home() {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
     <div className={`${figtree.className} min-h-screen bg-[#FDFFFC] text-[#020100]`}>
-      <nav className="absolute left-1/2 top-4 z-20 -translate-x-1/2">
-        <div className="flex items-center gap-8 rounded-full border border-border bg-white/80 py-2.5 pl-5 pr-2.5 shadow-md backdrop-blur">
+      <nav className={scrolled ? "absolute inset-x-0 top-0 z-20" : "absolute left-1/2 top-4 z-20 -translate-x-1/2"}>
+        <div className={scrolled ? "flex items-center justify-between border-b border-border bg-white/90 px-[51px] py-2.5 shadow-sm backdrop-blur transition-all" : "flex items-center gap-8 rounded-xl border border-border bg-white/80 py-2.5 pl-5 pr-2.5 shadow-sm backdrop-blur transition-all"}>
           <span className="flex items-center gap-2 text-base font-semibold text-foreground">
             <svg width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M 12 8 H 19 M 24 13 V 20 A 4 4 0 0 1 20 24 H 12 A 4 4 0 0 1 8 20 V 12 A 4 4 0 0 1 12 8" /></svg>
             Pointery
           </span>
           <div className="flex items-center gap-6 text-sm font-normal text-foreground">
             <Link href="#">Docs</Link>
-            <Link href="#" className="rounded-full bg-[#235789] px-4 py-1.5 font-medium text-white">
+            <Link href="#" className="rounded-lg bg-[#235789] px-4 py-1.5 font-medium text-white">
               Install
             </Link>
           </div>
