@@ -1010,3 +1010,11 @@ Hero copy + nudge (page feedback, 2 items).
 - `pointery.config.json` placeholder → "ask anything" (source of truth, mock + real palette stay synced).
 - Guide down another 8px (bottom--14px, near panel edge).
 - Verified: tsc + eslint clean. Not run: build, browser.
+
+## Pass 137 (brand-assets, 2026-12-01)
+Hero copy + toast nudge (page feedback, 4 items).
+
+- Confirm copy → "Mark Deal Acme as won" (body + done toast, mock only).
+- Guide title → "Closing a deal" (mock only, count kept).
+- Outcome toast left 8px + down 8px (left--22px, top-156px).
+- Verified: tsc + eslint clean. Not run: build, browser.

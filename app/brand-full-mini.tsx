@@ -193,7 +193,7 @@ export function BrandFullMini() {
             onClick={() => setConfirmed(false)}
             title="Reset the confirm demo"
           >
-            Completed “Mark deal Acme as Won on Pipeline table”.
+            Completed “Mark Deal Acme as won on Pipeline table”.
           </button>
         ) : (
           <div
@@ -205,7 +205,7 @@ export function BrandFullMini() {
             <p>
               <strong>{TITLE}</strong>
               <br />
-              “Mark deal Acme as Won”.
+              “Mark Deal Acme as won”.
             </p>
             <div className="pointery-guide-row">
               <button
@@ -239,7 +239,7 @@ export function BrandFullMini() {
       </div>
 
       {/* Mid-left: outcome toast */}
-      <div className="absolute left-[-14px] top-[148px] z-30">
+      <div className="absolute left-[-22px] top-[156px] z-30">
         <div
           className="pointery-toast !text-[11px]"
           style={{ position: "static", transform: "none" }}
@@ -267,7 +267,7 @@ export function BrandFullMini() {
             ✕
           </button>
           <div className="pointery-guide-title !text-[12px]">
-            Walk me through closing a deal{" "}
+            Closing a deal{" "}
             <span>
               · {guideI + 1}/{GUIDE_STEPS.length}
             </span>
