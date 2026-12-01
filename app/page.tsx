@@ -17,7 +17,7 @@ const gambetta = localFont({
 
 export default function Home() {
   return (
-    <div className={`${figtree.className} min-h-screen`}>
+    <div className={`${figtree.className} min-h-screen bg-[#FDFFFC] text-[#020100]`}>
       <nav className="absolute left-[51px] right-[51px] top-0 flex h-[56px] items-center justify-between">
         <span className="flex items-center gap-2 text-base font-semibold text-foreground">
           <svg width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M 12 8 H 19 M 24 13 V 20 A 4 4 0 0 1 20 24 H 12 A 4 4 0 0 1 8 20 V 12 A 4 4 0 0 1 12 8" /></svg>
