@@ -235,8 +235,8 @@ export function BrandFullMini() {
         </div>
       </Draggable>
 
-      {/* Top-left: confirm (mirrors /brand/6) */}
-      <Draggable className="absolute left-[-77px] top-0 z-30 w-[200px]">
+      {/* Top-left: confirm overlapping the palette's top-left corner */}
+      <Draggable className="absolute left-[-30px] top-0 z-30 w-[200px]">
         {confirmed ? (
           <button
             type="button"
@@ -280,8 +280,8 @@ export function BrandFullMini() {
         )}
       </Draggable>
 
-      {/* Top-right: answer toast */}
-      <Draggable className="absolute right-0 top-[6px] z-30">
+      {/* Answer toast: floats above the pipeline, overlapping palette top-right */}
+      <Draggable className="absolute right-[70px] top-[40px] z-30">
         <div
           className="pointery-toast !text-[11px]"
           style={{ position: "static", transform: "none" }}
@@ -291,8 +291,8 @@ export function BrandFullMini() {
         </div>
       </Draggable>
 
-      {/* Mid-left: outcome toast */}
-      <Draggable className="absolute left-[-22px] top-[156px] z-30">
+      {/* Outcome toast: overlaps the palette's left edge at the first row */}
+      <Draggable className="absolute left-[-22px] top-[140px] z-30">
         <div
           className="pointery-toast !text-[11px]"
           style={{ position: "static", transform: "none" }}
@@ -306,7 +306,7 @@ export function BrandFullMini() {
       {/* Bottom-center: live guide (mirrors /brand/5) */}
       {guideOpen ? (
         <Draggable
-          className="pointery-guide absolute bottom-[-14px] left-[140px] z-30 !text-[11px]"
+          className="pointery-guide absolute bottom-[-14px] left-[170px] z-30 !text-[11px]"
           style={{ position: "absolute", width: "210px" }}
           role="dialog"
           aria-label="Walk me through closing a deal"
@@ -355,7 +355,7 @@ export function BrandFullMini() {
           </div>
         </Draggable>
       ) : (
-        <Draggable className="absolute bottom-[-14px] left-[140px] z-30">
+        <Draggable className="absolute bottom-[-14px] left-[170px] z-30">
           <button
             type="button"
             className="pointery-toast !text-[11px]"
