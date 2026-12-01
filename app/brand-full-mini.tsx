@@ -236,7 +236,7 @@ export function BrandFullMini() {
       </Draggable>
 
       {/* Top-left: confirm overlapping the palette's top-left corner */}
-      <Draggable className="absolute left-[-30px] top-0 z-30 w-[200px]">
+      <Draggable className="absolute left-[-48px] top-0 z-30 w-[200px]">
         {confirmed ? (
           <button
             type="button"
@@ -292,7 +292,7 @@ export function BrandFullMini() {
       </Draggable>
 
       {/* Outcome toast: overlaps the palette's left edge at the first row */}
-      <Draggable className="absolute left-[-22px] top-[140px] z-30">
+      <Draggable className="absolute left-[-22px] top-[148px] z-30">
         <div
           className="pointery-toast !text-[11px]"
           style={{ position: "static", transform: "none" }}
