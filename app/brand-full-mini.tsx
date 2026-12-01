@@ -154,7 +154,7 @@ export function BrandFullMini() {
               <button
                 type="button"
                 data-pointery="export-button"
-                className={`demo-btn demo-btn-primary pointery-pulse !px-2 !py-0.5 !text-[10px] ${pulse ? "mini-pulse" : ""}`}
+                className={`demo-btn demo-btn-primary !px-2 !py-0.5 !text-[10px] ${pulse ? "mini-pulse" : ""}`}
                 tabIndex={-1}
               >
                 Export

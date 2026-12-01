@@ -65,7 +65,7 @@ export default function Home() {
           <CopyButton
             value="Run npx pointery in ths app and initialize with the prompt in POINTERY_PROMPT.md."
             label="Copy prompt to get started"
-            className="border-transparent bg-[#235789]! text-white! hover:bg-[#1b456e]!"
+            className="h-auto! rounded-lg! border-0! bg-[#235789]! px-4! py-2! text-sm! font-medium! text-white! shadow-none! hover:bg-[#1b456e]!"
           />
         </p>
         <div className="relative mx-auto mt-10 w-full max-w-5xl overflow-hidden rounded-2xl border border-border shadow-[0_32px_80px_-32px_rgb(11_5_0/0.35)]">
