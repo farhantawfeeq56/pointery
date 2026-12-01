@@ -869,3 +869,10 @@ Navbar vartest10 + lock-in.
 
 - 10 variants tried (toolbar + keys 1-9/0); kept #2 floating pill, Install as brand-blue (#235789) pill button.
 - Verified: lint + tsc clean. Not run: build, browser.
+
+## Pass 117 (brand-assets, 2026-12-01)
+Sticky navbar with pill-to-bar morph.
+
+- Fixed `fixed` nav; inner bar morphs max-width/radius/padding on scroll (500ms expo ease-out), pill centered at rest, full-width bar when scrolled. Shadow stays subtle.
+- Also fixed a dropped closing backtick that broke the build.
+- Verified: tsc + lint clean. Not run: browser.
