@@ -843,3 +843,10 @@ Hero: mock out, biplane runs to the fold.
 
 - `app/page.tsx` - BrandFullMini unmounted (file kept), visual is the biplane image alone stretching top-56px to bottom-0, rounded-t-2xl.
 - Verified: lint + tsc clean. Not run: build, browser.
+
+## Pass 113 (brand-assets, 2026-12-01)
+Hero vartest3 + lock-in.
+
+- vartest3: image right (current) / left (mirror) / center (conventional stacked) with floating toolbar + keys 1-3.
+- Picked variant 3: centered text, biplane centered below (max-w-4xl, 52vh). Vartest state + toolbar removed, page back to server component.
+- Verified: lint + tsc clean. Not run: build, browser.
