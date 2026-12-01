@@ -909,3 +909,9 @@ Hero mock upsized (page feedback: CRM + everything else).
 
 - `app/brand-full-mini.tsx` - demo CRM 300px → 330px, top 64px → 84px, type bumped (title 11→13, table 9→11, dots bigger); confirm/toasts/guide all 9px → 11px (guide title 10→12, card 140px → 170px, confirm 128px → 150px).
 - Verified: tsc + eslint clean. Not run: build, browser.
+
+## Pass 123 (brand-assets, 2026-12-01)
+Hero CRM bigger + lower again (repeat page feedback).
+
+- `app/brand-full-mini.tsx` - demo CRM 330px → 350px, top 84px → 100px, title 13→14, table 11→12.
+- Verified: tsc + eslint clean. Not run: build, browser.

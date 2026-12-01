@@ -35,7 +35,7 @@ export function BrandFullMini() {
       <style>{`.pointery-fab,.pointery-closed-pill,.pointery-closed-tab,.pointery-closed-helper,.pointery-closed-ghost{display:none!important}.pointery-pulse{animation:none!important;box-shadow:0 0 0 3px color-mix(in srgb, var(--pointery-primary) 35%, transparent)!important}`}</style>
 
       {/* Base window: pipeline card, right-aligned like the full mock */}
-      <div className="demo-crm absolute right-0 top-[84px] w-[330px] overflow-hidden rounded-lg border border-border bg-surface shadow-[0_16px_40px_-16px_rgb(11_5_0/0.4)]">
+      <div className="demo-crm absolute right-0 top-[100px] w-[350px] overflow-hidden rounded-lg border border-border bg-surface shadow-[0_16px_40px_-16px_rgb(11_5_0/0.4)]">
         <div className="flex items-center gap-1.5 px-2.5 pt-2">
           <span className="flex gap-1" aria-hidden>
             <span className="h-2 w-2 rounded-full bg-[#FF5F57]" />
@@ -48,7 +48,7 @@ export function BrandFullMini() {
         </div>
         <div aria-hidden className="mt-1.5 border-b border-border" />
         <div className="flex items-center justify-between px-2.5 py-1.5">
-          <p className="text-[13px] font-semibold">Pipeline</p>
+          <p className="text-[14px] font-semibold">Pipeline</p>
           <button
             type="button"
             data-pointery="export-button"
@@ -58,7 +58,7 @@ export function BrandFullMini() {
             Export
           </button>
         </div>
-        <table className="w-full text-[11px]">
+        <table className="w-full text-[12px]">
           <tbody className="divide-y divide-border">
             {DEALS.slice(0, 3).map((d) => (
               <tr key={d.id}>
