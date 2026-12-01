@@ -973,3 +973,11 @@ Hero palette centered, confirm moved aside (page feedback, 2 items).
 - Palette left-40/top-32 → left-85/top-70: centered in the 490px mock, vertically middled (3 rows ≈ 222px tall).
 - Confirm left-0 → left--120px: floats left of the mock, palette fully clear.
 - Verified: tsc + eslint clean. Not run: build, browser.
+
+## Pass 132 (brand-assets, 2026-12-01)
+Hero nudge pass (page feedback, 3 items).
+
+- CRM a bit right: mock 490px → 510px, card stays flush right (no clipping).
+- Confirm almost touches palette: 2px gap (left--107px vs palette at 95).
+- Palette re-centered in the wider mock (left-95px); guide down 8px (bottom-2px).
+- Verified: tsc + eslint clean. Not run: build, browser.
