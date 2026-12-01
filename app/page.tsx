@@ -71,7 +71,7 @@ export default function Home() {
             aria-hidden
             fill
             priority
-            className="absolute inset-0 h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full object-cover object-[50%_65%]"
           />
           <div className="relative flex h-[400px] items-center justify-center overflow-hidden px-4 md:h-[440px]">
             <div className="relative origin-center scale-90 sm:scale-95 md:scale-100">
