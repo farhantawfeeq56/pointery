@@ -8,11 +8,27 @@ const SUGGESTIONS: string[] = config.suggestions ?? [];
 const PLACEHOLDER: string =
   config.labels?.placeholder ?? 'Ask "where is export?"';
 
-// Compact cut of /brand/full for the hero corner: same real pieces
-// (pipeline rows, live-filter palette, toast + guide), ~280px wide.
+const GUIDE_STEPS = [
+  "Open the pipeline page.",
+  "Find the Acme deal row.",
+  "Click Mark as Won.",
+];
+
+const QUERIES = [
+  "Where is the export button?",
+  "Walk me through closing a deal",
+  "Mark deal Acme as Won",
+  "Where is the Acme deal?",
+];
+
+// Mini mirror of /brand/full: same collage arrangement (pipeline base,
+// palette overlapping center, confirm top-left, toasts top-right/mid-left,
+// queries bottom-left, guide bottom-center), scaled to ~400px with small type.
 export function BrandFullMini() {
   const [q, setQ] = useState("");
   const [sel, setSel] = useState(0);
+  const [guideI, setGuideI] = useState(2);
+  const [confirmed, setConfirmed] = useState(false);
 
   const needle = q.trim().toLowerCase();
   const rows = SUGGESTIONS.filter(
@@ -21,40 +37,40 @@ export function BrandFullMini() {
   const active = rows.length ? Math.min(sel, rows.length - 1) : 0;
 
   return (
-    <div className="w-[280px] max-w-full text-left">
-      <style>{`.pointery-fab,.pointery-closed-pill,.pointery-closed-tab,.pointery-closed-helper,.pointery-closed-ghost{display:none!important}.pointery-pulse{animation:none!important;box-shadow:0 0 0 4px color-mix(in srgb, var(--pointery-primary) 35%, transparent)!important}`}</style>
+    <div className="relative h-[330px] w-[400px] max-w-full text-left">
+      <style>{`.pointery-fab,.pointery-closed-pill,.pointery-closed-tab,.pointery-closed-helper,.pointery-closed-ghost{display:none!important}.pointery-pulse{animation:none!important;box-shadow:0 0 0 3px color-mix(in srgb, var(--pointery-primary) 35%, transparent)!important}`}</style>
 
-      {/* Pipeline card */}
-      <div className="demo-crm overflow-hidden rounded-xl border border-border bg-surface shadow-[0_16px_40px_-16px_rgb(11_5_0/0.4)]">
-        <div className="flex items-center gap-2 px-3 pt-2.5">
+      {/* Base window: pipeline card, right-aligned like the full mock */}
+      <div className="demo-crm absolute right-0 top-[64px] w-[300px] overflow-hidden rounded-lg border border-border bg-surface shadow-[0_16px_40px_-16px_rgb(11_5_0/0.4)]">
+        <div className="flex items-center gap-1.5 px-2.5 pt-2">
           <span className="flex gap-1" aria-hidden>
-            <span className="h-2 w-2 rounded-full bg-[#FF5F57]" />
-            <span className="h-2 w-2 rounded-full bg-[#FEBC2E]" />
-            <span className="h-2 w-2 rounded-full bg-[#28C840]" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#FF5F57]" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#FEBC2E]" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#28C840]" />
           </span>
-          <span className="flex-1 text-center font-mono text-[10px] text-muted-foreground">
+          <span className="flex-1 text-center font-mono text-[9px] text-muted-foreground">
             /demo/pipeline
           </span>
         </div>
-        <div aria-hidden className="mt-2 border-b border-border" />
-        <div className="flex items-center justify-between px-3 py-2">
-          <p className="text-[13px] font-semibold">Pipeline</p>
+        <div aria-hidden className="mt-1.5 border-b border-border" />
+        <div className="flex items-center justify-between px-2.5 py-1.5">
+          <p className="text-[11px] font-semibold">Pipeline</p>
           <button
             type="button"
             data-pointery="export-button"
-            className="demo-btn demo-btn-primary pointery-pulse !px-2.5 !py-1 !text-[11px]"
+            className="demo-btn demo-btn-primary pointery-pulse !px-2 !py-0.5 !text-[10px]"
             tabIndex={-1}
           >
             Export
           </button>
         </div>
-        <table className="w-full text-[11px]">
+        <table className="w-full text-[9px]">
           <tbody className="divide-y divide-border">
             {DEALS.slice(0, 3).map((d) => (
               <tr key={d.id}>
-                <td className="px-3 py-1.5 font-medium">{d.name}</td>
-                <td className="px-2 py-1.5 text-muted-foreground">{d.stage}</td>
-                <td className="px-3 py-1.5 text-right font-mono tabular-nums">
+                <td className="px-2.5 py-1 font-medium">{d.name}</td>
+                <td className="px-1.5 py-1 text-muted-foreground">{d.stage}</td>
+                <td className="px-2.5 py-1 text-right font-mono tabular-nums">
                   {money(d.value)}
                 </td>
               </tr>
@@ -63,9 +79,10 @@ export function BrandFullMini() {
         </table>
       </div>
 
-      {/* Palette */}
+      {/* Center: live palette overlapping the pipeline */}
       <div
-        className="pointery-palette relative z-10 mx-4 mt-2 !text-[12px] shadow-[0_16px_40px_-16px_rgb(11_5_0/0.4)]"
+        className="pointery-palette absolute left-[80px] top-[52px] z-20 !p-1.5 !text-[11px] shadow-[0_16px_40px_-16px_rgb(11_5_0/0.4)]"
+        style={{ width: "230px" }}
         role="dialog"
         aria-label="Ask Pointery"
       >
@@ -88,16 +105,21 @@ export function BrandFullMini() {
             }}
             placeholder={PLACEHOLDER}
             aria-label="Ask Pointery"
+            className="!px-2 !py-1.5 !text-[11px]"
           />
         </form>
         <div className="pointery-view">
           {rows.length > 0 ? (
-            <ul className="pointery-list" role="listbox" aria-label="Suggestions">
+            <ul
+              className="pointery-list !mb-0 !mt-1"
+              role="listbox"
+              aria-label="Suggestions"
+            >
               {rows.map((s, i) => (
                 <li key={s} role="option" aria-selected={i === active}>
                   <button
                     type="button"
-                    className="pointery-row"
+                    className="pointery-row !gap-1.5 !p-1.5 !text-[10px]"
                     data-active={i === active}
                     onMouseEnter={() => setSel(i)}
                     onClick={() => {
@@ -113,34 +135,138 @@ export function BrandFullMini() {
               ))}
             </ul>
           ) : (
-            <p className="px-2 pb-1 pt-2 text-xs text-muted-foreground">
+            <p className="px-1.5 pb-0.5 pt-1.5 text-[10px] text-muted-foreground">
               No match — try “export”.
             </p>
           )}
         </div>
       </div>
 
-      {/* Toast + guide stacked so neither gets squeezed */}
-      <div className="mx-4 mt-2 flex flex-col gap-2">
+      {/* Top-left: confirm */}
+      <div className="absolute left-0 top-0 z-30 w-[128px]">
+        {confirmed ? (
+          <button
+            type="button"
+            className="pointery-toast block w-full !text-[9px]"
+            style={{ position: "static", transform: "none" }}
+            role="status"
+            onClick={() => setConfirmed(false)}
+            title="Reset the confirm demo"
+          >
+            Completed “Mark as Won”.
+          </button>
+        ) : (
+          <div
+            className="pointery-confirm !p-2 !text-[9px]"
+            style={{ position: "static", width: "100%" }}
+            role="alertdialog"
+            aria-label="Run this action?"
+          >
+            <p>
+              <strong>Run this action?</strong>
+              <br />
+              “Mark deal Acme as Won”.
+            </p>
+            <div className="pointery-guide-row !mt-1.5">
+              <button
+                type="button"
+                className="!text-[9px]"
+                onClick={() => setConfirmed(true)}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                className="primary !text-[9px]"
+                onClick={() => setConfirmed(true)}
+              >
+                Confirm
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Top-right: answer toast */}
+      <div className="absolute right-0 top-[6px] z-30">
         <div
-          className="pointery-toast w-full !text-[11px]"
+          className="pointery-toast !text-[9px]"
           style={{ position: "static", transform: "none" }}
           role="status"
         >
           Pipeline is $20k across 4 open deals.
         </div>
+      </div>
+
+      {/* Mid-left: outcome toast */}
+      <div className="absolute left-0 top-[148px] z-30">
         <div
-          className="pointery-guide w-full !p-2.5 !text-[11px]"
-          style={{ position: "static", width: "100%" }}
-          role="dialog"
-          aria-label="Walk me through closing a deal"
+          className="pointery-toast !text-[9px]"
+          style={{ position: "static", transform: "none" }}
+          role="status"
         >
-          <div className="pointery-guide-title !text-[11px]">
-            Closing <span>· 3/3</span>
-          </div>
-          <p className="pointery-guide-step !text-[11px] !leading-4">
-            Click Mark as Won.
-          </p>
+          Completed “Mark as Won”.
+        </div>
+      </div>
+
+      {/* Bottom-left: queries that drive the palette */}
+      <ul className="absolute bottom-0 left-0 z-10 w-[128px] space-y-0.5 text-[9px] leading-4">
+        {QUERIES.map((t) => (
+          <li key={t}>
+            <button
+              type="button"
+              onClick={() => {
+                setQ(t);
+                setSel(0);
+              }}
+              className="rounded text-left hover:bg-black/5 hover:underline"
+              title={`Ask “${t}”`}
+            >
+              {t}
+            </button>
+          </li>
+        ))}
+      </ul>
+
+      {/* Bottom-center: live guide */}
+      <div
+        className="pointery-guide absolute bottom-[10px] left-[140px] z-30 !p-2 !text-[9px]"
+        style={{ position: "absolute", width: "140px" }}
+        role="dialog"
+        aria-label="Walk me through closing a deal"
+      >
+        <div className="pointery-guide-title !text-[10px]">
+          Closing <span>· {guideI + 1}/3</span>
+        </div>
+        <p className="pointery-guide-step !text-[9px] !leading-4">
+          {GUIDE_STEPS[guideI]}
+        </p>
+        <div className="pointery-guide-row">
+          <button
+            type="button"
+            className="!text-[9px]"
+            disabled={guideI === 0}
+            onClick={() => setGuideI((n) => n - 1)}
+          >
+            Back
+          </button>
+          {guideI < GUIDE_STEPS.length - 1 ? (
+            <button
+              type="button"
+              className="primary !text-[9px]"
+              onClick={() => setGuideI((n) => n + 1)}
+            >
+              Next
+            </button>
+          ) : (
+            <button
+              type="button"
+              className="primary !text-[9px]"
+              onClick={() => setGuideI(0)}
+            >
+              Replay
+            </button>
+          )}
         </div>
       </div>
     </div>
