@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type CSSProperties, type HTMLAttributes, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type HTMLAttributes, type ReactNode } from "react";
 import { DEALS, money } from "@/lib/crm-data";
 import config from "@/pointery.config.json";
 
@@ -80,8 +80,34 @@ export function BrandFullMini() {
   const [sel, setSel] = useState(0);
   const [guideI, setGuideI] = useState(0);
   const [guideOpen, setGuideOpen] = useState(true);
+  const [guideDone, setGuideDone] = useState(false);
   const [confirmed, setConfirmed] = useState(false);
+  const [pulse, setPulse] = useState(false);
   const [added, setAdded] = useState(0);
+
+  // After Done, show "Guide completed." for a beat, then restart from 1/3.
+  useEffect(() => {
+    if (guideOpen || !guideDone) return;
+    const t = setTimeout(() => {
+      setGuideI(0);
+      setGuideDone(false);
+      setGuideOpen(true);
+    }, 1000);
+    return () => clearTimeout(t);
+  }, [guideOpen, guideDone]);
+
+  // Small Export pulse every 2.5s.
+  useEffect(() => {
+    let t2: ReturnType<typeof setTimeout>;
+    const id = setInterval(() => {
+      setPulse(true);
+      t2 = setTimeout(() => setPulse(false), 700);
+    }, 2500);
+    return () => {
+      clearInterval(id);
+      clearTimeout(t2);
+    };
+  }, []);
 
   const needle = q.trim().toLowerCase();
   const rows = SUGGESTIONS.filter(
@@ -91,7 +117,7 @@ export function BrandFullMini() {
 
   return (
     <div className="relative h-[370px] w-[550px] max-w-full text-left">
-      <style>{`.pointery-fab,.pointery-closed-pill,.pointery-closed-tab,.pointery-closed-helper,.pointery-closed-ghost{display:none!important}.pointery-pulse{animation:none!important;box-shadow:0 0 0 3px color-mix(in srgb, var(--pointery-primary) 35%, transparent)!important}`}</style>
+      <style>{`.pointery-fab,.pointery-closed-pill,.pointery-closed-tab,.pointery-closed-helper,.pointery-closed-ghost{display:none!important}.pointery-pulse{animation:none!important;box-shadow:0 0 0 3px color-mix(in srgb, var(--pointery-primary) 35%, transparent)!important}@keyframes mini-pulse{0%{box-shadow:0 0 0 3px color-mix(in srgb, var(--pointery-primary) 35%, transparent)}50%{box-shadow:0 0 0 9px color-mix(in srgb, var(--pointery-primary) 10%, transparent)}100%{box-shadow:0 0 0 3px color-mix(in srgb, var(--pointery-primary) 35%, transparent)}}.mini-pulse{animation:mini-pulse .7s ease-out!important}`}</style>
 
       {/* Base window: /brand/3 pipeline screen, right-aligned like the full mock */}
       <Draggable className="demo-crm absolute right-0 top-[100px] w-[350px] overflow-hidden rounded-lg border border-border bg-surface shadow-[0_16px_40px_-16px_rgb(11_5_0/0.4)]">
@@ -127,7 +153,7 @@ export function BrandFullMini() {
               <button
                 type="button"
                 data-pointery="export-button"
-                className="demo-btn demo-btn-primary pointery-pulse !px-2 !py-0.5 !text-[10px]"
+                className={`demo-btn demo-btn-primary pointery-pulse !px-2 !py-0.5 !text-[10px] ${pulse ? "mini-pulse" : ""}`}
                 tabIndex={-1}
               >
                 Export
@@ -343,7 +369,10 @@ export function BrandFullMini() {
               <button
                 type="button"
                 className="primary !text-[11px]"
-                onClick={() => setGuideOpen(false)}
+                onClick={() => {
+                  setGuideDone(true);
+                  setGuideOpen(false);
+                }}
               >
                 Done
               </button>
