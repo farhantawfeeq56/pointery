@@ -236,7 +236,7 @@ export function BrandFullMini() {
       </Draggable>
 
       {/* Top-left: confirm overlapping the palette's top-left corner */}
-      <Draggable className="absolute left-[-68px] top-0 z-30 w-[200px]">
+      <Draggable className="absolute left-[-88px] top-0 z-30 w-[200px]">
         {confirmed ? (
           <button
             type="button"
