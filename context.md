@@ -824,3 +824,10 @@ Hero corner: biplane bg + live mini collage.
 - `app/brand-full-mini.tsx` (new) - 340px cut of /brand/full: 3-row pipeline card, live-filter palette (top 3), answer toast + 3/3 guide chip. Same real classes, pulse softened.
 - `app/page.tsx` - right-corner card (420px, lg-only): biplane cover + white/25 wash, mini centered above it (px-6 py-8). h1 capped max-w-xl so it clears the card.
 - Verified: `npm run lint` + `tsc` clean. Not run: build, browser.
+
+## Pass 110 (brand-assets, 2026-12-01)
+Hero corner: wider backdrop, smaller unclamped mini.
+
+- `app/page.tsx` - backdrop 420px → 560px, inner air px-6/py-8 → px-10/py-10.
+- `app/brand-full-mini.tsx` - mini 320-340px → 280px; palette un-overlapped (mx-4 mt-2, no -mt cover of table rows), suggestion truncate removed so text wraps, toast + guide stacked full-width instead of squeezed side-by-side.
+- Verified: lint + tsc clean. Not run: build, browser.
