@@ -996,3 +996,10 @@ Hero rightward pass (page feedback: even right + the toast).
 - Mock 530px → 550px, CRM flush right (+10px); palette re-centered (left-115px); confirm keeps 0px gap (left--85px).
 - Answer toast floats off the mock's right edge (right--30px), mirroring confirm on the left.
 - Verified: tsc + eslint clean. Not run: build, browser.
+
+## Pass 135 (brand-assets, 2026-12-01)
+Hero correction (page feedback: wrong toast moved).
+
+- Answer toast back to original spot (right-0).
+- Confirm nudged right 8px (left--77px, slight overlap onto palette edge).
+- Verified: tsc + eslint clean. Not run: build, browser.

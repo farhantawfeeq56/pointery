@@ -183,7 +183,7 @@ export function BrandFullMini() {
       </div>
 
       {/* Top-left: confirm (mirrors /brand/6) */}
-      <div className="absolute left-[-85px] top-0 z-30 w-[200px]">
+      <div className="absolute left-[-77px] top-0 z-30 w-[200px]">
         {confirmed ? (
           <button
             type="button"
@@ -228,7 +228,7 @@ export function BrandFullMini() {
       </div>
 
       {/* Top-right: answer toast */}
-      <div className="absolute right-[-30px] top-[6px] z-30">
+      <div className="absolute right-0 top-[6px] z-30">
         <div
           className="pointery-toast !text-[11px]"
           style={{ position: "static", transform: "none" }}
