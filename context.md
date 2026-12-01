@@ -883,3 +883,10 @@ Navbar morph snap fixed.
 - Inner bar kept one anatomy in both states (`justify-between` always): logo left, links right. The old `justify-center gap-8` pill state snapped the logo from center to left on scroll since justify/gap don't animate. Only size/shape/background/border morph now.
 - Replaced magic `px-[51px]` bar padding with `px-6 sm:px-10` to match hero rhythm.
 - Verified: eslint + tsc clean (two pre-existing stale `.next` type errors for deleted brand/full route, unrelated). Not run: build, browser.
+
+## Pass 119 (brand-assets, 2026-12-01)
+Navbar animation: hysteresis + true full-width bar.
+
+- Scroll toggle was a single 24px threshold firing raw scroll events - hovering near it restarted the 500ms morph back and forth. Now rAF-throttled with hysteresis (engage past 40px, release below 16px); updater form bails out when unchanged.
+- Outer nav animates `px-4` to `px-0` on the same 500ms expo ease, so the scrolled bar truly spans edge to edge instead of stopping 16px short with a floating underline.
+- Verified: eslint clean; tsc shows only the pre-existing stale brand/full route errors. Not run: build, browser.
