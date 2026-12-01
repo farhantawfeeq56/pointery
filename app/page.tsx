@@ -84,6 +84,19 @@ export default function Home() {
           </div>
         </div>
       </div>
+      {/* Questions bento */}
+      <div className="px-6 pb-24">
+        <h2 className={`${figtree.className} mx-auto max-w-3xl text-center text-4xl font-medium leading-tight tracking-tight text-foreground`}>
+          For all types of questions they ask
+        </h2>
+        <div className="mx-auto mt-10 grid w-full max-w-5xl grid-cols-12 gap-4">
+          <div className="col-span-8 h-52 rounded-2xl bg-[#DDDDDD]" />
+          <div className="col-span-4 row-span-2 min-h-[27rem] rounded-2xl bg-[#DDDDDD]" />
+          <div className="col-span-4 row-span-2 min-h-[27rem] rounded-2xl bg-[#DDDDDD]" />
+          <div className="col-span-4 h-52 rounded-2xl bg-[#DDDDDD]" />
+          <div className="col-span-8 h-60 rounded-2xl bg-[#DDDDDD]" />
+        </div>
+      </div>
     </div>
   );
 }
