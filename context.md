@@ -876,3 +876,10 @@ Sticky navbar with pill-to-bar morph.
 - Fixed `fixed` nav; inner bar morphs max-width/radius/padding on scroll (500ms expo ease-out), pill centered at rest, full-width bar when scrolled. Shadow stays subtle.
 - Also fixed a dropped closing backtick that broke the build.
 - Verified: tsc + lint clean. Not run: browser.
+
+## Pass 118 (brand-assets, 2026-12-01)
+Navbar morph snap fixed.
+
+- Inner bar kept one anatomy in both states (`justify-between` always): logo left, links right. The old `justify-center gap-8` pill state snapped the logo from center to left on scroll since justify/gap don't animate. Only size/shape/background/border morph now.
+- Replaced magic `px-[51px]` bar padding with `px-6 sm:px-10` to match hero rhythm.
+- Verified: eslint + tsc clean (two pre-existing stale `.next` type errors for deleted brand/full route, unrelated). Not run: build, browser.
