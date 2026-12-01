@@ -116,11 +116,12 @@ export function BrandFullMini() {
   const active = rows.length ? Math.min(sel, rows.length - 1) : 0;
 
   return (
-    <div className="relative h-[370px] w-[550px] max-w-full text-left">
-      <style>{`.pointery-fab,.pointery-closed-pill,.pointery-closed-tab,.pointery-closed-helper,.pointery-closed-ghost{display:none!important}.pointery-pulse{animation:none!important;box-shadow:0 0 0 3px color-mix(in srgb, var(--pointery-primary) 35%, transparent)!important}@keyframes mini-pulse{0%{box-shadow:0 0 0 3px color-mix(in srgb, var(--pointery-primary) 35%, transparent)}50%{box-shadow:0 0 0 9px color-mix(in srgb, var(--pointery-primary) 10%, transparent)}100%{box-shadow:0 0 0 3px color-mix(in srgb, var(--pointery-primary) 35%, transparent)}}.mini-pulse{animation:mini-pulse .7s ease-out!important}`}</style>
+    <div className="mini-stage relative h-[370px] w-[550px] max-w-full text-left">
+      <style>{`.pointery-fab,.pointery-closed-pill,.pointery-closed-tab,.pointery-closed-helper,.pointery-closed-ghost{display:none!important}.pointery-pulse{animation:none!important;box-shadow:0 0 0 3px color-mix(in srgb, var(--pointery-primary) 35%, transparent)!important}@keyframes mini-pulse{0%{box-shadow:0 0 0 3px color-mix(in srgb, var(--pointery-primary) 35%, transparent)}50%{box-shadow:0 0 0 9px color-mix(in srgb, var(--pointery-primary) 10%, transparent)}100%{box-shadow:0 0 0 3px color-mix(in srgb, var(--pointery-primary) 35%, transparent)}}.mini-pulse{animation:mini-pulse .7s ease-out!important}@keyframes mini-zoom{from{scale:.93}to{scale:1}}.mini-stage{animation:mini-zoom .9s cubic-bezier(0.22,1,0.36,1) both;transform-origin:center}@keyframes mini-in{from{opacity:0;scale:.88;translate:0 10px}to{opacity:1;scale:1;translate:0 0}}.mini-enter{opacity:0;animation:mini-in .55s cubic-bezier(0.22,1,0.36,1) forwards;will-change:opacity,scale,translate}@media (prefers-reduced-motion:reduce){.mini-stage,.mini-enter{animation:none;opacity:1;scale:1;translate:none}}`}</style>
 
       {/* Base window: /brand/3 pipeline screen, right-aligned like the full mock */}
-      <Draggable className="demo-crm absolute right-0 top-[100px] w-[350px] overflow-hidden rounded-lg border border-border bg-surface shadow-[0_16px_40px_-16px_rgb(11_5_0/0.4)]">
+      <Draggable className="demo-crm mini-enter absolute right-0 top-[100px] w-[350px] overflow-hidden rounded-lg border border-border bg-surface shadow-[0_16px_40px_-16px_rgb(11_5_0/0.4)]"
+        style={{ animationDelay: "350ms" }}>
         <div className="flex items-center gap-1.5 px-2.5 pt-2">
           <span className="flex gap-1" aria-hidden>
             <span className="h-2 w-2 rounded-full bg-[#FF5F57]" />
@@ -258,7 +259,7 @@ export function BrandFullMini() {
       </Draggable>
 
       {/* Top-left: confirm overlapping the palette's top-left corner */}
-      <Draggable className="absolute left-[-60px] top-0 z-30 w-[200px]">
+      <Draggable className="mini-enter absolute left-[-60px] top-0 z-30 w-[200px]" style={{ animationDelay: "850ms" }}>
         {confirmed ? (
           <button
             type="button"
@@ -303,7 +304,7 @@ export function BrandFullMini() {
       </Draggable>
 
       {/* Answer toast: floats above the pipeline, overlapping palette top-right */}
-      <Draggable className="absolute right-[70px] top-[40px] z-30">
+      <Draggable className="mini-enter absolute right-[70px] top-[40px] z-30" style={{ animationDelay: "650ms" }}>
         <div
           className="pointery-toast !text-[11px]"
           style={{ position: "static", transform: "none" }}
@@ -314,7 +315,7 @@ export function BrandFullMini() {
       </Draggable>
 
       {/* Outcome toast: overlaps the palette's left edge at the first row */}
-      <Draggable className="absolute left-[-22px] top-[148px] z-30">
+      <Draggable className="mini-enter absolute left-[-22px] top-[148px] z-30" style={{ animationDelay: "1050ms" }}>
         <div
           className="pointery-toast !text-[11px]"
           style={{ position: "static", transform: "none" }}
@@ -328,8 +329,8 @@ export function BrandFullMini() {
       {/* Bottom-center: live guide (mirrors /brand/5) */}
       {guideOpen ? (
         <Draggable
-          className="pointery-guide absolute bottom-[-14px] left-[170px] z-30 !text-[11px]"
-          style={{ position: "absolute", width: "210px" }}
+          className="pointery-guide mini-enter absolute bottom-[-14px] left-[170px] z-30 !text-[11px]"
+          style={{ position: "absolute", width: "210px", animationDelay: "1250ms" }}
           role="dialog"
           aria-label="Walk me through closing a deal"
         >
