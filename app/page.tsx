@@ -133,6 +133,7 @@ export default function Home() {
             {i + 1}
           </button>
         ))}
+      </div>
     </div>
   );
 }
