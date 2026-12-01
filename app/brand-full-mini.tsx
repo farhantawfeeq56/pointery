@@ -21,7 +21,7 @@ const STAGES = ["All", "Qualification", "Discovery", "Proposal", "Negotiation"];
 
 // Mini mirror of /brand/3: same collage arrangement (pipeline base,
 // palette overlapping center, confirm top-left, toasts top-right/mid-left,
-// guide bottom-center), scaled to ~530px with small type.
+// guide bottom-center), scaled to ~550px with small type.
 export function BrandFullMini() {
   const [q, setQ] = useState("");
   const [sel, setSel] = useState(0);
@@ -36,7 +36,7 @@ export function BrandFullMini() {
   const active = rows.length ? Math.min(sel, rows.length - 1) : 0;
 
   return (
-    <div className="relative h-[370px] w-[530px] max-w-full text-left">
+    <div className="relative h-[370px] w-[550px] max-w-full text-left">
       <style>{`.pointery-fab,.pointery-closed-pill,.pointery-closed-tab,.pointery-closed-helper,.pointery-closed-ghost{display:none!important}.pointery-pulse{animation:none!important;box-shadow:0 0 0 3px color-mix(in srgb, var(--pointery-primary) 35%, transparent)!important}`}</style>
 
       {/* Base window: /brand/3 pipeline screen, right-aligned like the full mock */}
@@ -121,7 +121,7 @@ export function BrandFullMini() {
 
       {/* Center: live palette overlapping the pipeline */}
       <div
-        className="pointery-palette absolute left-[105px] top-[70px] z-20 !p-3 !text-[15px] shadow-[0_16px_40px_-16px_rgb(11_5_0/0.4)]"
+        className="pointery-palette absolute left-[115px] top-[70px] z-20 !p-3 !text-[15px] shadow-[0_16px_40px_-16px_rgb(11_5_0/0.4)]"
         style={{ width: "320px" }}
         role="dialog"
         aria-label="Ask Pointery"
@@ -183,7 +183,7 @@ export function BrandFullMini() {
       </div>
 
       {/* Top-left: confirm (mirrors /brand/6) */}
-      <div className="absolute left-[-95px] top-0 z-30 w-[200px]">
+      <div className="absolute left-[-85px] top-0 z-30 w-[200px]">
         {confirmed ? (
           <button
             type="button"
@@ -228,7 +228,7 @@ export function BrandFullMini() {
       </div>
 
       {/* Top-right: answer toast */}
-      <div className="absolute right-0 top-[6px] z-30">
+      <div className="absolute right-[-30px] top-[6px] z-30">
         <div
           className="pointery-toast !text-[11px]"
           style={{ position: "static", transform: "none" }}

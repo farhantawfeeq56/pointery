@@ -989,3 +989,10 @@ Hero nudge pass 2 (page feedback, repeat 3 items).
 - Confirm exactly touches palette edge (left--95px = palette left − width).
 - Guide down another 8px (bottom--6px, slight bleed off mock).
 - Verified: tsc + eslint clean. Not run: build, browser.
+
+## Pass 134 (brand-assets, 2026-12-01)
+Hero rightward pass (page feedback: even right + the toast).
+
+- Mock 530px → 550px, CRM flush right (+10px); palette re-centered (left-115px); confirm keeps 0px gap (left--85px).
+- Answer toast floats off the mock's right edge (right--30px), mirroring confirm on the left.
+- Verified: tsc + eslint clean. Not run: build, browser.
