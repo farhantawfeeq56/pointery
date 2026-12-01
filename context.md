@@ -940,3 +940,10 @@ Hero mock synced to brand pages (page feedback, 3 items).
 - Confirm mirrors /brand/6: config title, "on Pipeline table needs your confirmation" copy, stock kit buttons (custom size overrides dropped), matching done toast.
 - Guide mirrors /brand/5: full title + step count, ✕ close, Done closes to "Guide completed." toast (click reopens), stock kit sizing (300px).
 - Verified: tsc + eslint clean. Not run: build, browser.
+
+## Pass 127 (brand-assets, 2026-12-01)
+Hero confirm/guide shrunk (page feedback: too big).
+
+- Guide 300px → 210px, 11px body / 12px title, brand-5 structure kept (✕, full title, Done).
+- Confirm 230px → 200px, 11px body, short two-line copy (title + “Mark deal Acme as Won”.), stock kit buttons kept.
+- Verified: tsc + eslint clean. Not run: build, browser.

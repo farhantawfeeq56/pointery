@@ -183,7 +183,7 @@ export function BrandFullMini() {
       </div>
 
       {/* Top-left: confirm (mirrors /brand/6) */}
-      <div className="absolute left-0 top-0 z-30 w-[230px]">
+      <div className="absolute left-0 top-0 z-30 w-[200px]">
         {confirmed ? (
           <button
             type="button"
@@ -197,7 +197,7 @@ export function BrandFullMini() {
           </button>
         ) : (
           <div
-            className="pointery-confirm"
+            className="pointery-confirm !text-[11px]"
             style={{ position: "static", width: "100%" }}
             role="alertdialog"
             aria-label={TITLE}
@@ -205,7 +205,7 @@ export function BrandFullMini() {
             <p>
               <strong>{TITLE}</strong>
               <br />
-              “Mark deal Acme as Won on Pipeline table” needs your confirmation.
+              “Mark deal Acme as Won”.
             </p>
             <div className="pointery-guide-row">
               <button type="button" onClick={() => setConfirmed(true)}>
@@ -249,8 +249,8 @@ export function BrandFullMini() {
       {/* Bottom-center: live guide (mirrors /brand/5) */}
       {guideOpen ? (
         <div
-          className="pointery-guide absolute bottom-[10px] left-[95px] z-30"
-          style={{ position: "absolute", width: "300px" }}
+          className="pointery-guide absolute bottom-[10px] left-[140px] z-30 !text-[11px]"
+          style={{ position: "absolute", width: "210px" }}
           role="dialog"
           aria-label="Walk me through closing a deal"
         >
@@ -262,7 +262,7 @@ export function BrandFullMini() {
           >
             ✕
           </button>
-          <div className="pointery-guide-title">
+          <div className="pointery-guide-title !text-[12px]">
             Walk me through closing a deal{" "}
             <span>
               · {guideI + 1}/{GUIDE_STEPS.length}
@@ -297,7 +297,7 @@ export function BrandFullMini() {
           </div>
         </div>
       ) : (
-        <div className="absolute bottom-[10px] left-[95px] z-30">
+        <div className="absolute bottom-[10px] left-[140px] z-30">
           <button
             type="button"
             className="pointery-toast !text-[11px]"
