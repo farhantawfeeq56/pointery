@@ -21,6 +21,7 @@ const gambetta = localFont({
 
 export default function Home() {
   const [scrolled, setScrolled] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     let raf = 0;
@@ -64,6 +65,20 @@ export default function Home() {
           Let your users search &amp;
           <br />take actions inside your app
         </h1>
+        <p className="mx-auto mt-6 flex max-w-3xl flex-wrap items-center justify-center gap-3">
+          <button
+            type="button"
+            onClick={() => {
+              const prompt = "Run npx pointery in ths app and initialize with the prompt in POINTERY_PROMPT.md.";
+              navigator.clipboard?.writeText(prompt).catch(() => {});
+              setCopied(true);
+              window.setTimeout(() => setCopied(false), 2000);
+            }}
+            className="rounded-lg bg-[#235789] px-4 py-2 text-sm font-medium text-white"
+          >
+            {copied ? "Copied!" : "Copy prompt to get started"}
+          </button>
+        </p>
         <div className="relative mx-auto mt-10 w-full max-w-5xl overflow-hidden rounded-2xl border border-border shadow-[0_32px_80px_-32px_rgb(11_5_0/0.35)]">
           <Image
             src="/brand/vintage-biplane-fields.webp"

@@ -1018,3 +1018,9 @@ Hero copy + toast nudge (page feedback, 4 items).
 - Guide title → "Closing a deal" (mock only, count kept).
 - Outcome toast left 8px + down 8px (left--22px, top-156px).
 - Verified: tsc + eslint clean. Not run: build, browser.
+
+## Pass 138 (brand-assets, 2026-12-01)
+Hero copy-prompt button below heading.
+
+- `app/page.tsx` - "Copy prompt to get started" button under the h1; click copies "Run npx pointery in ths app and initialize with the prompt in POINTERY_PROMPT.md." via clipboard, shows "Copied!" for 2s. No data-pointery id (palette hidden on /).
+- Verified: tsc + eslint clean. Not run: build, browser.
