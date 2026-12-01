@@ -97,7 +97,6 @@ export default function Home() {
           <div className="col-span-8 bg-[#DDDDDD]" style={{ height: "13.125rem", borderRadius: "0.875rem" }} />
         </div>
       </div>
-      </div>
     </div>
   );
 }
