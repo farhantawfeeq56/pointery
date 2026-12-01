@@ -14,10 +14,12 @@ const GUIDE_STEPS = [
   "Click Mark as Won.",
 ];
 
+const STAGES = ["All", "Qualification", "Discovery", "Proposal", "Negotiation"];
 
-// Mini mirror of /brand/full: same collage arrangement (pipeline base,
+
+// Mini mirror of /brand/3: same collage arrangement (pipeline base,
 // palette overlapping center, confirm top-left, toasts top-right/mid-left,
-// queries bottom-left, guide bottom-center), scaled to ~400px with small type.
+// guide bottom-center), scaled to ~490px with small type.
 export function BrandFullMini() {
   const [q, setQ] = useState("");
   const [sel, setSel] = useState(0);
@@ -31,10 +33,10 @@ export function BrandFullMini() {
   const active = rows.length ? Math.min(sel, rows.length - 1) : 0;
 
   return (
-    <div className="relative h-[370px] w-[460px] max-w-full text-left">
+    <div className="relative h-[370px] w-[490px] max-w-full text-left">
       <style>{`.pointery-fab,.pointery-closed-pill,.pointery-closed-tab,.pointery-closed-helper,.pointery-closed-ghost{display:none!important}.pointery-pulse{animation:none!important;box-shadow:0 0 0 3px color-mix(in srgb, var(--pointery-primary) 35%, transparent)!important}`}</style>
 
-      {/* Base window: pipeline card, right-aligned like the full mock */}
+      {/* Base window: /brand/3 pipeline screen, right-aligned like the full mock */}
       <div className="demo-crm absolute right-0 top-[100px] w-[350px] overflow-hidden rounded-lg border border-border bg-surface shadow-[0_16px_40px_-16px_rgb(11_5_0/0.4)]">
         <div className="flex items-center gap-1.5 px-2.5 pt-2">
           <span className="flex gap-1" aria-hidden>
@@ -45,32 +47,73 @@ export function BrandFullMini() {
           <span className="flex-1 text-center font-mono text-[10px] text-muted-foreground">
             /demo/pipeline
           </span>
+          <kbd className="rounded border border-border px-1 py-px font-mono text-[9px] text-muted-foreground">
+            Ctrl K
+          </kbd>
         </div>
         <div aria-hidden className="mt-1.5 border-b border-border" />
-        <div className="flex items-center justify-between px-2.5 py-1.5">
-          <p className="text-[14px] font-semibold">Pipeline</p>
-          <button
-            type="button"
-            data-pointery="export-button"
-            className="demo-btn demo-btn-primary pointery-pulse !px-2.5 !py-1 !text-[11px]"
-            tabIndex={-1}
-          >
-            Export
-          </button>
-        </div>
-        <table className="w-full text-[12px]">
-          <tbody className="divide-y divide-border">
-            {DEALS.slice(0, 3).map((d) => (
-              <tr key={d.id}>
-                <td className="px-2.5 py-1 font-medium">{d.name}</td>
-                <td className="px-1.5 py-1 text-muted-foreground">{d.stage}</td>
-                <td className="px-2.5 py-1 text-right font-mono tabular-nums">
-                  {money(d.value)}
-                </td>
-              </tr>
+        <div className="flex flex-col gap-1.5 px-2.5 pb-2.5 pt-1.5">
+          <div className="flex items-center justify-between gap-1.5">
+            <p className="text-[13px] font-semibold">
+              Pipeline{" "}
+              <span className="font-normal text-muted-foreground">
+                {DEALS.length} of {DEALS.length}
+              </span>
+            </p>
+            <span className="flex gap-1">
+              <button
+                type="button"
+                className="demo-btn !px-2 !py-0.5 !text-[10px]"
+                tabIndex={-1}
+              >
+                + Add deal
+              </button>
+              <button
+                type="button"
+                data-pointery="export-button"
+                className="demo-btn demo-btn-primary pointery-pulse !px-2 !py-0.5 !text-[10px]"
+                tabIndex={-1}
+              >
+                Export
+              </button>
+            </span>
+          </div>
+          <div role="group" aria-label="Filter by stage" className="flex flex-wrap gap-1">
+            {STAGES.map((s) => (
+              <button
+                key={s}
+                type="button"
+                aria-pressed={s === "All"}
+                tabIndex={-1}
+                className={`demo-btn !px-1.5 !py-px !text-[9px] ${s === "All" ? "demo-btn-primary" : ""}`}
+              >
+                {s}
+              </button>
             ))}
-          </tbody>
-        </table>
+          </div>
+          <table className="w-full text-[10px]">
+            <thead className="text-left text-muted-foreground">
+              <tr>
+                <th className="px-1 py-1 font-medium">Deal</th>
+                <th className="px-1 py-1 font-medium">Stage</th>
+                <th className="px-1 py-1 text-right font-medium">Value</th>
+                <th className="px-1 py-1 text-right font-medium">Status</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border">
+              {DEALS.map((d) => (
+                <tr key={d.id}>
+                  <td className="px-1 py-1 font-medium">{d.name}</td>
+                  <td className="px-1 py-1 text-muted-foreground">{d.stage}</td>
+                  <td className="px-1 py-1 text-right font-mono tabular-nums">
+                    {money(d.value)}
+                  </td>
+                  <td className="px-1 py-1 text-right text-muted-foreground">Open</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
 
       {/* Center: live palette overlapping the pipeline */}

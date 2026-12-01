@@ -921,3 +921,14 @@ Hero CRM right so Export clears the palette (page feedback).
 
 - `app/brand-full-mini.tsx` - mock 400px → 460px wide, CRM docked flush right (spans 110-460, Export ~370+ sits past the palette edge at 360 instead of under it).
 - Verified: tsc + eslint clean. Not run: build, browser.
+
+## Pass 124b (brand-assets, 2026-12-01)
+Hero base swapped to /brand/3 (page feedback: remove demo-crm).
+
+- `app/brand-full-mini.tsx` - base window is now a compact /brand/3 mirror (dots + path + Ctrl-K kbd, Pipeline header with count + Add deal + Export pulse, stage pills, Deal/Stage/Value/Status table with all 4 deals) instead of the old 3-row mini card.
+
+## Pass 125 (brand-assets, 2026-12-01)
+Hero mock wider so the /brand/3 card sits further right (page feedback).
+
+- `app/brand-full-mini.tsx` - mock 460px → 490px wide, pipeline card stays flush right (moves +15px right, Export stays unclipped).
+- Verified: tsc + eslint clean. Not run: build, browser.
