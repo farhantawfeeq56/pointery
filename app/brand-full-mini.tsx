@@ -187,7 +187,7 @@ export function BrandFullMini() {
         {confirmed ? (
           <button
             type="button"
-            className="pointery-toast block w-full !text-[11px]"
+            className="pointery-toast block w-full"
             style={{ position: "static", transform: "none" }}
             role="status"
             onClick={() => setConfirmed(false)}
@@ -300,7 +300,7 @@ export function BrandFullMini() {
         <div className="absolute bottom-[10px] left-[140px] z-30">
           <button
             type="button"
-            className="pointery-toast !text-[11px]"
+            className="pointery-toast"
             style={{ position: "static", transform: "none" }}
             role="status"
             onClick={() => {

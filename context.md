@@ -947,3 +947,10 @@ Hero confirm/guide shrunk (page feedback: too big).
 - Guide 300px → 210px, 11px body / 12px title, brand-5 structure kept (✕, full title, Done).
 - Confirm 230px → 200px, 11px body, short two-line copy (title + “Mark deal Acme as Won”.), stock kit buttons kept.
 - Verified: tsc + eslint clean. Not run: build, browser.
+
+## Pass 128 (brand-assets, 2026-12-01)
+Hero toast-buttons synced (page feedback: meant the two button-toasts, not CRM).
+
+- Reverted the CRM button upsizing (card back to 350px compact buttons, mock 370px, panel 400px).
+- Confirm-done + guide-done toast-buttons dropped `!text-[11px]` → stock kit size like /brand/5 + /brand/6. Plain answer/outcome toasts stay 11px.
+- Verified: tsc + eslint clean. Not run: build, browser.
