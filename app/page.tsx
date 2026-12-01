@@ -57,6 +57,10 @@ export default function Home() {
           Let your users search &amp;
           <br />take actions inside your app
         </h1>
+        <p className="mx-auto mt-4 max-w-xl text-lg text-muted-foreground">
+          One palette for your whole app with answers, walkthroughs, and
+          actions, right where your users are.
+        </p>
         <p className="mx-auto mt-6 flex max-w-3xl flex-wrap items-center justify-center gap-3">
           <CopyButton
             value="Run npx pointery in ths app and initialize with the prompt in POINTERY_PROMPT.md."
