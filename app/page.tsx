@@ -1,10 +1,18 @@
 import { Figtree } from "next/font/google";
+import localFont from "next/font/local";
 import Image from "next/image";
 import Link from "next/link";
 
 const figtree = Figtree({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
+});
+
+const gambetta = localFont({
+  src: [
+    { path: "../public/fonts/gambetta/Gambetta-Regular.woff2", weight: "400" },
+    { path: "../public/fonts/gambetta/Gambetta-Medium.woff2", weight: "500" },
+  ],
 });
 
 export default function Home() {
@@ -22,7 +30,7 @@ export default function Home() {
       </nav>
       {/* Conventional centered hero: text on top, biplane image centered below */}
       <div className="px-6 pb-16 pt-[120px] text-center">
-        <h1 className="mx-auto max-w-3xl text-5xl font-medium leading-tight text-foreground">
+        <h1 className={`${gambetta.className} mx-auto max-w-3xl text-5xl font-medium leading-tight text-foreground`}>
           Let your users search &amp; take actions inside your app
         </h1>
         <div className="relative mx-auto mt-10 h-[52vh] w-full max-w-4xl overflow-hidden rounded-2xl border border-border shadow-[0_32px_80px_-32px_rgb(11_5_0/0.35)]">
