@@ -19,7 +19,7 @@
     "clear-completed-tasks"
   ],
   "labels": {
-    "placeholder": "Ask \"where is export?\" or \"how do I invite?\"",
+    "placeholder": "ask anything",
     "empty": "No match - try “export”, “invite”, or “pipeline”.",
     "confirmTitle": "Run this action?"
   },

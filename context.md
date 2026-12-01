@@ -1003,3 +1003,10 @@ Hero correction (page feedback: wrong toast moved).
 - Answer toast back to original spot (right-0).
 - Confirm nudged right 8px (left--77px, slight overlap onto palette edge).
 - Verified: tsc + eslint clean. Not run: build, browser.
+
+## Pass 136 (brand-assets, 2026-12-01)
+Hero copy + nudge (page feedback, 2 items).
+
+- `pointery.config.json` placeholder → "ask anything" (source of truth, mock + real palette stay synced).
+- Guide down another 8px (bottom--14px, near panel edge).
+- Verified: tsc + eslint clean. Not run: build, browser.

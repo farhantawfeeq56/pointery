@@ -253,7 +253,7 @@ export function BrandFullMini() {
       {/* Bottom-center: live guide (mirrors /brand/5) */}
       {guideOpen ? (
         <div
-          className="pointery-guide absolute bottom-[-6px] left-[140px] z-30 !text-[11px]"
+          className="pointery-guide absolute bottom-[-14px] left-[140px] z-30 !text-[11px]"
           style={{ position: "absolute", width: "210px" }}
           role="dialog"
           aria-label="Walk me through closing a deal"
@@ -302,7 +302,7 @@ export function BrandFullMini() {
           </div>
         </div>
       ) : (
-        <div className="absolute bottom-[-6px] left-[140px] z-30">
+        <div className="absolute bottom-[-14px] left-[140px] z-30">
           <button
             type="button"
             className="pointery-toast !text-[11px]"
