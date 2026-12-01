@@ -857,3 +857,9 @@ Hero heading in Gambetta.
 - `public/fonts/gambetta/` - Regular + Medium woff2 copied from Downloads (Fontshare WEB pack).
 - `app/page.tsx` - h1 uses `next/font/local` Gambetta (400/500); nav/body stay Figtree.
 - Verified: lint + tsc clean. Not run: build, browser.
+
+## Pass 115 (brand-assets, 2026-12-01)
+Hero back to plain text on default bg.
+
+- Dropped the vartest5 inline treatments + the brand-blue bg override (separate bg color lives elsewhere). Plain Gambetta headline, &-break, 1.1 leading, centered image.
+- Verified: lint + tsc clean. Not run: build, browser.
