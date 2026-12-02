@@ -208,6 +208,38 @@ export default function Home() {
           <Bento />
         </div>
       </div>
+      {/* Final CTA */}
+      <div className="px-6 pb-28 text-center">
+        <h2 className={`${figtree.className} mx-auto max-w-3xl text-4xl font-medium leading-tight tracking-tight text-foreground`}>
+          Stop answering the same questions twice
+        </h2>
+        <p className="mx-auto mt-4 max-w-xl text-lg leading-snug text-muted-foreground">
+          Drop in the palette, map your app, bring your key. Your users get answers where they ask.
+        </p>
+        <p className="mx-auto mt-6 flex max-w-3xl flex-wrap items-center justify-center gap-3">
+          <CopyButton
+            value="Run npx pointery in ths app and initialize with the prompt in POINTERY_PROMPT.md."
+            label="Copy prompt to get started"
+            className="h-auto! rounded-lg! border-0! bg-[#235789]! px-4! py-2! text-sm! font-medium! text-white! shadow-none! hover:bg-[#1b456e]!"
+          />
+        </p>
+      </div>
+      {/* Footer */}
+      <div className="relative w-full overflow-hidden">
+        <Image
+          src="/brand/footer.webp"
+          alt=""
+          aria-hidden
+          fill
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-black/35" />
+        <div className="relative flex h-[300px] items-center justify-center px-6 md:h-[380px]">
+          <p className={`${figtree.className} text-6xl font-semibold tracking-[0.18em] text-white md:text-8xl`}>
+            POINTERY
+          </p>
+        </div>
+      </div>
     </div>
   );
 }

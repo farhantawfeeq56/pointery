@@ -1126,3 +1126,10 @@ Retrieve chat input.
 
 - `app/page.tsx` - B/I/U toolbar replaced with a mini chat box: pulsing + (ring flash every 1s, plain otherwise), textarea, up-arrow send.
 - Verified: eslint clean. Not run: build, browser.
+
+## Pass 155 (brand-assets, 2026-12-02)
+Landing final CTA + image footer.
+
+- `app/page.tsx` - final CTA after the bento (headline + subcopy + brand-blue CopyButton reusing the hero prompt), then a full-bleed footer: `public/brand/footer.webp` (night countryside panorama) with a dark overlay and giant tracked-out "POINTERY" in white.
+- `public/brand/footer.webp` - copied from Downloads brand webp.
+- Verified: tsc + eslint clean. Not run: build, browser.
