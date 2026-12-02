@@ -1077,3 +1077,9 @@ Bento to equal cards.
 - `app/page.tsx` - asymmetric grid replaced with 2-col equal cards; Retrieve stacks vertically like Process (full-width h-72 shot); Act / Clarify gain h-72 backdrops with no overlay yet.
 - `public/brand/golden-fields-beyond-gate.webp` (Act), `public/brand/golden-hour-barn-country.webp` (Clarify) - copied from Downloads webp.
 - Verified: eslint + build clean. Not run: browser.
+
+## Pass 147 (brand-assets, 2026-12-02)
+Act copy.
+
+- `app/page.tsx` - Act line extended: major actions run only after user confirmation.
+- Verified: eslint clean. Not run: build, browser.

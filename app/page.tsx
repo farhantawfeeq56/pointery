@@ -86,7 +86,7 @@ function Bento() {
       <div className={`${card} flex flex-col`}>
         <p className="text-2xl font-semibold tracking-tight">Act</p>
         <p className="mt-1 text-[15px] leading-snug text-black/55">
-          Let users finish the work without finding the button.
+          Let users finish the work without finding the button, major actions are done only after user confirmation.
         </p>
         <div className={shot}>
           <Image src={GATE} alt="" aria-hidden fill className="object-cover" />
