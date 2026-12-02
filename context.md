@@ -1108,3 +1108,9 @@ Cards second set.
 
 - `app/cards-variants.tsx` - replaced with 5 new layouts: 1 wide alternating rows, 2 text on photo, 3 dark cards, 4 numbered rows with compact shots, 5 staggered columns.
 - Verified: eslint clean. Not run: build, browser.
+
+## Pass 152 (brand-assets, 2026-12-02)
+Cards switcher removed.
+
+- `app/cards-variants.tsx` - deleted; `app/page.tsx` back to the plain 2x2 grid (guide / toolbar / confirm / toast overlays kept).
+- Verified: eslint clean. Not run: build, browser.

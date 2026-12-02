@@ -5,13 +5,120 @@ import { Figtree } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
 import { BrandFullMini } from "./brand-full-mini";
-import CardsVariants from "./cards-variants";
 import { CopyButton } from "@/components/interior/copy-button";
 
 const figtree = Figtree({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
 });
+
+const ROAD = "/brand/winding-country-road-signpost.webp";
+const HAY = "/brand/golden-hay-bales.webp";
+const GATE = "/brand/golden-fields-beyond-gate.webp";
+const BARN = "/brand/golden-hour-barn-country.webp";
+
+const GUIDE_STEPS = [
+  "Open your notebook.",
+  "Select the trip plan note.",
+  "Click Tag and type \u2018travel\u2019.",
+];
+
+function Bento() {
+  const card = "rounded-3xl border border-black/8 bg-white p-7 shadow-[0_1px_2px_rgb(0_0_0/0.05)]";
+  const shot = "relative mt-5 h-72 w-full overflow-hidden rounded-2xl";
+  const [step, setStep] = useState(0);
+  return (
+    <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
+      <div className={`${card} flex flex-col`}>
+        <p className="text-2xl font-semibold tracking-tight">Process</p>
+        <p className="mt-1 text-[15px] leading-snug text-black/55">
+          Walk them through each step, inside the app without forcing them to read the docs
+        </p>
+        <div className="relative mt-5 h-72 w-full overflow-hidden rounded-2xl">
+          <Image src={ROAD} alt="" aria-hidden fill className="object-cover" />
+          <div className="absolute inset-0 flex items-center justify-center bg-black/10 p-4">
+            <div className="pointery-guide origin-center scale-[0.82]" role="dialog" aria-label="Walk me through tagging a note" style={{ position: "static", width: "240px" }}>
+              <div className="pointery-guide-title">
+                Walk me through tagging a note <span>· {step + 1}/{GUIDE_STEPS.length}</span>
+              </div>
+              <p className="pointery-guide-step">{GUIDE_STEPS[step]}</p>
+              <div className="pointery-guide-row">
+                <button type="button" disabled={step === 0} onClick={() => setStep((n) => n - 1)}>
+                  Back
+                </button>
+                {step < GUIDE_STEPS.length - 1 ? (
+                  <button type="button" className="primary" onClick={() => setStep((n) => n + 1)}>
+                    Next
+                  </button>
+                ) : (
+                  <button type="button" className="primary" onClick={() => setStep(0)}>
+                    Done
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className={`${card} flex flex-col`}>
+        <div className="max-w-sm">
+          <p className="text-2xl font-semibold tracking-tight">Retrieve</p>
+          <p className="mt-1 text-[15px] leading-snug text-black/55">
+            Take users straight to the right screen &amp; the right element and pulse it
+          </p>
+        </div>
+        <div className={shot}>
+          <Image src={HAY} alt="" aria-hidden fill className="object-cover" />
+          <div className="absolute inset-0 flex items-center justify-center bg-black/15 p-4">
+            <div className="flex items-center gap-2 rounded-full bg-white/95 py-1 pl-1.5 pr-2 text-[12px] text-black/70 shadow-lg backdrop-blur">
+              <span className="pointery-pulse rounded-md bg-black/5 px-2 py-0.5 font-bold" style={{ animationIterationCount: "infinite" }}>
+                B
+              </span>
+              <span aria-hidden className="h-4 w-px bg-black/10" />
+              <span className="rounded-md px-1 py-0.5 italic opacity-60">I</span>
+              <span className="rounded-md px-1 py-0.5 underline opacity-60">U</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className={`${card} flex flex-col`}>
+        <p className="text-2xl font-semibold tracking-tight">Act</p>
+        <p className="mt-1 text-[15px] leading-snug text-black/55">
+          Let users finish the work without finding the button, major actions are done only after user confirmation.
+        </p>
+        <div className={shot}>
+          <Image src={GATE} alt="" aria-hidden fill className="object-cover" />
+          <div className="absolute inset-0 flex items-center justify-center bg-black/10 p-4">
+            <div className="pointery-confirm origin-center scale-[0.82]" role="alertdialog" aria-label="Run this action?" style={{ position: "static", width: "240px" }}>
+              <p>
+                <strong>Run this action?</strong>
+                <br />&ldquo;Mark deal Acme as Won on Pipeline table&rdquo; needs your confirmation.
+              </p>
+              <div className="pointery-guide-row">
+                <button type="button">Cancel</button>
+                <button type="button" className="primary">Confirm</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className={`${card} flex flex-col`}>
+        <p className="text-2xl font-semibold tracking-tight">Clarify</p>
+        <p className="mt-1 text-[15px] leading-snug text-black/55">
+          Give short answers to the users, right where the question was asked.
+        </p>
+        <div className={shot}>
+          <Image src={BARN} alt="" aria-hidden fill className="object-cover" />
+          <div className="absolute inset-0 flex items-center justify-center bg-black/15 p-4">
+            <div className="pointery-toast" role="status" style={{ position: "static", transform: "none" }}>
+              Pipeline is $20k across 4 open deals.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function Home() {
   const [scrolled, setScrolled] = useState(false);
@@ -91,7 +198,7 @@ export default function Home() {
           For all types of questions they ask
         </h2>
         <div className="mx-auto mt-10 w-full max-w-5xl">
-          <CardsVariants />
+          <Bento />
         </div>
       </div>
     </div>
