@@ -14,6 +14,8 @@ const figtree = Figtree({
 
 const ROAD = "/brand/winding-country-road-signpost.webp";
 const HAY = "/brand/golden-hay-bales.webp";
+const GATE = "/brand/golden-fields-beyond-gate.webp";
+const BARN = "/brand/golden-hour-barn-country.webp";
 
 
 
@@ -25,10 +27,11 @@ const GUIDE_STEPS = [
 
 function Bento() {
   const card = "rounded-3xl border border-black/8 bg-white p-7 shadow-[0_1px_2px_rgb(0_0_0/0.05)]";
+  const shot = "relative mt-5 h-72 w-full overflow-hidden rounded-2xl";
   const [step, setStep] = useState(0);
   return (
-    <div className="grid grid-cols-1 items-stretch gap-3.5 md:grid-cols-12">
-      <div className={`${card} flex flex-col md:col-span-5 md:row-span-2`}>
+    <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
+      <div className={`${card} flex flex-col`}>
         <p className="text-2xl font-semibold tracking-tight">Process</p>
         <p className="mt-1 text-[15px] leading-snug text-black/55">
           Walk them through each step, inside the app without forcing them to read the docs
@@ -59,14 +62,14 @@ function Bento() {
           </div>
         </div>
       </div>
-      <div className={`${card} flex items-center justify-between gap-6 md:col-span-7`}>
+      <div className={`${card} flex flex-col`}>
         <div className="max-w-sm">
           <p className="text-2xl font-semibold tracking-tight">Retrieve</p>
           <p className="mt-1 text-[15px] leading-snug text-black/55">
             Take users straight to the right screen &amp; the right element and pulse it
           </p>
         </div>
-        <div className="relative hidden h-36 w-52 shrink-0 overflow-hidden rounded-2xl sm:block">
+        <div className={shot}>
           <Image src={HAY} alt="" aria-hidden fill className="object-cover" />
           <div className="absolute inset-0 bg-black/15" />
           <div className="absolute inset-x-0 top-0 flex justify-center p-2">
@@ -80,18 +83,22 @@ function Bento() {
           </div>
         </div>
       </div>
-      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 md:col-span-7">
-        <div className={card}>
-          <p className="text-2xl font-semibold tracking-tight">Act</p>
-          <p className="mt-1 text-[15px] leading-snug text-black/55">
-            Let users finish the work without finding the button.
-          </p>
+      <div className={`${card} flex flex-col`}>
+        <p className="text-2xl font-semibold tracking-tight">Act</p>
+        <p className="mt-1 text-[15px] leading-snug text-black/55">
+          Let users finish the work without finding the button.
+        </p>
+        <div className={shot}>
+          <Image src={GATE} alt="" aria-hidden fill className="object-cover" />
         </div>
-        <div className={card}>
-          <p className="text-2xl font-semibold tracking-tight">Clarify</p>
-          <p className="mt-1 text-[15px] leading-snug text-black/55">
-            Give short answers to the users, right where the question was asked.
-          </p>
+      </div>
+      <div className={`${card} flex flex-col`}>
+        <p className="text-2xl font-semibold tracking-tight">Clarify</p>
+        <p className="mt-1 text-[15px] leading-snug text-black/55">
+          Give short answers to the users, right where the question was asked.
+        </p>
+        <div className={shot}>
+          <Image src={BARN} alt="" aria-hidden fill className="object-cover" />
         </div>
       </div>
     </div>

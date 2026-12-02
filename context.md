@@ -1032,3 +1032,48 @@ Hero uses interior CopyButton, brand blue.
 - `app/page.tsx` - hero button replaced with `<CopyButton value=prompt label="Copy prompt to get started">`, `className` override to brand blue (`bg-[#235789]!`, white text, `hover:bg-[#1b456e]!`; `!` so it beats the white default in the cascade).
 - `motion` 14.14.0 added (npm) - required by the component.
 - Verified: tsc + eslint clean. Not run: build, browser.
+
+## Pass 140 (brand-assets, 2026-12-02)
+Bento vartest5 (page feedback: make bento + inside elements visually appealing).
+
+- `app/bento-variants.tsx` (new) - 5 bento variants behind keys 1-5 + floating toolbar: V1 soft pastel (ref, finished), V2 white hairline cards with tall finder rail, V3 dark, V4 photo-led hero + trio, V5 editorial numbered rows (Act row brand-blue). Shared mini UI inside every card: steps pills, ask bar + pulse dot, confirm row, answer bubbles; both brand photos kept.
+- `app/page.tsx` - bento grid replaced with `<BentoVariants />`.
+- Verified: eslint clean. Not run: build, browser.
+
+## Pass 141 (brand-assets, 2026-12-02)
+Bento locked to variant 2.
+
+- `app/page.tsx` - V2 inlined as permanent `<Bento />` (white hairline cards, tall Retrieve rail with pulse target, pill tags, Act/Clarify split); vartest helpers trimmed to light-only.
+- `app/bento-variants.tsx` - removed (vartest over).
+- Verified: eslint clean. Not run: build, browser.
+
+## Pass 142 (brand-assets, 2026-12-02)
+Bento stripped (page feedback, 9 items).
+
+- `app/page.tsx` - removed Find/Guide/Do/Answer pills, AskBar, pulse-target row, ActionRow, AnswerBubble; unused helpers deleted. Cards now title + copy + photos only.
+- Verified: eslint clean. Not run: build, browser.
+
+## Pass 143 (brand-assets, 2026-12-02)
+Bento swap.
+
+- `app/page.tsx` - Process takes the tall left rail (road photo), Retrieve moves top-right (hay thumb).
+- Verified: eslint clean. Not run: build, browser.
+
+## Pass 144 (brand-assets, 2026-12-02)
+Bento a1/a2 visuals.
+
+- `app/page.tsx` - a1 (Process rail): road photo backdrop with the live brand/5 walkthrough guide overlaid (Back/Next/Done loop, static-positioned). a2 (Retrieve thumb): hay photo backdrop with a Canva-like mini toolbar (Text, Elements, pulsing Export via kit `pointery-pulse`, infinite iterations). Thumb grown to h-36 w-52, a1 to h-72.
+- Verified: eslint clean. Not run: build, browser.
+
+## Pass 145 (brand-assets, 2026-12-02)
+Bento a1/a2 feedback.
+
+- `app/page.tsx` - a1 guide now a note-taking flow ("Walk me through tagging a note", notebook/trip-plan/tag steps), scaled to 0.82. a2 toolbar rebuilt as B/I/U text formatting with Bold carrying the infinite `pointery-pulse`.
+- Verified: eslint clean. Not run: build, browser.
+
+## Pass 146 (brand-assets, 2026-12-02)
+Bento to equal cards.
+
+- `app/page.tsx` - asymmetric grid replaced with 2-col equal cards; Retrieve stacks vertically like Process (full-width h-72 shot); Act / Clarify gain h-72 backdrops with no overlay yet.
+- `public/brand/golden-fields-beyond-gate.webp` (Act), `public/brand/golden-hour-barn-country.webp` (Clarify) - copied from Downloads webp.
+- Verified: eslint + build clean. Not run: browser.
