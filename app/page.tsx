@@ -18,9 +18,9 @@ const HAY = "/brand/golden-hay-bales.webp";
 
 
 const GUIDE_STEPS = [
-  "Open the pipeline page.",
-  "Find the Acme deal row.",
-  "Click Mark as Won.",
+  "Open your notebook.",
+  "Select the trip plan note.",
+  "Click Tag and type \u2018travel\u2019.",
 ];
 
 function Bento() {
@@ -36,9 +36,9 @@ function Bento() {
         <div className="relative mt-5 h-72 w-full overflow-hidden rounded-2xl">
           <Image src={ROAD} alt="" aria-hidden fill className="object-cover" />
           <div className="absolute inset-0 flex items-center justify-center bg-black/10 p-4">
-            <div className="pointery-guide" role="dialog" aria-label="Walk me through closing a deal" style={{ position: "static", width: "240px" }}>
+            <div className="pointery-guide origin-center scale-[0.82]" role="dialog" aria-label="Walk me through tagging a note" style={{ position: "static", width: "240px" }}>
               <div className="pointery-guide-title">
-                Walk me through closing a deal <span>· {step + 1}/{GUIDE_STEPS.length}</span>
+                Walk me through tagging a note <span>· {step + 1}/{GUIDE_STEPS.length}</span>
               </div>
               <p className="pointery-guide-step">{GUIDE_STEPS[step]}</p>
               <div className="pointery-guide-row">
@@ -70,12 +70,12 @@ function Bento() {
           <Image src={HAY} alt="" aria-hidden fill className="object-cover" />
           <div className="absolute inset-0 bg-black/15" />
           <div className="absolute inset-x-0 top-0 flex justify-center p-2">
-            <div className="flex items-center gap-1 rounded-full bg-white/95 py-1 pl-1 pr-2 text-[10px] font-semibold text-black/70 shadow-lg backdrop-blur">
-              <span className="rounded-full px-2 py-1">T Text</span>
-              <span className="rounded-full bg-black/5 px-2 py-1">▦ Elements</span>
-              <span className="pointery-pulse rounded-full bg-[#235789] px-2 py-1 text-white" style={{ animationIterationCount: "infinite" }}>
-                ⤓ Export
+            <div className="flex items-center gap-0.5 rounded-full bg-white/95 px-1.5 py-1 text-[12px] text-black/70 shadow-lg backdrop-blur">
+              <span className="pointery-pulse rounded-md bg-black/5 px-2 py-0.5 font-bold" style={{ animationIterationCount: "infinite" }}>
+                B
               </span>
+              <span className="rounded-md px-2 py-0.5 italic">I</span>
+              <span className="rounded-md px-2 py-0.5 underline">U</span>
             </div>
           </div>
         </div>
