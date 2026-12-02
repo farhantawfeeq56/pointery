@@ -16,16 +16,19 @@ const GUIDE_STEPS = [
 
 const card =
   "rounded-3xl border border-black/8 bg-white p-7 shadow-[0_1px_2px_rgb(0_0_0/0.05)]";
+const darkCard =
+  "rounded-3xl border border-white/10 bg-zinc-950 p-7 shadow-[0_1px_2px_rgb(0_0_0/0.3)]";
 const SHOT = "relative mt-5 h-72 w-full overflow-hidden rounded-2xl";
-const SHOT_SM = "relative mt-5 h-48 w-full overflow-hidden rounded-2xl";
-const SHOT_TOP = "relative mb-5 h-72 w-full overflow-hidden rounded-2xl";
+const SHOT_TALL = "relative mt-5 h-80 w-full overflow-hidden rounded-2xl";
+const SHOT_SHORT = "relative mt-5 h-56 w-full overflow-hidden rounded-2xl";
+const SHOT_ROW = "relative h-56 w-full flex-1 overflow-hidden rounded-2xl";
 
-function ProcessOverlay() {
+function ProcessOverlay({ compact = false }: { compact?: boolean }) {
   const [step, setStep] = useState(0);
   return (
     <div className="absolute inset-0 flex items-center justify-center bg-black/10 p-4">
       <div
-        className="pointery-guide origin-center scale-[0.82]"
+        className={`pointery-guide origin-center ${compact ? "scale-[0.6]" : "scale-[0.82]"}`}
         role="dialog"
         aria-label="Walk me through tagging a note"
         style={{ position: "static", width: "240px" }}
@@ -74,11 +77,11 @@ function RetrieveOverlay() {
   );
 }
 
-function ActOverlay() {
+function ActOverlay({ compact = false }: { compact?: boolean }) {
   return (
     <div className="absolute inset-0 flex items-center justify-center bg-black/10 p-4">
       <div
-        className="pointery-confirm origin-center scale-[0.82]"
+        className={`pointery-confirm origin-center ${compact ? "scale-[0.6]" : "scale-[0.82]"}`}
         role="alertdialog"
         aria-label="Run this action?"
         style={{ position: "static", width: "240px" }}
@@ -142,95 +145,138 @@ function Card({
   item,
   shot = SHOT,
   shotFirst = false,
-  wide = false,
+  dark = false,
 }: {
   item: Item;
   shot?: string;
   shotFirst?: boolean;
-  wide?: boolean;
+  dark?: boolean;
 }) {
   const text = (
-    <div className={wide ? "max-w-sm shrink-0 md:w-72" : undefined}>
-      <p className="text-2xl font-semibold tracking-tight">{item.title}</p>
-      <p className="mt-1 text-[15px] leading-snug text-black/55">{item.desc}</p>
+    <div>
+      <p className={`text-2xl font-semibold tracking-tight ${dark ? "text-white" : ""}`}>{item.title}</p>
+      <p className={`mt-1 text-[15px] leading-snug ${dark ? "text-white/60" : "text-black/55"}`}>{item.desc}</p>
     </div>
   );
   const shotEl = (
-    <div className={wide ? `${shot} mt-0 flex-1` : shot}>
+    <div className={shot}>
       <Image src={item.src} alt="" aria-hidden fill className="object-cover" />
       {item.overlay}
     </div>
   );
-  if (wide) return <div className={`${card} flex flex-col gap-6 md:flex-row md:items-center`}>{text}{shotEl}</div>;
-  if (shotFirst)
-    return (
-      <div className={`${card} flex flex-col`}>
-        {shotEl}
-        {text}
-      </div>
-    );
   return (
-    <div className={`${card} flex flex-col`}>
-      {text}
-      {shotEl}
+    <div className={`${dark ? darkCard : card} flex flex-col`}>
+      {shotFirst ? (
+        <>
+          {shotEl}
+          {text}
+        </>
+      ) : (
+        <>
+          {text}
+          {shotEl}
+        </>
+      )}
     </div>
   );
 }
 
-/* V1 - current 2x2 */
+/* V1 - wide rows, alternating sides */
 function V1() {
+  return (
+    <div className="grid grid-cols-1 gap-3.5">
+      {ITEMS.map((item, i) => (
+        <div
+          key={item.title}
+          className={`${card} flex flex-col gap-6 md:items-center ${i % 2 ? "md:flex-row-reverse" : "md:flex-row"}`}
+        >
+          <div className="max-w-sm shrink-0 md:w-72">
+            <p className="text-2xl font-semibold tracking-tight">{item.title}</p>
+            <p className="mt-1 text-[15px] leading-snug text-black/55">{item.desc}</p>
+          </div>
+          <div className={SHOT_ROW}>
+            <Image src={item.src} alt="" aria-hidden fill className="object-cover" />
+            {item.overlay}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/* V2 - text on photo, no white card */
+function V2() {
   return (
     <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
       {ITEMS.map((item) => (
-        <Card key={item.title} item={item} />
+        <div
+          key={item.title}
+          className="relative h-96 overflow-hidden rounded-3xl border border-black/8 shadow-[0_1px_2px_rgb(0_0_0/0.05)]"
+        >
+          <Image src={item.src} alt="" aria-hidden fill className="object-cover" />
+          {item.overlay}
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent p-6 pt-20">
+            <p className="text-2xl font-semibold tracking-tight text-white">{item.title}</p>
+            <p className="mt-1 text-[15px] leading-snug text-white/75">{item.desc}</p>
+          </div>
+        </div>
       ))}
     </div>
   );
 }
 
-/* V2 - four across */
-function V2() {
-  return (
-    <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-      {ITEMS.map((item) => (
-        <Card key={item.title} item={item} shot={SHOT_SM} />
-      ))}
-    </div>
-  );
-}
-
-/* V3 - single stack */
+/* V3 - dark cards */
 function V3() {
   return (
-    <div className="mx-auto grid w-full max-w-2xl grid-cols-1 gap-3.5">
+    <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
       {ITEMS.map((item) => (
-        <Card key={item.title} item={item} />
+        <Card key={item.title} item={item} dark />
       ))}
     </div>
   );
 }
 
-/* V4 - feature Process on top, trio below */
+/* V4 - numbered rows with compact shots */
 function V4() {
+  const compact: Record<string, React.ReactNode> = {
+    Process: <ProcessOverlay compact />,
+    Retrieve: <RetrieveOverlay />,
+    Act: <ActOverlay compact />,
+    Clarify: <ClarifyOverlay />,
+  };
   return (
     <div className="grid grid-cols-1 gap-3.5">
-      <Card item={ITEMS[0]} wide />
-      <div className="grid grid-cols-1 gap-3.5 md:grid-cols-3">
-        {ITEMS.slice(1).map((item) => (
-          <Card key={item.title} item={item} shot={SHOT_SM} />
-        ))}
-      </div>
+      {ITEMS.map((item, i) => (
+        <div key={item.title} className={`${card} flex flex-col gap-6 md:flex-row md:items-center`}>
+          <span aria-hidden className="text-5xl font-semibold tracking-tight text-black/10">
+            {String(i + 1).padStart(2, "0")}
+          </span>
+          <div className="max-w-xs shrink-0 md:w-64">
+            <p className="text-2xl font-semibold tracking-tight">{item.title}</p>
+            <p className="mt-1 text-[15px] leading-snug text-black/55">{item.desc}</p>
+          </div>
+          <div className="relative h-48 w-full flex-1 overflow-hidden rounded-2xl">
+            <Image src={item.src} alt="" aria-hidden fill className="object-cover" />
+            {compact[item.title]}
+          </div>
+        </div>
+      ))}
     </div>
   );
 }
 
-/* V5 - alternating image top / bottom */
+/* V5 - staggered two columns, alternating heights */
 function V5() {
   return (
     <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
-      {ITEMS.map((item, i) => (
-        <Card key={item.title} item={item} shot={i % 2 ? SHOT_TOP : SHOT} shotFirst={i % 2 === 1} />
-      ))}
+      <div className="grid grid-cols-1 content-start gap-3.5">
+        <Card item={ITEMS[0]} shot={SHOT_TALL} />
+        <Card item={ITEMS[2]} shot={SHOT_SHORT} />
+      </div>
+      <div className="grid grid-cols-1 content-start gap-3.5 md:mt-12">
+        <Card item={ITEMS[1]} shot={SHOT_SHORT} />
+        <Card item={ITEMS[3]} shot={SHOT_TALL} />
+      </div>
     </div>
   );
 }
