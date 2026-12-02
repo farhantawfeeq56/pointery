@@ -1089,3 +1089,9 @@ Card overlays.
 
 - `app/page.tsx` - Act: confirm dialog over gate shot. Clarify: answer toast over barn shot. Retrieve back to B/I/U toolbar over hay shot.
 - Verified: eslint clean. Not run: build, browser.
+
+## Pass 149 (brand-assets, 2026-12-02)
+Retrieve toolbar.
+
+- `app/page.tsx` - toolbar moved to backdrop center; pulsing target split from I/U by a divider, I/U muted.
+- Verified: eslint clean. Not run: build, browser.
