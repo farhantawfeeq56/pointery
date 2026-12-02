@@ -1095,3 +1095,10 @@ Retrieve toolbar.
 
 - `app/page.tsx` - toolbar moved to backdrop center; pulsing target split from I/U by a divider, I/U muted.
 - Verified: eslint clean. Not run: build, browser.
+
+## Pass 150 (brand-assets, 2026-12-02)
+Cards test switcher.
+
+- `app/cards-variants.tsx` (new) - 5 layouts behind keys 1-5 + floating switcher: 1 current 2x2, 2 four-across, 3 single stack, 4 feature Process + trio, 5 alternating image top/bottom. Same copy, shots and overlays in all.
+- `app/page.tsx` - renders the switcher instead of the inline grid.
+- Verified: eslint clean. Not run: build, browser.
