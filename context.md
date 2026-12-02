@@ -1083,3 +1083,9 @@ Act copy.
 
 - `app/page.tsx` - Act line extended: major actions run only after user confirmation.
 - Verified: eslint clean. Not run: build, browser.
+
+## Pass 148 (brand-assets, 2026-12-02)
+Card overlays.
+
+- `app/page.tsx` - Act: confirm dialog over gate shot. Clarify: answer toast over barn shot. Retrieve back to B/I/U toolbar over hay shot.
+- Verified: eslint clean. Not run: build, browser.

@@ -90,6 +90,18 @@ function Bento() {
         </p>
         <div className={shot}>
           <Image src={GATE} alt="" aria-hidden fill className="object-cover" />
+          <div className="absolute inset-0 flex items-center justify-center bg-black/10 p-4">
+            <div className="pointery-confirm origin-center scale-[0.82]" role="alertdialog" aria-label="Run this action?" style={{ position: "static", width: "240px" }}>
+              <p>
+                <strong>Run this action?</strong>
+                <br />&ldquo;Mark deal Acme as Won on Pipeline table&rdquo; needs your confirmation.
+              </p>
+              <div className="pointery-guide-row">
+                <button type="button">Cancel</button>
+                <button type="button" className="primary">Confirm</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
       <div className={`${card} flex flex-col`}>
@@ -99,6 +111,11 @@ function Bento() {
         </p>
         <div className={shot}>
           <Image src={BARN} alt="" aria-hidden fill className="object-cover" />
+          <div className="absolute inset-0 flex items-center justify-center bg-black/15 p-4">
+            <div className="pointery-toast" role="status" style={{ position: "static", transform: "none" }}>
+              Pipeline is $20k across 4 open deals.
+            </div>
+          </div>
         </div>
       </div>
     </div>
