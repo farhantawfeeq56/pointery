@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { Figtree } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
-import { BentoVariants } from "./bento-variants";
 import { BrandFullMini } from "./brand-full-mini";
 import { CopyButton } from "@/components/interior/copy-button";
 
@@ -12,6 +11,114 @@ const figtree = Figtree({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
 });
+
+const ROAD = "/brand/winding-country-road-signpost.webp";
+const HAY = "/brand/golden-hay-bales.webp";
+
+function PulseDot() {
+  return (
+    <span className="relative flex h-2.5 w-2.5 shrink-0">
+      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#235789] opacity-60" />
+      <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#235789]" />
+    </span>
+  );
+}
+
+function AskBar() {
+  return (
+    <div className="flex items-center gap-2 rounded-full bg-white px-3.5 py-2 text-[13px] text-black/60 shadow-sm ring-1 ring-black/5">
+      <span className="text-black/35">⌕</span>
+      <span className="truncate">Where do I close a deal…</span>
+      <span className="ml-auto rounded-md bg-black/5 px-1.5 py-0.5 text-[11px] font-semibold text-black/45">
+        ⌘K
+      </span>
+    </div>
+  );
+}
+
+function ActionRow() {
+  return (
+    <div className="flex items-center gap-2 rounded-xl bg-white p-2 pl-3 shadow-sm ring-1 ring-black/5">
+      <span className="text-[13px] font-medium text-black/75">Mark Acme as won</span>
+      <span className="ml-auto rounded-lg bg-[#235789] px-3 py-1.5 text-[12px] font-semibold text-white">
+        Confirm
+      </span>
+    </div>
+  );
+}
+
+function AnswerBubble() {
+  return (
+    <div className="space-y-1.5">
+      <div className="ml-auto w-fit max-w-[90%] rounded-2xl rounded-br-md bg-[#235789] px-3 py-2 text-[12.5px] text-white">
+        When is the renewal due?
+      </div>
+      <div className="w-fit max-w-[95%] rounded-2xl rounded-bl-md bg-white px-3 py-2 text-[12.5px] leading-snug text-black/70 shadow-sm ring-1 ring-black/5">
+        Friday — shown right where you asked, no page jump.
+      </div>
+    </div>
+  );
+}
+
+function Bento() {
+  const card = "rounded-3xl border border-black/8 bg-white p-7 shadow-[0_1px_2px_rgb(0_0_0/0.05)]";
+  const tag = "w-fit rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em]";
+  return (
+    <div className="grid grid-cols-1 items-stretch gap-3.5 md:grid-cols-12">
+      <div className={`${card} flex flex-col md:col-span-5 md:row-span-2`}>
+        <span className={`${tag} bg-black/5 text-black/55`}>Find</span>
+        <p className="mt-2 text-2xl font-semibold tracking-tight">Retrieve</p>
+        <p className="mt-1 text-[15px] leading-snug text-black/55">
+          Take users straight to the right screen &amp; the right element and pulse it
+        </p>
+        <div className="relative mt-5 h-48 w-full overflow-hidden rounded-2xl">
+          <Image src={HAY} alt="" aria-hidden fill className="object-cover" />
+        </div>
+        <div className="mt-4 space-y-2.5">
+          <AskBar />
+          <div className="flex items-center gap-2 rounded-2xl bg-black/[0.03] px-3.5 py-2.5 text-[13px] font-medium text-black/70 ring-1 ring-black/5">
+            <PulseDot />
+            Billing → Invoices → #1042
+          </div>
+        </div>
+      </div>
+      <div className={`${card} flex items-center justify-between gap-6 md:col-span-7`}>
+        <div className="max-w-sm">
+          <span className={`${tag} bg-[#235789]/10 text-[#235789]`}>Guide</span>
+          <p className="mt-2 text-2xl font-semibold tracking-tight">Process</p>
+          <p className="mt-1 text-[15px] leading-snug text-black/55">
+            Walk them through each step, inside the app without forcing them to read the docs
+          </p>
+        </div>
+        <div className="relative hidden h-28 w-44 shrink-0 overflow-hidden rounded-2xl sm:block">
+          <Image src={ROAD} alt="" aria-hidden fill className="object-cover" />
+        </div>
+      </div>
+      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 md:col-span-7">
+        <div className={card}>
+          <span className={`${tag} bg-emerald-600/10 text-emerald-700`}>Do</span>
+          <p className="mt-2 text-2xl font-semibold tracking-tight">Act</p>
+          <p className="mt-1 text-[15px] leading-snug text-black/55">
+            Let users finish the work without finding the button.
+          </p>
+          <div className="mt-4">
+            <ActionRow />
+          </div>
+        </div>
+        <div className={card}>
+          <span className={`${tag} bg-violet-600/10 text-violet-700`}>Answer</span>
+          <p className="mt-2 text-2xl font-semibold tracking-tight">Clarify</p>
+          <p className="mt-1 text-[15px] leading-snug text-black/55">
+            Give short answers to the users, right where the question was asked.
+          </p>
+          <div className="mt-4">
+            <AnswerBubble />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function Home() {
   const [scrolled, setScrolled] = useState(false);
@@ -91,7 +198,7 @@ export default function Home() {
           For all types of questions they ask
         </h2>
         <div className="mx-auto mt-10 w-full max-w-5xl">
-          <BentoVariants />
+          <Bento />
         </div>
       </div>
     </div>
