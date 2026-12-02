@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Figtree } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
+import { BentoVariants } from "./bento-variants";
 import { BrandFullMini } from "./brand-full-mini";
 import { CopyButton } from "@/components/interior/copy-button";
 
@@ -89,12 +90,8 @@ export default function Home() {
         <h2 className={`${figtree.className} mx-auto max-w-3xl text-center text-4xl font-medium leading-tight tracking-tight text-foreground`}>
           For all types of questions they ask
         </h2>
-        <div className="mx-auto mt-10 grid w-full grid-cols-12" style={{ gap: "0.875rem" }}>
-          <div className="col-span-8" style={{ height: "11.375rem", borderRadius: "0.875rem", background: "#F2F2EF" }} />
-          <div className="col-span-4 row-span-2" style={{ minHeight: "23.625rem", borderRadius: "0.875rem", background: "#D9EFF2" }} />
-          <div className="col-span-4 row-span-2" style={{ minHeight: "23.625rem", borderRadius: "0.875rem", background: "linear-gradient(135deg, #FDEAD3 0%, #FDFFFC 50%, #FDEAD3 100%)" }} />
-          <div className="col-span-4" style={{ height: "11.375rem", borderRadius: "0.875rem", background: "linear-gradient(135deg, #DDF0E2 0%, #FDFFFC 50%, #DDF0E2 100%)" }} />
-          <div className="col-span-8" style={{ height: "13.125rem", borderRadius: "0.875rem", background: "#E8E4FA" }} />
+        <div className="mx-auto mt-10 w-full max-w-5xl">
+          <BentoVariants />
         </div>
       </div>
     </div>
