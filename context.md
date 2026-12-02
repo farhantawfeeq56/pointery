@@ -1114,3 +1114,9 @@ Cards switcher removed.
 
 - `app/cards-variants.tsx` - deleted; `app/page.tsx` back to the plain 2x2 grid (guide / toolbar / confirm / toast overlays kept).
 - Verified: eslint clean. Not run: build, browser.
+
+## Pass 153 (brand-assets, 2026-12-02)
+Retrieve pulse retarget.
+
+- `app/page.tsx` - pulse moved from Bold to Italic, 1s infinite loop.
+- Verified: eslint clean. Not run: build, browser.
