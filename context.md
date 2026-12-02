@@ -1151,3 +1151,15 @@ Final CTA vartest5 (page feedback, temporary test chrome).
 - `app/cta-variants.tsx` (new) - 5 CTA variants behind keys 1-5 + floating bottom-right segmented toolbar (keys ignored while typing): 1 centered (current), 2 left split with eyebrow, 3 brand-blue panel, 4 minimal inline row, 5 photo-backed card. Same headline/sub/button copy in all.
 - `app/page.tsx` - renders `<CtaVariants />` instead of the inline CTA.
 - Verified: tsc + eslint clean. Not run: build, browser.
+
+## Pass 159 (brand-assets, 2026-12-02)
+V5 photo swap (page feedback).
+
+- `public/brand/crimson-tree-beneath-stormy-skies.webp` - copied from Downloads brand webp.
+- Vartest V5 photo-backed card now uses the crimson-tree photo.
+
+## Pass 160 (brand-assets, 2026-12-02)
+Vartest removed, V5 locked in (page feedback).
+
+- `app/cta-variants.tsx` - deleted; `app/page.tsx` inlines the V5 photo-backed card as the permanent final CTA (crimson-tree backdrop, white copy + white button).
+- Verified: tsc + eslint clean. Not run: build, browser.

@@ -5,7 +5,6 @@ import { Figtree } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
 import { BrandFullMini } from "./brand-full-mini";
-import { CtaVariants } from "./cta-variants";
 import { CopyButton } from "@/components/interior/copy-button";
 
 const figtree = Figtree({
@@ -210,7 +209,33 @@ export default function Home() {
         </div>
       </div>
       {/* Final CTA */}
-      <CtaVariants />
+      <div className="px-6 pt-16 pb-40">
+        <div className="relative mx-auto w-full max-w-5xl overflow-hidden rounded-3xl shadow-[0_32px_80px_-32px_rgb(11_5_0/0.35)]">
+          <Image
+            src="/brand/crimson-tree-beneath-stormy-skies.webp"
+            alt=""
+            aria-hidden
+            fill
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+          <div className="absolute inset-0 bg-black/45" />
+          <div className="relative px-8 py-14 text-center md:py-20">
+            <h2 className={`${figtree.className} mx-auto max-w-2xl text-4xl font-medium leading-tight tracking-tight text-white`}>
+              Stop answering the same questions twice
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-lg leading-snug text-white/75">
+              Drop in the palette, map your app, bring your key. Your users get answers where they ask.
+            </p>
+            <p className="mx-auto mt-8 flex max-w-3xl flex-wrap items-center justify-center gap-3">
+              <CopyButton
+                value="Run npx pointery in ths app and initialize with the prompt in POINTERY_PROMPT.md."
+                label="Copy prompt to get started"
+                className="h-auto! rounded-lg! border-0! bg-white! px-4! py-2! text-sm! font-medium! text-[#235789]! shadow-none! hover:bg-neutral-100!"
+              />
+            </p>
+          </div>
+        </div>
+      </div>
       {/* Footer */}
       <div className="relative w-full overflow-hidden">
         <Image
