@@ -5,6 +5,7 @@ import { Figtree } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
 import { BrandFullMini } from "./brand-full-mini";
+import { CtaVariants } from "./cta-variants";
 import { CopyButton } from "@/components/interior/copy-button";
 
 const figtree = Figtree({
@@ -209,21 +210,7 @@ export default function Home() {
         </div>
       </div>
       {/* Final CTA */}
-      <div className="px-6 pb-28 text-center">
-        <h2 className={`${figtree.className} mx-auto max-w-3xl text-4xl font-medium leading-tight tracking-tight text-foreground`}>
-          Stop answering the same questions twice
-        </h2>
-        <p className="mx-auto mt-4 max-w-xl text-lg leading-snug text-muted-foreground">
-          Drop in the palette, map your app, bring your key. Your users get answers where they ask.
-        </p>
-        <p className="mx-auto mt-6 flex max-w-3xl flex-wrap items-center justify-center gap-3">
-          <CopyButton
-            value="Run npx pointery in ths app and initialize with the prompt in POINTERY_PROMPT.md."
-            label="Copy prompt to get started"
-            className="h-auto! rounded-lg! border-0! bg-[#235789]! px-4! py-2! text-sm! font-medium! text-white! shadow-none! hover:bg-[#1b456e]!"
-          />
-        </p>
-      </div>
+      <CtaVariants />
       {/* Footer */}
       <div className="relative w-full overflow-hidden">
         <Image

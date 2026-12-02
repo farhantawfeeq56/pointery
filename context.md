@@ -1139,3 +1139,15 @@ Footer gradient lead-in.
 
 - `app/page.tsx` - top fade inside the footer (`from-[#FDFFFC]` to transparent, h-28/md:h-40) so the page background melts into the photo instead of a hard cut.
 - Verified: tsc + eslint clean. Not run: build, browser.
+
+## Pass 157 (brand-assets, 2026-12-02)
+Final CTA breathing room (page feedback).
+
+- `app/page.tsx` - CTA section `pb-28` → `pt-16 pb-40`, subcopy `mt-4` → `mt-5`, button row `mt-6` → `mt-8`. No longer clamped between bento and footer.
+
+## Pass 158 (brand-assets, 2026-12-02)
+Final CTA vartest5 (page feedback, temporary test chrome).
+
+- `app/cta-variants.tsx` (new) - 5 CTA variants behind keys 1-5 + floating bottom-right segmented toolbar (keys ignored while typing): 1 centered (current), 2 left split with eyebrow, 3 brand-blue panel, 4 minimal inline row, 5 photo-backed card. Same headline/sub/button copy in all.
+- `app/page.tsx` - renders `<CtaVariants />` instead of the inline CTA.
+- Verified: tsc + eslint clean. Not run: build, browser.
