@@ -22,23 +22,23 @@ function Bento() {
   return (
     <div className="grid grid-cols-1 items-stretch gap-3.5 md:grid-cols-12">
       <div className={`${card} flex flex-col md:col-span-5 md:row-span-2`}>
-        <p className="text-2xl font-semibold tracking-tight">Retrieve</p>
+        <p className="text-2xl font-semibold tracking-tight">Process</p>
         <p className="mt-1 text-[15px] leading-snug text-black/55">
-          Take users straight to the right screen &amp; the right element and pulse it
+          Walk them through each step, inside the app without forcing them to read the docs
         </p>
         <div className="relative mt-5 h-48 w-full overflow-hidden rounded-2xl">
-          <Image src={HAY} alt="" aria-hidden fill className="object-cover" />
+          <Image src={ROAD} alt="" aria-hidden fill className="object-cover" />
         </div>
       </div>
       <div className={`${card} flex items-center justify-between gap-6 md:col-span-7`}>
         <div className="max-w-sm">
-          <p className="text-2xl font-semibold tracking-tight">Process</p>
+          <p className="text-2xl font-semibold tracking-tight">Retrieve</p>
           <p className="mt-1 text-[15px] leading-snug text-black/55">
-            Walk them through each step, inside the app without forcing them to read the docs
+            Take users straight to the right screen &amp; the right element and pulse it
           </p>
         </div>
         <div className="relative hidden h-28 w-44 shrink-0 overflow-hidden rounded-2xl sm:block">
-          <Image src={ROAD} alt="" aria-hidden fill className="object-cover" />
+          <Image src={HAY} alt="" aria-hidden fill className="object-cover" />
         </div>
       </div>
       <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 md:col-span-7">
