@@ -234,6 +234,7 @@ export default function Home() {
           className="absolute inset-0 h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-black/35" />
+        <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#FDFFFC] to-transparent md:h-40" />
         <div className="relative flex h-[300px] items-center justify-center px-6 md:h-[380px]">
           <p className={`${figtree.className} text-6xl font-semibold tracking-[0.18em] text-white md:text-8xl`}>
             POINTERY

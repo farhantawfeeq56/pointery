@@ -1133,3 +1133,9 @@ Landing final CTA + image footer.
 - `app/page.tsx` - final CTA after the bento (headline + subcopy + brand-blue CopyButton reusing the hero prompt), then a full-bleed footer: `public/brand/footer.webp` (night countryside panorama) with a dark overlay and giant tracked-out "POINTERY" in white.
 - `public/brand/footer.webp` - copied from Downloads brand webp.
 - Verified: tsc + eslint clean. Not run: build, browser.
+
+## Pass 156 (brand-assets, 2026-12-02)
+Footer gradient lead-in.
+
+- `app/page.tsx` - top fade inside the footer (`from-[#FDFFFC]` to transparent, h-28/md:h-40) so the page background melts into the photo instead of a hard cut.
+- Verified: tsc + eslint clean. Not run: build, browser.
