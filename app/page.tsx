@@ -17,8 +17,15 @@ const HAY = "/brand/golden-hay-bales.webp";
 
 
 
+const GUIDE_STEPS = [
+  "Open the pipeline page.",
+  "Find the Acme deal row.",
+  "Click Mark as Won.",
+];
+
 function Bento() {
   const card = "rounded-3xl border border-black/8 bg-white p-7 shadow-[0_1px_2px_rgb(0_0_0/0.05)]";
+  const [step, setStep] = useState(0);
   return (
     <div className="grid grid-cols-1 items-stretch gap-3.5 md:grid-cols-12">
       <div className={`${card} flex flex-col md:col-span-5 md:row-span-2`}>
@@ -26,8 +33,30 @@ function Bento() {
         <p className="mt-1 text-[15px] leading-snug text-black/55">
           Walk them through each step, inside the app without forcing them to read the docs
         </p>
-        <div className="relative mt-5 h-48 w-full overflow-hidden rounded-2xl">
+        <div className="relative mt-5 h-72 w-full overflow-hidden rounded-2xl">
           <Image src={ROAD} alt="" aria-hidden fill className="object-cover" />
+          <div className="absolute inset-0 flex items-center justify-center bg-black/10 p-4">
+            <div className="pointery-guide" role="dialog" aria-label="Walk me through closing a deal" style={{ position: "static", width: "240px" }}>
+              <div className="pointery-guide-title">
+                Walk me through closing a deal <span>· {step + 1}/{GUIDE_STEPS.length}</span>
+              </div>
+              <p className="pointery-guide-step">{GUIDE_STEPS[step]}</p>
+              <div className="pointery-guide-row">
+                <button type="button" disabled={step === 0} onClick={() => setStep((n) => n - 1)}>
+                  Back
+                </button>
+                {step < GUIDE_STEPS.length - 1 ? (
+                  <button type="button" className="primary" onClick={() => setStep((n) => n + 1)}>
+                    Next
+                  </button>
+                ) : (
+                  <button type="button" className="primary" onClick={() => setStep(0)}>
+                    Done
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
         </div>
       </div>
       <div className={`${card} flex items-center justify-between gap-6 md:col-span-7`}>
@@ -37,8 +66,18 @@ function Bento() {
             Take users straight to the right screen &amp; the right element and pulse it
           </p>
         </div>
-        <div className="relative hidden h-28 w-44 shrink-0 overflow-hidden rounded-2xl sm:block">
+        <div className="relative hidden h-36 w-52 shrink-0 overflow-hidden rounded-2xl sm:block">
           <Image src={HAY} alt="" aria-hidden fill className="object-cover" />
+          <div className="absolute inset-0 bg-black/15" />
+          <div className="absolute inset-x-0 top-0 flex justify-center p-2">
+            <div className="flex items-center gap-1 rounded-full bg-white/95 py-1 pl-1 pr-2 text-[10px] font-semibold text-black/70 shadow-lg backdrop-blur">
+              <span className="rounded-full px-2 py-1">T Text</span>
+              <span className="rounded-full bg-black/5 px-2 py-1">▦ Elements</span>
+              <span className="pointery-pulse rounded-full bg-[#235789] px-2 py-1 text-white" style={{ animationIterationCount: "infinite" }}>
+                ⤓ Export
+              </span>
+            </div>
+          </div>
         </div>
       </div>
       <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 md:col-span-7">
