@@ -28,6 +28,8 @@ function Bento() {
   const shot = "relative mt-5 h-72 w-full overflow-hidden rounded-2xl";
   const [step, setStep] = useState(0);
   return (
+    <>
+      <style>{`@keyframes plus-ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--pointery-primary) 55%, transparent); } 35% { box-shadow: 0 0 0 10px transparent; } 36%, 100% { box-shadow: 0 0 0 0 transparent; } }`}</style>
     <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
       <div className={`${card} flex flex-col`}>
         <p className="text-2xl font-semibold tracking-tight">Process</p>
@@ -70,13 +72,17 @@ function Bento() {
         <div className={shot}>
           <Image src={HAY} alt="" aria-hidden fill className="object-cover" />
           <div className="absolute inset-0 flex items-center justify-center bg-black/15 p-4">
-            <div className="flex items-center gap-2 rounded-full bg-white/95 py-1 pl-1.5 pr-2 text-[12px] text-black/70 shadow-lg backdrop-blur">
-              <span className="rounded-md bg-black/5 px-2 py-0.5 font-bold">
-                B
+            <div className="flex w-full max-w-[280px] items-center gap-2 rounded-2xl bg-white/95 p-2 shadow-lg backdrop-blur">
+              <span
+                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-black/5 text-lg leading-none text-black/70"
+                style={{ animation: "plus-ping 1s ease-out infinite" }}
+              >
+                +
               </span>
-              <span aria-hidden className="h-4 w-px bg-black/10" />
-              <span className="pointery-pulse rounded-md px-1 py-0.5 italic" style={{ animationIterationCount: "infinite", animationDuration: "1s" }}>I</span>
-              <span className="rounded-md px-1 py-0.5 underline opacity-60">U</span>
+              <textarea rows={1} placeholder="Ask anything…" className="min-w-0 flex-1 resize-none bg-transparent text-[13px] text-black/70 outline-none placeholder:text-black/35" />
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#235789] text-sm text-white">
+                ↑
+              </span>
             </div>
           </div>
         </div>
@@ -117,6 +123,7 @@ function Bento() {
         </div>
       </div>
     </div>
+    </>
   );
 }
 

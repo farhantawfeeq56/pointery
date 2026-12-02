@@ -1120,3 +1120,9 @@ Retrieve pulse retarget.
 
 - `app/page.tsx` - pulse moved from Bold to Italic, 1s infinite loop.
 - Verified: eslint clean. Not run: build, browser.
+
+## Pass 154 (brand-assets, 2026-12-02)
+Retrieve chat input.
+
+- `app/page.tsx` - B/I/U toolbar replaced with a mini chat box: pulsing + (ring flash every 1s, plain otherwise), textarea, up-arrow send.
+- Verified: eslint clean. Not run: build, browser.
