@@ -655,3 +655,555 @@ Cheaper-per-item, wider-coverage model context (#16). Kit change.
 - `npm run golden` (`-- --live` uses `.env.local`): 20 queries. Right anchor available 9/19 -> 18/18; live (z-ai/glm-5.3-flash, 3 runs) 30/60 -> 59/60.
 - Cost went up: avg prompt per call 162 -> 204 tokens (o200k), and more asks reach the model (33 -> 42 of 60) because wrong local hits are gone. Combo prompts 243 -> 237.
 - Full prompts did shrink: wordy demo question 409 -> 298; synthetic 40-entry map 542 -> 463 (one question), 1016 -> 543 (two-part).
+
+## Pass 90 (animation-local, 2026-11-29)
+Logo animation lab: `/animations` index + `/animations/1` with 5 logo variants.
+
+- `app/animations/page.tsx` - index listing animation tests (1 so far).
+- `app/animations/1/page.tsx` (client) - logo lockup (SVG mark + "Pointery" wordmark in Figtree, loaded via Google Fonts like the landing page) with 5 CSS-only variants: 1 draw-on, 2 pulse halo, 3 orbit dot, 4 shimmer sweep (gradient text on wordmark, glint on mark), 5 drop bounce. Floating segmented toolbar bottom-right + keys 1-5. `prefers-reduced-motion` disables motion.
+- Verified: `next typegen` + `tsc --noEmit` clean, `eslint app/animations` clean.
+
+## Pass 90b (animation-local, 2026-11-29)
+Logo intros play once from nothing (were infinite loops).
+
+- All 5 variants now `both`-fill intro animations starting at opacity 0 / empty stroke and holding the final lockup: draw-on, halo arrive, orbit sweep-then-fade, wordmark fade + single sheen, drop bounce.
+- Replay: click the stage, or press the current variant's number (key remounts via `variant:nonce`).
+- `prefers-reduced-motion` shows the static lockup (halos/orbit hidden, wordmark forced visible).
+
+## Pass 90c (animation-local, 2026-11-29)
+Replaced rejected logo variants 2-5 (kept 1 draw-on). All intros from blank, play once:
+
+- 2 focus pull (unblur + settle), 3 letter stagger (mark draws fast, "Pointery" letters rise each 55ms), 4 iris reveal (clip-path circle grows), 5 spring pop (scale overshoot, no bounce).
+- Removed halo/orbit/sheen/drop keyframes; reduced-motion shows static lockup.
+
+## Pass 90d (animation-local, 2026-11-29)
+Second replacement of variants 2-5 (mark-only, no text). Kept 1 draw-on.
+
+- 2 wipe (curtain reveal), 3 rise (fade + rise), 4 radar sweep (conic mask sweep via @property, graceful fallback to fade), 5 stamp (zoom-out settle).
+- Reduced-motion unmasks v4.
+
+## Pass 90e (animation-local, 2026-11-29)
+New concept for /animations/1: full rounded square arrives, a vertex escapes and becomes the wordmark.
+
+- Scene: square path with top-right corner left out + separate corner piece overlapping the gap (seamless whole square at rest). Shared phase 2 for all variants: anticipation dip, jerk up with overshoot/rotate, hover float (delay), gravity drop arcing to center, squash-fade as Figtree "Pointery" crossfades in below. End state = open square + wordmark.
+- 5 phase-1 entrance variants: 1 draw-on, 2 wipe, 3 rise, 4 radar (conic @property mask, fades where unsupported), 5 stamp. Keys 1-5 + click replay; reduced-motion shows whole square + wordmark.
+
+## Pass 90f (animation-local, 2026-11-29)
+Vertex now becomes a dot before the wordmark (was direct squash-fade).
+
+- Shared phase 2: escape → hover → piece condenses (scale 0.15 + fade) as a dot pops in at the hover point → dot beats, drops with acceleration to text center, landing squash, horizontal stretch-fade as "Pointery" crossfades in. Timeline 5.2s → 5.6s.
+
+## Pass 91 (brand-assets, 2026-11-29)
+Removed logo animation lab; renamed branch for brand-asset work.
+
+- Deleted `app/animations/` (index + `/animations/1`) - animation exploration dropped.
+- Renamed local branch `animation-local` -> `brand-assets` (local only, not pushed).
+
+## Pass 92 (brand-assets, 2026-11-29)
+/brand/1: standalone palette showcase, no shortcut or overlay.
+
+- `app/brand/1/page.tsx` renders the open-palette markup directly as a component (same `.pointery-palette` classes, suggestions + placeholder from `pointery.config.json`, filter-as-you-type with arrow/mouse active state, submit is a no-op).
+- Page-local `<style>` hides the global mount's closed launchers so only this palette shows. No package or config changes.
+- `pointery init --check` ok (note: its `key: "..."` scan false-positives on synthetic KeyboardEvent literals - avoided by not dispatching one here).
+
+## Pass 93 (brand-assets, 2026-11-29)
+/brand/2-7: standalone feedback showcases, same pattern as /brand/1.
+
+- /brand/2 toast (answer/asking/empty/unreachable switcher), /brand/3 pulse (kit `pulse()` on a mock anchor), /brand/4 navigate (mock URL bar + go-then-pulse), /brand/5 guide card (3-step Back/Next/Done), /brand/6 confirm dialog (Cancel/Confirm -> done), /brand/7 action outcomes (done/blocked/missing/ambiguous stacked, static-position demo override).
+- Each page hides the global mount's closed launchers like /brand/1. No package or config changes. `npm run lint` clean.
+
+## Pass 94 (brand-assets, 2026-11-29)
+/brand/3: mock app screen with static pulse.
+
+- Replaced the click-to-pulse button with a fake browser window (/demo/pipeline: toolbar + Export anchor + deal rows). The anchor carries the kit's `.pointery-pulse` class with animation frozen and a static ring shadow so the full highlight is visible in the still. `npm run lint` clean.
+
+## Pass 95 (cloudflare deploy, 2026-11-30)
+vinext Cloudflare Workers setup (minimal). Still needs `npx cf auth login`, then `npm run deploy:vinext`.
+
+- `vinext init --platform=cloudflare --cdn-cache=none --data-cache=none --image-optimization=none --no-prerender` (non-destructive; `next dev` still works, adds `dev/build/start/deploy:vinext` scripts, `vite.config.ts`, `cloudflare.config.ts`, `postcss.config.mjs`, `"type": "module"`, react 19.3.0 -> ^19.3.1).
+- Deploy demanded a persistent cache backend (`cacheComponents: true` in next.config counts as ISR): added KV data adapter (`kvDataAdapter()` in vite.config + `VINEXT_KV_CACHE: bindings.kv()` in cloudflare.config). Deploy will provision one KV namespace.
+- `postcss.config.mjs` (Tailwind for vinext) broke `next dev` until `@tailwindcss/postcss` finished installing (init's install hit EPERM); restart dev server after install.
+- `eslint.config.mjs` now ignores `.cloudflare/**`, `.vinext/**`, `dist/**` (same pattern as `packages/pointery/dist`).
+- Verified: `npm run build:vinext` ok, `vinext-cloudflare deploy --dry-run` ok, `npm run lint` clean, `npm run build` ok (all routes).
+- Blocked: `cf` CLI has no auth (`wrangler login` does not transfer). Raw `cf deploy --temporary-account` also fails: cf autoconfig refuses workspace roots. Only `cf auth login` (or CLOUDFLARE_API_TOKEN) unblocks `npm run deploy:vinext`.
+
+## Pass 96 (cloudflare deploy, 2026-11-30)
+Deployed live: https://pointery-harness.webdesignbyft.workers.dev
+
+- Unblocked by `npx cf auth login` (wrangler login does not transfer to cf; raw `cf deploy --temporary-account` is also a dead end: cf autoconfig refuses workspace roots).
+- `npm run deploy:vinext` green: 53 assets uploaded, KV namespace `pointery-harness-vinext-kv-cache` auto-provisioned for VINEXT_KV_CACHE, Worker `pointery-harness` version 850a10bd.
+- Verified: `/` 200, `/api/ask` 503 LLM_NOT_CONFIGURED (fail-closed by design; no POINTERY_LLM_* secrets set on the Worker - keyword resolver still answers locally).
+
+## Pass 97 (custom domain, 2026-11-30)
+Live on https://pointery.farhantawfeeq.com (200, valid SSL, correct title).
+
+- DNS was on GoDaddy; Workers custom domains need the name on Cloudflare, and the dashboard "add site" flow rejects subdomains, so onboarded the root `farhantawfeeq.com` (Connect/free, registration stays at GoDaddy). Cloudflare auto-imported records; Vercel-hosted subdomain CNAMEs kept byte-identical and grey-clouded (proxy OFF - orange breaks Vercel SSL). Nameservers switched at GoDaddy (evelyn/brad).
+- Deleted the interim GoDaddy CNAME `pointery -> workers.dev` (obsolete once DNS moved). Workers > pointery-harness > Domains & Routes > Add custom domain `pointery.farhantawfeeq.com`: attached (enabled, cert provisioned, took ~3 min to serve 200).
+- No code changes: repo has no hardcoded host (no metadataBase/canonical), so the app serves from any hostname as-is. Note: wrangler OAuth token is read-only for workers/domains (POST 10405), so the attach itself was a dashboard click; verification done via API + curl from here.
+
+## Pass 98 (brand-assets, 2026-11-30)
+/design: app color system as a swatch sheet.
+
+- `app/design/page.tsx` - static server component; every swatch mirrors a `:root` token in `app/globals.css` (brand, backgrounds, text, borders, states; notes the destructive=secondary / success=primary aliases). Hides the global Pointery launchers like /brand/*; no package or config changes.
+- Verified: `npm run lint` clean, `npm run build` ok (route `/design` prerendered).
+
+## Pass 99 (brand-assets, 2026-11-30)
+Secondary background token for the color system.
+
+- `app/globals.css` - new `--color-surface-secondary: #ECF2F3` (pale brand-blue tint of primary) in `:root` + `@theme inline` (so `bg-surface-secondary` works) + pinned in `.demo-crm`. Named `surface-secondary` because the landing page already claims `--color-background-secondary` as a page-local `:root` override - reusing that name would let the hidden landing route override the global value.
+- `app/design/page.tsx` - "Surface secondary" swatch added to Backgrounds.
+- Verified: `npm run lint` clean, `npm run build` ok (route `/design` prerendered).
+
+## Pass 100 (brand-assets, 2026-11-30)
+/brand/stage-show: bento of everything in /brand/1-7.
+
+- `app/brand/stage-show/page.tsx` - client component, no new deps. 3-col bento (2-col at sm, stacked mobile): hero pipeline window spanning 2 with the grid's only motion (Export ↔ table pulse loop, frozen under prefers-reduced-motion), stat tile ($20,400), palette / dark guide / confirm components, outcomes collection (covers toast + outcomes stills), statement tile. One window chrome in the grid; run-in copy; each tile links its still(s). Reuses existing `data-pointery` ids only (export-button, pipeline-table), so `npx pointery init --check` stays ok; no config/context changes.
+- Verified: `npx tsc --noEmit` + `npm run lint` clean, `/brand/stage-show` 200 on dev.
+
+## Pass 101 (brand-assets, 2026-11-30)
+Landing hero mock below the CTAs.
+
+- `public/hero-mock.png` - copied from `D:/farhan/Downloads/Pointery/assets/Website mock - 1.png` (palette + toasts + confirm + guide over the demo pipeline).
+- `app/page.tsx` - `next/image` (1440x900, priority) right below the hero CTA / try-phrase pills, full-width up to max-w-5xl. Harness-only landing change, no package or context changes.
+- Verified: `npm run lint` clean, `npm run build` ok.
+
+## Pass 102 (brand-assets, 2026-11-30)
+Hero tighten: pills removed, mock in fold.
+
+- `app/page.tsx` - removed the "Drop-in kit" badge pill and the try-phrase pills row (incl. unused TRIES const); hero is now h1 + sub + CTAs only with tightened rhythm (main pt-8, h1 no top margin, sub mt-4, CTAs mt-6, mock mt-8) so the mock starts inside a 608px fold. Harness-only, no package/context changes.
+- Verified: `npm run lint` clean, `npm run build` ok.
+
+## Pass 103 (brand-assets, 2026-11-30)
+Hero mock refresh to latest asset.
+
+- `public/hero-mock.png` - re-copied from `D:/farhan/Downloads/Pointery/assets/Website mock - 1.png` (md5-verified identical; new version adds the query list top-right). Now 5760x3600, 2.7MB.
+- `app/page.tsx` - Image dims updated to 5760x3600 (same 8:5 ratio, layout unchanged).
+- Verified: `npm run lint` clean, `npm run build` ok.
+
+## Pass 104 (brand-assets, 2026-11-30)
+Hero mock cache-bust: rename to hero-mock-v2.png.
+
+- Root cause for "can't see the change": `next/image` caches optimized bytes by URL, so swapping `public/hero-mock.png` kept serving the stale render. Renamed to `public/hero-mock-v2.png` (`git mv`) + `src` update in `app/page.tsx` - new URL forces a fresh optimize everywhere (dev, browser, CDN).
+- Verified live: dev HTML references hero-mock-v2, `GET /hero-mock-v2.png` md5-matches disk, optimized `/_next/image` URL returns 200. `npm run lint` clean, `npm run build` ok.
+
+## Pass 105 (brand-assets, 2026-11-30)
+Landing stripped to blank for brick-by-brick rebuild.
+
+- `app/page.tsx` - replaced full landing with empty full-height div.
+- Verified: not run (trivial JSX, no lint/build).
+
+## Pass 106 (brand-assets, 2026-11-30)
+Landing brick 1: hero line.
+
+- `app/page.tsx` - Figtree 400 line "Let your users search & take actions inside your app" at left 51 / top 56, foreground color.
+- Verified: not run (trivial JSX).
+
+## Pass 107 (brand-assets, 2026-11-30)
+Landing brick 1 tweak: hero line to h1.
+
+- `app/page.tsx` - p to h1, text-5xl font-medium, Figtree 500/600 added.
+- Verified: not run (trivial JSX).
+
+## Pass 108 (brand-assets, 2026-11-30)
+Selection palette deepened to brand depth, shown in /design.
+
+- `app/globals.css` - 8 `--color-sel-*` tokens (blue/teal/green/yellow/orange/red/purple/slate), all dots dark like `#235789`; pastel bg fills kept for Clay-style tags.
+- `app/design/page.tsx` - new Selection section rendering each as dot pill on its fill with token + use.
+- Verified: `npm run lint` clean, `tsc` clean.
+
+## Pass 108 (brand-assets, 2026-11-30)
+Landing brick 2: minimal nav.
+
+- `app/page.tsx` - nav with logo+text left, Docs + Install links right; h1 kept at 51/56.
+- Verified: not run (trivial JSX).
+
+## Pass 109 (brand-assets, 2026-12-01)
+Hero corner: biplane bg + live mini collage.
+
+- `public/brand/vintage-biplane.png` - copied from Downloads (2.8M, unoptimized - Next Image handles serve; skipped compression).
+- `app/brand-full-mini.tsx` (new) - 340px cut of /brand/full: 3-row pipeline card, live-filter palette (top 3), answer toast + 3/3 guide chip. Same real classes, pulse softened.
+- `app/page.tsx` - right-corner card (420px, lg-only): biplane cover + white/25 wash, mini centered above it (px-6 py-8). h1 capped max-w-xl so it clears the card.
+- Verified: `npm run lint` + `tsc` clean. Not run: build, browser.
+
+## Pass 110 (brand-assets, 2026-12-01)
+Hero corner: wider backdrop, smaller unclamped mini.
+
+- `app/page.tsx` - backdrop 420px → 560px, inner air px-6/py-8 → px-10/py-10.
+- `app/brand-full-mini.tsx` - mini 320-340px → 280px; palette un-overlapped (mx-4 mt-2, no -mt cover of table rows), suggestion truncate removed so text wraps, toast + guide stacked full-width instead of squeezed side-by-side.
+- Verified: lint + tsc clean. Not run: build, browser.
+
+## Pass 111 (brand-assets, 2026-12-01)
+Hero mini mirrors /brand/full collage at small type.
+
+- `app/brand-full-mini.tsx` - rewritten as a 400x330 absolute collage in full-page positions: pipeline base right, palette overlapping center (live filter), confirm top-left (toggles), answer toast top-right, outcome toast mid-left, query list bottom-left (drives palette), guide bottom-center (Back/Next live). Type cut to 9-11px, kit paddings overridden.
+- Verified: lint + tsc clean. Not run: build, browser.
+
+## Pass 112 (brand-assets, 2026-12-01)
+Hero: mock out, biplane runs to the fold.
+
+- `app/page.tsx` - BrandFullMini unmounted (file kept), visual is the biplane image alone stretching top-56px to bottom-0, rounded-t-2xl.
+- Verified: lint + tsc clean. Not run: build, browser.
+
+## Pass 113 (brand-assets, 2026-12-01)
+Hero vartest3 + lock-in.
+
+- vartest3: image right (current) / left (mirror) / center (conventional stacked) with floating toolbar + keys 1-3.
+- Picked variant 3: centered text, biplane centered below (max-w-4xl, 52vh). Vartest state + toolbar removed, page back to server component.
+- Verified: lint + tsc clean. Not run: build, browser.
+
+## Pass 114 (brand-assets, 2026-12-01)
+Hero heading in Gambetta.
+
+- `public/fonts/gambetta/` - Regular + Medium woff2 copied from Downloads (Fontshare WEB pack).
+- `app/page.tsx` - h1 uses `next/font/local` Gambetta (400/500); nav/body stay Figtree.
+- Verified: lint + tsc clean. Not run: build, browser.
+
+## Pass 115 (brand-assets, 2026-12-01)
+Hero back to plain text on default bg.
+
+- Dropped the vartest5 inline treatments + the brand-blue bg override (separate bg color lives elsewhere). Plain Gambetta headline, &-break, 1.1 leading, centered image.
+- Verified: lint + tsc clean. Not run: build, browser.
+
+## Pass 116 (brand-assets, 2026-12-01)
+Navbar vartest10 + lock-in.
+
+- 10 variants tried (toolbar + keys 1-9/0); kept #2 floating pill, Install as brand-blue (#235789) pill button.
+- Verified: lint + tsc clean. Not run: build, browser.
+
+## Pass 117 (brand-assets, 2026-12-01)
+Sticky navbar with pill-to-bar morph.
+
+- Fixed `fixed` nav; inner bar morphs max-width/radius/padding on scroll (500ms expo ease-out), pill centered at rest, full-width bar when scrolled. Shadow stays subtle.
+- Also fixed a dropped closing backtick that broke the build.
+- Verified: tsc + lint clean. Not run: browser.
+
+## Pass 118 (brand-assets, 2026-12-01)
+Navbar morph snap fixed.
+
+- Inner bar kept one anatomy in both states (`justify-between` always): logo left, links right. The old `justify-center gap-8` pill state snapped the logo from center to left on scroll since justify/gap don't animate. Only size/shape/background/border morph now.
+- Replaced magic `px-[51px]` bar padding with `px-6 sm:px-10` to match hero rhythm.
+- Verified: eslint + tsc clean (two pre-existing stale `.next` type errors for deleted brand/full route, unrelated). Not run: build, browser.
+
+## Pass 119 (brand-assets, 2026-12-01)
+Navbar animation: hysteresis + true full-width bar.
+
+- Scroll toggle was a single 24px threshold firing raw scroll events - hovering near it restarted the 500ms morph back and forth. Now rAF-throttled with hysteresis (engage past 40px, release below 16px); updater form bails out when unchanged.
+- Outer nav animates `px-4` to `px-0` on the same 500ms expo ease, so the scrolled bar truly spans edge to edge instead of stopping 16px short with a floating underline.
+- Verified: eslint clean; tsc shows only the pre-existing stale brand/full route errors. Not run: build, browser.
+
+## Pass 120 (brand-assets, 2026-12-01)
+Navbar shadow: bar state drops to shadow-none.
+
+- Scrolled bar carried border-b + shadow-sm together, muddying the hairline edge. Floating pill keeps shadow-sm (it needs the lift); docked bar relies on the border alone.
+- Verified: eslint clean. Not run: tsc, build, browser.
+
+## Pass 121 (brand-assets, 2026-12-01)
+Hero palette bigger (page feedback: Ask Pointery size).
+
+- `app/brand-full-mini.tsx` - palette 230px/11px → 320px/15px (input 15px, rows 13px, more padding), wrapper 330px → 370px tall so the guide keeps clearance.
+- `app/page.tsx` - hero visual height 380/420px → 400/440px to fit the taller mini.
+- Verified: tsc + eslint clean. Not run: build, browser.
+
+## Pass 122 (brand-assets, 2026-12-01)
+Hero mock upsized (page feedback: CRM + everything else).
+
+- `app/brand-full-mini.tsx` - demo CRM 300px → 330px, top 64px → 84px, type bumped (title 11→13, table 9→11, dots bigger); confirm/toasts/guide all 9px → 11px (guide title 10→12, card 140px → 170px, confirm 128px → 150px).
+- Verified: tsc + eslint clean. Not run: build, browser.
+
+## Pass 123 (brand-assets, 2026-12-01)
+Hero CRM bigger + lower again (repeat page feedback).
+
+- `app/brand-full-mini.tsx` - demo CRM 330px → 350px, top 84px → 100px, title 13→14, table 11→12.
+- Verified: tsc + eslint clean. Not run: build, browser.
+
+## Pass 124 (brand-assets, 2026-12-01)
+Hero CRM right so Export clears the palette (page feedback).
+
+- `app/brand-full-mini.tsx` - mock 400px → 460px wide, CRM docked flush right (spans 110-460, Export ~370+ sits past the palette edge at 360 instead of under it).
+- Verified: tsc + eslint clean. Not run: build, browser.
+
+## Pass 124b (brand-assets, 2026-12-01)
+Hero base swapped to /brand/3 (page feedback: remove demo-crm).
+
+- `app/brand-full-mini.tsx` - base window is now a compact /brand/3 mirror (dots + path + Ctrl-K kbd, Pipeline header with count + Add deal + Export pulse, stage pills, Deal/Stage/Value/Status table with all 4 deals) instead of the old 3-row mini card.
+
+## Pass 125 (brand-assets, 2026-12-01)
+Hero mock wider so the /brand/3 card sits further right (page feedback).
+
+- `app/brand-full-mini.tsx` - mock 460px → 490px wide, pipeline card stays flush right (moves +15px right, Export stays unclipped).
+- Verified: tsc + eslint clean. Not run: build, browser.
+
+## Pass 126 (brand-assets, 2026-12-01)
+Hero mock synced to brand pages (page feedback, 3 items).
+
+- Status toast nudged left (left-0 → -14px) so it sits off the palette edge.
+- Confirm mirrors /brand/6: config title, "on Pipeline table needs your confirmation" copy, stock kit buttons (custom size overrides dropped), matching done toast.
+- Guide mirrors /brand/5: full title + step count, ✕ close, Done closes to "Guide completed." toast (click reopens), stock kit sizing (300px).
+- Verified: tsc + eslint clean. Not run: build, browser.
+
+## Pass 127 (brand-assets, 2026-12-01)
+Hero confirm/guide shrunk (page feedback: too big).
+
+- Guide 300px → 210px, 11px body / 12px title, brand-5 structure kept (✕, full title, Done).
+- Confirm 230px → 200px, 11px body, short two-line copy (title + “Mark deal Acme as Won”.), stock kit buttons kept.
+- Verified: tsc + eslint clean. Not run: build, browser.
+
+## Pass 128 (brand-assets, 2026-12-01)
+Hero toast-buttons synced (page feedback: meant the two button-toasts, not CRM).
+
+- Reverted the CRM button upsizing (card back to 350px compact buttons, mock 370px, panel 400px).
+- Confirm-done + guide-done toast-buttons dropped `!text-[11px]` → stock kit size like /brand/5 + /brand/6. Plain answer/outcome toasts stay 11px.
+- Verified: tsc + eslint clean. Not run: build, browser.
+
+## Pass 129 (brand-assets, 2026-12-01)
+Hero toast-buttons back to 11px (page feedback: bigger than sibling toasts).
+
+- Confirm-done + guide-done buttons match the plain toasts at `!text-[11px]`.
+- Verified: tsc + eslint clean. Not run: build, browser.
+
+## Pass 130 (brand-assets, 2026-12-01)
+Hero card buttons to 11px (page feedback: kit 12.8px buttons vs 11px text).
+
+- Guide Back/Next/Done + confirm Cancel/Confirm all `!text-[11px]`.
+- Verified: tsc + eslint clean. Not run: build, browser.
+
+## Pass 131 (brand-assets, 2026-12-01)
+Hero palette centered, confirm moved aside (page feedback, 2 items).
+
+- Palette left-40/top-32 → left-85/top-70: centered in the 490px mock, vertically middled (3 rows ≈ 222px tall).
+- Confirm left-0 → left--120px: floats left of the mock, palette fully clear.
+- Verified: tsc + eslint clean. Not run: build, browser.
+
+## Pass 132 (brand-assets, 2026-12-01)
+Hero nudge pass (page feedback, 3 items).
+
+- CRM a bit right: mock 490px → 510px, card stays flush right (no clipping).
+- Confirm almost touches palette: 2px gap (left--107px vs palette at 95).
+- Palette re-centered in the wider mock (left-95px); guide down 8px (bottom-2px).
+- Verified: tsc + eslint clean. Not run: build, browser.
+
+## Pass 133 (brand-assets, 2026-12-01)
+Hero nudge pass 2 (page feedback, repeat 3 items).
+
+- Mock 510px → 530px, CRM flush right (+10px). Palette re-centered (left-105px).
+- Confirm exactly touches palette edge (left--95px = palette left − width).
+- Guide down another 8px (bottom--6px, slight bleed off mock).
+- Verified: tsc + eslint clean. Not run: build, browser.
+
+## Pass 134 (brand-assets, 2026-12-01)
+Hero rightward pass (page feedback: even right + the toast).
+
+- Mock 530px → 550px, CRM flush right (+10px); palette re-centered (left-115px); confirm keeps 0px gap (left--85px).
+- Answer toast floats off the mock's right edge (right--30px), mirroring confirm on the left.
+- Verified: tsc + eslint clean. Not run: build, browser.
+
+## Pass 135 (brand-assets, 2026-12-01)
+Hero correction (page feedback: wrong toast moved).
+
+- Answer toast back to original spot (right-0).
+- Confirm nudged right 8px (left--77px, slight overlap onto palette edge).
+- Verified: tsc + eslint clean. Not run: build, browser.
+
+## Pass 136 (brand-assets, 2026-12-01)
+Hero copy + nudge (page feedback, 2 items).
+
+- `pointery.config.json` placeholder → "ask anything" (source of truth, mock + real palette stay synced).
+- Guide down another 8px (bottom--14px, near panel edge).
+- Verified: tsc + eslint clean. Not run: build, browser.
+
+## Pass 137 (brand-assets, 2026-12-01)
+Hero copy + toast nudge (page feedback, 4 items).
+
+- Confirm copy → "Mark Deal Acme as won" (body + done toast, mock only).
+- Guide title → "Closing a deal" (mock only, count kept).
+- Outcome toast left 8px + down 8px (left--22px, top-156px).
+- Verified: tsc + eslint clean. Not run: build, browser.
+
+## Pass 138 (brand-assets, 2026-12-01)
+Hero copy-prompt button below heading.
+
+- `app/page.tsx` - "Copy prompt to get started" button under the h1; click copies "Run npx pointery in ths app and initialize with the prompt in POINTERY_PROMPT.md." via clipboard, shows "Copied!" for 2s. No data-pointery id (palette hidden on /).
+- Verified: tsc + eslint clean. Not run: build, browser.
+
+## Pass 139 (brand-assets, 2026-12-01)
+Hero uses interior CopyButton, brand blue.
+
+- `components/interior/copy-button.tsx` (new) - verbatim interior CopyButton (MIT) + `useCopyToClipboard`: copy-to-tick, width locked via shared grid cell, reverts after 2s, clipboard fallback, live-region announce. One deviation: latest-callback refs assigned in an effect - render-time ref writes fail this repo's lint.
+- `app/page.tsx` - hero button replaced with `<CopyButton value=prompt label="Copy prompt to get started">`, `className` override to brand blue (`bg-[#235789]!`, white text, `hover:bg-[#1b456e]!`; `!` so it beats the white default in the cascade).
+- `motion` 14.14.0 added (npm) - required by the component.
+- Verified: tsc + eslint clean. Not run: build, browser.
+
+## Pass 140 (brand-assets, 2026-12-02)
+Bento vartest5 (page feedback: make bento + inside elements visually appealing).
+
+- `app/bento-variants.tsx` (new) - 5 bento variants behind keys 1-5 + floating toolbar: V1 soft pastel (ref, finished), V2 white hairline cards with tall finder rail, V3 dark, V4 photo-led hero + trio, V5 editorial numbered rows (Act row brand-blue). Shared mini UI inside every card: steps pills, ask bar + pulse dot, confirm row, answer bubbles; both brand photos kept.
+- `app/page.tsx` - bento grid replaced with `<BentoVariants />`.
+- Verified: eslint clean. Not run: build, browser.
+
+## Pass 141 (brand-assets, 2026-12-02)
+Bento locked to variant 2.
+
+- `app/page.tsx` - V2 inlined as permanent `<Bento />` (white hairline cards, tall Retrieve rail with pulse target, pill tags, Act/Clarify split); vartest helpers trimmed to light-only.
+- `app/bento-variants.tsx` - removed (vartest over).
+- Verified: eslint clean. Not run: build, browser.
+
+## Pass 142 (brand-assets, 2026-12-02)
+Bento stripped (page feedback, 9 items).
+
+- `app/page.tsx` - removed Find/Guide/Do/Answer pills, AskBar, pulse-target row, ActionRow, AnswerBubble; unused helpers deleted. Cards now title + copy + photos only.
+- Verified: eslint clean. Not run: build, browser.
+
+## Pass 143 (brand-assets, 2026-12-02)
+Bento swap.
+
+- `app/page.tsx` - Process takes the tall left rail (road photo), Retrieve moves top-right (hay thumb).
+- Verified: eslint clean. Not run: build, browser.
+
+## Pass 144 (brand-assets, 2026-12-02)
+Bento a1/a2 visuals.
+
+- `app/page.tsx` - a1 (Process rail): road photo backdrop with the live brand/5 walkthrough guide overlaid (Back/Next/Done loop, static-positioned). a2 (Retrieve thumb): hay photo backdrop with a Canva-like mini toolbar (Text, Elements, pulsing Export via kit `pointery-pulse`, infinite iterations). Thumb grown to h-36 w-52, a1 to h-72.
+- Verified: eslint clean. Not run: build, browser.
+
+## Pass 145 (brand-assets, 2026-12-02)
+Bento a1/a2 feedback.
+
+- `app/page.tsx` - a1 guide now a note-taking flow ("Walk me through tagging a note", notebook/trip-plan/tag steps), scaled to 0.82. a2 toolbar rebuilt as B/I/U text formatting with Bold carrying the infinite `pointery-pulse`.
+- Verified: eslint clean. Not run: build, browser.
+
+## Pass 146 (brand-assets, 2026-12-02)
+Bento to equal cards.
+
+- `app/page.tsx` - asymmetric grid replaced with 2-col equal cards; Retrieve stacks vertically like Process (full-width h-72 shot); Act / Clarify gain h-72 backdrops with no overlay yet.
+- `public/brand/golden-fields-beyond-gate.webp` (Act), `public/brand/golden-hour-barn-country.webp` (Clarify) - copied from Downloads webp.
+- Verified: eslint + build clean. Not run: browser.
+
+## Pass 147 (brand-assets, 2026-12-02)
+Act copy.
+
+- `app/page.tsx` - Act line extended: major actions run only after user confirmation.
+- Verified: eslint clean. Not run: build, browser.
+
+## Pass 148 (brand-assets, 2026-12-02)
+Card overlays.
+
+- `app/page.tsx` - Act: confirm dialog over gate shot. Clarify: answer toast over barn shot. Retrieve back to B/I/U toolbar over hay shot.
+- Verified: eslint clean. Not run: build, browser.
+
+## Pass 149 (brand-assets, 2026-12-02)
+Retrieve toolbar.
+
+- `app/page.tsx` - toolbar moved to backdrop center; pulsing target split from I/U by a divider, I/U muted.
+- Verified: eslint clean. Not run: build, browser.
+
+## Pass 150 (brand-assets, 2026-12-02)
+Cards test switcher.
+
+- `app/cards-variants.tsx` (new) - 5 layouts behind keys 1-5 + floating switcher: 1 current 2x2, 2 four-across, 3 single stack, 4 feature Process + trio, 5 alternating image top/bottom. Same copy, shots and overlays in all.
+- `app/page.tsx` - renders the switcher instead of the inline grid.
+- Verified: eslint clean. Not run: build, browser.
+
+## Pass 151 (brand-assets, 2026-12-02)
+Cards second set.
+
+- `app/cards-variants.tsx` - replaced with 5 new layouts: 1 wide alternating rows, 2 text on photo, 3 dark cards, 4 numbered rows with compact shots, 5 staggered columns.
+- Verified: eslint clean. Not run: build, browser.
+
+## Pass 152 (brand-assets, 2026-12-02)
+Cards switcher removed.
+
+- `app/cards-variants.tsx` - deleted; `app/page.tsx` back to the plain 2x2 grid (guide / toolbar / confirm / toast overlays kept).
+- Verified: eslint clean. Not run: build, browser.
+
+## Pass 153 (brand-assets, 2026-12-02)
+Retrieve pulse retarget.
+
+- `app/page.tsx` - pulse moved from Bold to Italic, 1s infinite loop.
+- Verified: eslint clean. Not run: build, browser.
+
+## Pass 154 (brand-assets, 2026-12-02)
+Retrieve chat input.
+
+- `app/page.tsx` - B/I/U toolbar replaced with a mini chat box: pulsing + (ring flash every 1s, plain otherwise), textarea, up-arrow send.
+- Verified: eslint clean. Not run: build, browser.
+
+## Pass 155 (brand-assets, 2026-12-02)
+Landing final CTA + image footer.
+
+- `app/page.tsx` - final CTA after the bento (headline + subcopy + brand-blue CopyButton reusing the hero prompt), then a full-bleed footer: `public/brand/footer.webp` (night countryside panorama) with a dark overlay and giant tracked-out "POINTERY" in white.
+- `public/brand/footer.webp` - copied from Downloads brand webp.
+- Verified: tsc + eslint clean. Not run: build, browser.
+
+## Pass 156 (brand-assets, 2026-12-02)
+Footer gradient lead-in.
+
+- `app/page.tsx` - top fade inside the footer (`from-[#FDFFFC]` to transparent, h-28/md:h-40) so the page background melts into the photo instead of a hard cut.
+- Verified: tsc + eslint clean. Not run: build, browser.
+
+## Pass 157 (brand-assets, 2026-12-02)
+Final CTA breathing room (page feedback).
+
+- `app/page.tsx` - CTA section `pb-28` → `pt-16 pb-40`, subcopy `mt-4` → `mt-5`, button row `mt-6` → `mt-8`. No longer clamped between bento and footer.
+
+## Pass 158 (brand-assets, 2026-12-02)
+Final CTA vartest5 (page feedback, temporary test chrome).
+
+- `app/cta-variants.tsx` (new) - 5 CTA variants behind keys 1-5 + floating bottom-right segmented toolbar (keys ignored while typing): 1 centered (current), 2 left split with eyebrow, 3 brand-blue panel, 4 minimal inline row, 5 photo-backed card. Same headline/sub/button copy in all.
+- `app/page.tsx` - renders `<CtaVariants />` instead of the inline CTA.
+- Verified: tsc + eslint clean. Not run: build, browser.
+
+## Pass 159 (brand-assets, 2026-12-02)
+V5 photo swap (page feedback).
+
+- `public/brand/crimson-tree-beneath-stormy-skies.webp` - copied from Downloads brand webp.
+- Vartest V5 photo-backed card now uses the crimson-tree photo.
+
+## Pass 160 (brand-assets, 2026-12-02)
+Vartest removed, V5 locked in (page feedback).
+
+- `app/cta-variants.tsx` - deleted; `app/page.tsx` inlines the V5 photo-backed card as the permanent final CTA (crimson-tree backdrop, white copy + white button).
+- Verified: tsc + eslint clean. Not run: build, browser.
+
+## Pass 161 (brand-assets, 2026-12-03)
+Navbar vartest2 (page feedback, temporary test chrome).
+
+- `app/page.tsx` - 2 nav variants behind keys 1-2 + floating bottom-right segmented toolbar (keys ignored while typing): 1 current scroll-morph (pill → full-width bar), 2 pill retained on scroll (`visualScrolled = variant===1 && scrolled`).
+- Verified: eslint clean. Not run: build, browser.
+
+## Pass 162 (brand-assets, 2026-12-03)
+Navbar vartest locked to V1 + mock bleed fix (page feedback).
+
+- `app/page.tsx` - removed vartest2 chrome (variant state, keys 1-2, floating toolbar); scroll-morph stays the behavior.
+- Nav `z-20` → `z-50`: hero collage mocks (`BrandFullMini` draggables at z-20/z-30) painted over the fixed nav when the hero scrolled underneath; bento mocks are static/z-auto so the raised nav now wins unconditionally.
+- Verified: eslint clean. Not run: build, browser.
+
+## Pass 163 (brand-assets, 2026-12-03)
+Navbar bleed real fix + prerender `new Date()` fix (page feedback).
+
+- `app/page.tsx` - scrolled bar `bg-white/90` → solid `bg-white`. `elementFromPoint` proved the nav (z-50) was already on top everywhere - the "mocks coming out of the navbar" was scrolling content ghosting through the translucent bar, not z-index over-paint. Verified via agent-browser screenshots at 1239x608: bar is clean, cards clip at its edge.
+- Same file - footer `new Date().getFullYear()` moved into a `queueMicrotask`-deferred effect (`year` state, renders empty pre-mount). Fixes the blocking-prerender error on `/`; unrelated to the navbar bleed. `npm run build` green (`○ /` static), `npm run lint` clean (direct setState-in-effect needed the callback form).
+
+## Pass 164 (brand-assets, 2026-12-03)
+Navbar baseline-ui cleanup (no redesign, pill → bar behavior kept).
+
+- `app/page.tsx` - nav: dropped `transition-all duration-500` + custom cubic-bezier (was animating layout props max-w/mt/px). Layout now snaps, only paint props transition (`background-color,border-color,box-shadow`, 200ms ease-out). `backdrop-blur` kept static off the transition. Added `pt-[env(safe-area-inset-top)]`, `aria-label="Primary"`, logo `<span>` → home `Link`, focus-visible rings on all three links. Install highlight fade 300ms → 200ms.
+- Verified: eslint clean. Not run: build, browser.
+
+## Pass 165 (brand-assets, 2026-12-03)
+Navbar morph restored per feedback (tuned, not removed).
+
+- `app/page.tsx` - pill → bar glide is back: scoped transitions instead of `transition-all` (outer: `padding`; inner: `max-width,margin-top,padding,border-radius,background-color,border-color,box-shadow`), 500ms custom bezier → 300ms `ease-out`. `backdrop-blur` stays static off the transition. Safe-area + a11y fixes from pass 164 kept.
+- Verified: eslint clean. Not run: build, browser.
+
+## Pass 166 (brand-assets, 2026-12-03)
+Landing links + copy cursor.
+
+- `app/page.tsx` - nav Install `#get-started` → `#install` (final CTA; smooth scroll already global in `globals.css` with reduced-motion guard). Footer Docs GitHub URL → internal `/docs` via `Link` (nav Docs already pointed there).
+- `components/interior/copy-button.tsx` - base class gains `cursor-pointer` (both "Copy prompt to get started" buttons inherit it).
+- Verified: eslint clean. Not run: build, browser.
+
+## Pass 167 (brand-assets, 2026-12-03)
+Install smooth scroll that actually works.
+
+- `app/page.tsx` - Install keeps `href="#install"` but now scrolls via `scrollIntoView({behavior:"smooth"})` (reduced-motion guarded, hash synced via `replaceState`). The `globals.css` `scroll-behavior: smooth` rule (from 783c567) never reaches the browser: computed style is `auto` and the served CSS chunk has zero `scroll-behavior` declarations even after hard reload - the :3000 dev pipeline is serving stale CSS while HTML is fresh. The explicit handler bypasses that.
+- Verified: agent-browser click → scrollY samples `0,9,254,2231,2556,2596,2612,2615` (animated glide, not a jump), hash `#install`. eslint clean. Not run: build.

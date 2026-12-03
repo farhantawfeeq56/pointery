@@ -1,226 +1,329 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { Figtree } from "next/font/google";
 import Link from "next/link";
-import { isDemoEnabled } from "@/lib/demo";
+import { CopyButton } from "@/components/interior/copy-button";
 
-const STEPS = [
-  {
-    n: "01",
-    t: "Drop in the UI",
-    d: "<Pointery/> - palette, toast, pulse on data-pointery, Next/Back guides, confirm step for actions. Mount once via a client wrapper, gated off marketing pages.",
-  },
-  {
-    n: "02",
-    t: "Map your app",
-    d: "pointery.context.json - entries, flows, actions, pins. Stable anchors only, no live values. Your agent builds it with POINTERY_PROMPT.md, checked with init --check.",
-  },
-  {
-    n: "03",
-    t: "Bring your key",
-    d: "createAskHandler in /api/ask - local keywords first (fast, free), LLM only on a miss. OpenAI-compatible default, Anthropic/Gemini auto-detected, fails closed without a key.",
-  },
-];
-
-const DOES = [
-  {
-    t: "Find",
-    d: "“Where is export?” → pulses the button and navigates to its page. Spot plus go, from stable data-pointery ids.",
-  },
-  {
-    t: "Walk",
-    d: "“How do I invite?” → step-by-step guide with Next/Back. Combo queries (“…and then…”) become a short plan.",
-  },
-  {
-    t: "Act",
-    d: "“Mark deal as won” runs only allowlisted actions - blocked by default, destructive ones confirm first.",
-  },
-  {
-    t: "Pin down rows",
-    d: "“Where is the Acme deal?” → pulses the matching row inside a rows:true table. Runtime search, never per-record ids.",
-  },
-  {
-    t: "Answer",
-    d: "Anything keywords can't cover falls through to your own model - same guardrails, same spot/go shape.",
-  },
-  {
-    t: "Curated fast-paths",
-    d: "Optional pins[] answer golden phrases exactly and skip the LLM. Everything else scores generically.",
-  },
-];
-
-const TRIES = [
-  "Where is export?",
-  "How do I invite a teammate?",
-  "Walk me through closing a deal",
-  "Where is the Acme deal?",
-  "Mark deal as won",
-];
-
-const WIRE = `npx pointery init   # context + config + prompt
-
-// layout.tsx - mount once, gated off marketing pages
-import { Pointery } from "pointery";
-import "pointery/styles.css";
-// wrapper returns null on "/" so the palette lives inside the app
-<Pointery trigger="shift+a" />  // or "cmd+k"
-
-// app/api/ask/route.ts - your endpoint, your key, your data
-import { createAskHandler } from "pointery/server";
-export const POST = createAskHandler(context, {
-  llm: { url, key, model },   // required - 503 without it
-  allowActions: ["export-pipeline"],  // UI default is [] (blocked)
+const figtree = Figtree({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
 });
 
-// optional side-effects - otherwise logs + toasts + pointery:action event
-<Pointery onAction={async (name) => { /* your logic */ }} />
+const GUIDE_STEPS = [
+  "Open your notebook.",
+  "Select the trip plan note.",
+  "Click Tag and type \u2018travel\u2019.",
+];
 
-npx pointery init --check   # flows/pins point at real entries`;
+const FAQS = [
+  {
+    q: "What is Pointery?",
+    a: "A drop-in palette for your SaaS. Your users press a shortcut, ask anything, and Pointery highlights the right element, navigates to the right page, walks them through steps, answers, or runs an action.",
+  },
+  {
+    q: "How does it know where things are?",
+    a: "You keep a small pointery.context.json map of stable data-pointery ids, pages, flows, and allowlisted actions. Your coding agent generates it from POINTERY_PROMPT.md, and /api/ask sends only the top-ranked slice as context to the model.",
+  },
+  {
+    q: "Do I need my own LLM key?",
+    a: "Yes, bring your own key. The LLM call stays server-side in your /api/ask route using an OpenAI-compatible endpoint. Without a URL, the bundled keyword resolver answers so the demo still works.",
+  },
+  {
+    q: "Does any data go to Pointery?",
+    a: "No. There is no telemetry, no hosted dashboard, no Pointery-run backend. Queries go from your UI to your route to your model provider. Nothing comes to us.",
+  },
+  {
+    q: "Are actions safe?",
+    a: "The resolver output is untrusted text, so Pointery only executes actions declared in your context file. Mark anything destructive with confirm: true and the user must confirm before it runs.",
+  },
+  {
+    q: "How much setup is it?",
+    a: (
+      <>
+        Around 10 lines: install pointery, mount {"<Pointery/>"} once in your layout, run npx pointery init for the starter map and route, then add data-pointery ids to the controls you want reachable. Copy this prompt to get started:
+        <code className="mt-3 block rounded-xl bg-black/[0.04] px-4 py-3 font-mono text-[13px] leading-relaxed text-black/70">
+          Run npx pointery in ths app and initialize with the prompt in POINTERY_PROMPT.md.
+        </code>
+      </>
+    ),
+  },
+];
 
-export default function Home() {
-  const demo = isDemoEnabled();
+function Faq() {
+  const [open, setOpen] = useState<number | null>(0);
+  return (
+    <div className="overflow-hidden rounded-3xl border border-black/8 bg-white shadow-[0_1px_2px_rgb(0_0_0/0.05)]">
+      {FAQS.map((item, i) => {
+        const isOpen = open === i;
+        return (
+          <div key={item.q} className={i > 0 ? "border-t border-black/8" : undefined}>
+            <button
+              type="button"
+              onClick={() => setOpen(isOpen ? null : i)}
+              aria-expanded={isOpen}
+              className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left transition-colors hover:bg-black/[0.02] sm:px-8"
+            >
+              <span className="text-[17px] font-semibold tracking-tight">{item.q}</span>
+              <span
+                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${isOpen ? "rotate-45 border-black/10 bg-[#F7F7F7] text-black" : "border-black/10 bg-black/[0.03] text-black/60"}`}
+                aria-hidden
+              >
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M7 1v12M1 7h12" /></svg>
+              </span>
+            </button>
+            <div
+              className={`grid transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
+            >
+              <div className="overflow-hidden">
+                <div className="px-6 pb-6 text-[15px] leading-relaxed text-black/55 sm:px-8">{item.a}</div>
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function Bento() {
+  const card = "isolate rounded-3xl border border-black/8 bg-white p-7 shadow-[0_1px_2px_rgb(0_0_0/0.05)]";
+  const shot = "mt-5 flex h-72 w-full items-center justify-center overflow-hidden rounded-2xl bg-surface-muted p-4";
+  const [step, setStep] = useState(0);
   return (
     <>
-      <link rel="preconnect" href="https://fonts.googleapis.com" />
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-      {/* eslint-disable-next-line @next/next/no-page-custom-font -- Figtree shared with /pointery settings */}
-      <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
-      <style>{`
-        :root {
-          --color-primary: #235789;
-          --color-primary-hover: #1E4A74;
-          --color-secondary: #ED1C24;
-          --color-accent: #F1D302;
-          --color-background: #FDFFFC;
-          --color-background-secondary: #F2F2EF;
-          --color-surface: #FDFFFC;
-          --color-text-primary: #020100;
-          --color-text-secondary: #666663;
-          --color-text-tertiary: #666663;
-          --color-border: #E5E5E2;
-          --color-error: #ED1C24;
-          --shadow-md: 0 4px 12px rgba(2, 1, 0, 0.08);
-        }
-        .pointery-landing { font-family: "Figtree", ui-sans-serif, system-ui, sans-serif; background: var(--color-background); color: var(--color-text-primary); }
-        .py-inset { background: var(--color-background-secondary); color: var(--color-text-secondary); border: 1px solid var(--color-border); }
-        .py-code { background: var(--color-background-secondary); border: 1px solid var(--color-border); color: var(--color-text-primary); }
-        .py-save { background: var(--color-primary); color: #fff; }
-        .py-save:hover { background: var(--color-primary-hover); }
-                .py-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 14px; }
-      `}</style>
-      <div className="pointery-landing w-full flex-1">
-        <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-6">
-          <header className="flex items-center justify-between py-5">
-            <span className="flex items-center gap-2 text-lg font-bold tracking-tight">
-              <svg width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="var(--color-primary)" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M 12 8 H 19 M 24 13 V 20 A 4 4 0 0 1 20 24 H 12 A 4 4 0 0 1 8 20 V 12 A 4 4 0 0 1 12 8" /></svg>
-              Pointery
-            </span>
-            <nav className="flex items-center gap-2 text-sm font-medium">
-              {demo && <Link href="/demo" className="rounded-full px-4 py-2 text-muted-foreground hover:bg-surface-muted">Live demo</Link>}
-              {demo && <Link href="/pointery" className="rounded-full px-4 py-2 text-muted-foreground hover:bg-surface-muted">Settings</Link>}
-              {demo
-                ? <Link href="/demo/pipeline" className="py-save rounded-full px-4 py-2 text-white">Try it →</Link>
-                : <Link href="/pointery" className="py-save rounded-full px-4 py-2 text-white">Open settings →</Link>}
-            </nav>
-          </header>
-
-          <main className="flex flex-col items-center py-16 text-center">
-            <p className="py-inset rounded-full px-4 py-1.5 text-xs font-medium shadow-sm">
-              Drop-in kit for any SaaS · the palette lives inside the app, not this page{demo && <> - open the demo and press <kbd className="rounded bg-surface px-1.5 py-0.5 font-mono">Shift+A</kbd></>}
-            </p>
-            <h1 className="mt-6 max-w-2xl text-5xl font-bold leading-[1.05] tracking-tight">
-              Users ask.<br />Pointery takes them there.
-            </h1>
-            <p className="mt-5 max-w-xl text-lg leading-8" style={{ color: "var(--color-text-secondary)" }}>
-              Find, walk, act, pin down rows, answer - with confirmation where it matters.
-              The CRM here is just the demo - <strong style={{ color: "var(--color-text-primary)" }}>Pointery is the product.</strong>
-            </p>
-            <div className="mt-8 flex gap-3">
-              {demo ? (
-                <>
-                  <Link href="/demo" className="py-save rounded-full px-6 py-3 text-sm font-semibold text-white">Open the live demo</Link>
-                  <Link href="/pointery" className="rounded-full border border-border bg-surface px-6 py-3 text-sm font-semibold hover:bg-surface-muted" style={{ borderColor: "var(--color-border)" }}>See status</Link>
-                </>
-              ) : (
-                <>
-                  <Link href="/pointery" className="py-save rounded-full px-6 py-3 text-sm font-semibold text-white">Open settings</Link>
-                  <a href="#how" className="rounded-full border border-border bg-surface px-6 py-3 text-sm font-semibold hover:bg-surface-muted" style={{ borderColor: "var(--color-border)" }}>How it works ↓</a>
-                </>
-              )}
-            </div>
-            <div className="mt-6 flex max-w-2xl flex-wrap justify-center gap-2 text-xs">
-              {TRIES.map((t) => (
-                <span key={t} className="py-inset rounded-full px-3 py-1.5 font-medium">“{t}”</span>
-              ))}
-            </div>
-
-            <p className="mt-14 w-full text-left text-xs font-medium uppercase tracking-wider text-muted-foreground">01 - What it does</p>
-            <div className="mt-3 grid w-full gap-4 text-left sm:grid-cols-2 lg:grid-cols-3">
-              {DOES.map((s) => (
-                <div key={s.t} className="py-card p-5">
-                  <h2 className="font-semibold">{s.t}</h2>
-                  <p className="mt-2 text-sm leading-6" style={{ color: "var(--color-text-secondary)" }}>{s.d}</p>
-                </div>
-              ))}
-            </div>
-
-            <p id="how" className="mt-10 w-full text-left text-xs font-medium uppercase tracking-wider text-muted-foreground">02 - How it works</p>
-            <div className="mt-3 grid w-full gap-4 text-left sm:grid-cols-3">
-              {STEPS.map((s) => (
-                <div key={s.n} className="py-card p-5">
-                  <p className="font-mono text-xs" style={{ color: "var(--color-primary)" }}>{s.n}</p>
-                  <h2 className="mt-1 font-semibold">{s.t}</h2>
-                  <p className="mt-2 text-sm leading-6" style={{ color: "var(--color-text-secondary)" }}><code className="font-mono text-[13px]" style={{ color: "var(--color-text-primary)" }}>{s.d.split(" - ")[0]}</code> - {s.d.split(" - ")[1]}</p>
-                </div>
-              ))}
-            </div>
-
-            <p className="mt-10 w-full text-left text-xs font-medium uppercase tracking-wider text-muted-foreground">03 - Wire up</p>
-            <div className="py-code mt-3 w-full rounded-[14px] p-5 text-left">
-              <pre className="overflow-x-auto whitespace-pre-wrap font-mono text-[13px] leading-6">{WIRE}</pre>
-            </div>
-
-            <div className="mt-4 grid w-full gap-4 text-left sm:grid-cols-2">
-              <div className="py-card p-5">
-                <h2 className="font-semibold">Tune it in pointery.config.json</h2>
-                <p className="mt-2 text-sm leading-6" style={{ color: "var(--color-text-secondary)" }}>
-                  Shortcut, brand color + radius, closed launcher, position, suggestions, per-page routes -
-                  validated against the shipped schema with <code className="font-mono text-[13px]" style={{ color: "var(--color-text-primary)" }}>npx pointery config --validate</code>.
-                  /pointery shows live status: ask reachability, LLM setup, context counts.
-                </p>
-                {demo
-                  ? <Link href="/pointery" className="mt-3 inline-block text-sm font-medium hover:underline" style={{ color: "var(--color-primary)" }}>Open settings →</Link>
-                  : <span className="mt-3 inline-block text-sm" style={{ color: "var(--color-text-tertiary)" }}>Settings is dev-only - it 404s in production.</span>}
+      <style>{`@keyframes plus-ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--pointery-primary) 55%, transparent); } 35% { box-shadow: 0 0 0 10px transparent; } 36%, 100% { box-shadow: 0 0 0 0 transparent; } }`}</style>
+    <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
+      <div className={`${card} flex flex-col`}>
+        <p className="text-2xl font-semibold tracking-tight">Process</p>
+        <p className="mt-1 text-[15px] leading-snug text-black/55">
+          Walk them through each step, inside the app without forcing them to read the docs
+        </p>
+        <div className={shot}>
+            <div className="pointery-guide origin-center scale-[0.82]" role="dialog" aria-label="Walk me through tagging a note" style={{ position: "static", width: "240px" }}>
+              <div className="pointery-guide-title">
+                Walk me through tagging a note <span>· {step + 1}/{GUIDE_STEPS.length}</span>
               </div>
-              <div className="py-card p-5">
-                <h2 className="font-semibold">Safe by default</h2>
-                <p className="mt-2 text-sm leading-6" style={{ color: "var(--color-text-secondary)" }}>
-                  Your key stays server-side, nothing calls home. Actions are allowlisted and blocked unless listed;
-                  destructive ones carry <code className="font-mono text-[13px]" style={{ color: "var(--color-text-primary)" }}>confirm:true</code>.
-                  Admin disk writes refuse in production; demo routes 404 there too.
-                </p>
+              <p className="pointery-guide-step">{GUIDE_STEPS[step]}</p>
+              <div className="pointery-guide-row">
+                <button type="button" disabled={step === 0} onClick={() => setStep((n) => n - 1)}>
+                  Back
+                </button>
+                {step < GUIDE_STEPS.length - 1 ? (
+                  <button type="button" className="primary" onClick={() => setStep((n) => n + 1)}>
+                    Next
+                  </button>
+                ) : (
+                  <button type="button" className="primary" onClick={() => setStep(0)}>
+                    Done
+                  </button>
+                )}
               </div>
             </div>
-
-            {demo && (
-              <div className="py-card mt-4 w-full p-5 text-left">
-                <h2 className="font-semibold">The demo CRM (dev-only)</h2>
-                <p className="mt-2 text-sm leading-6" style={{ color: "var(--color-text-secondary)" }}>
-                  Dashboard, pipeline (Export CSV, mark-won via event, row pulse), contacts (invite, search), tasks + stage filter, settings stubs -
-                  19 anchors over 5 pages, 5 guides (invite / export / close / tidy / rename), 4 actions.
-                  It 404s in production unless <code className="font-mono text-[13px]" style={{ color: "var(--color-text-primary)" }}>POINTERY_DEMO=1</code>.
-                </p>
-                <Link href="/demo" className="mt-3 inline-block text-sm font-medium hover:underline" style={{ color: "var(--color-primary)" }}>Open the demo →</Link>
-              </div>
-            )}
-          </main>
-
-          <footer className="flex items-center justify-between border-t border-border py-6 text-xs text-muted-foreground" style={{ borderColor: "var(--color-border)" }}>
-            <span className="flex items-center gap-1.5">
-              <svg width="14" height="14" viewBox="0 0 32 32" fill="none" stroke="var(--color-primary)" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M 12 8 H 19 M 24 13 V 20 A 4 4 0 0 1 20 24 H 12 A 4 4 0 0 1 8 20 V 12 A 4 4 0 0 1 12 8" /></svg>
-              Pointery - self-hosted · BYOK · no data to us
-            </span>
-            <span>{demo && (<><Link href="/demo/settings" className="underline">Demo settings</Link> · </>)}<Link href="/pointery" className="underline">Settings</Link> · POINTERY_PROMPT.md ships on purchase</span>
-          </footer>
         </div>
       </div>
+      <div className={`${card} flex flex-col`}>
+        <div className="max-w-sm">
+          <p className="text-2xl font-semibold tracking-tight">Retrieve</p>
+          <p className="mt-1 text-[15px] leading-snug text-black/55">
+            Take users straight to the right screen &amp; the right element and pulse it
+          </p>
+        </div>
+        <div className={shot}>
+            <div className="flex w-full max-w-[280px] items-center gap-2 rounded-2xl bg-white/95 p-2 shadow-lg backdrop-blur">
+              <span
+                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-black/5 text-lg leading-none text-black/70"
+                style={{ animation: "plus-ping 1s ease-out infinite" }}
+              >
+                +
+              </span>
+              <textarea rows={1} placeholder="Ask anything…" className="min-w-0 flex-1 resize-none bg-transparent text-[13px] text-black/70 outline-none placeholder:text-black/35" />
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#235789] text-sm text-white">
+                ↑
+              </span>
+            </div>
+        </div>
+      </div>
+      <div className={`${card} flex flex-col`}>
+        <p className="text-2xl font-semibold tracking-tight">Act</p>
+        <p className="mt-1 text-[15px] leading-snug text-black/55">
+          Let users finish the work without finding the button, major actions are done only after user confirmation.
+        </p>
+        <div className={shot}>
+            <div className="pointery-confirm origin-center scale-[0.82]" role="alertdialog" aria-label="Run this action?" style={{ position: "static", width: "240px" }}>
+              <p>
+                <strong>Run this action?</strong>
+                <br />&ldquo;Mark deal Acme as Won on Pipeline table&rdquo; needs your confirmation.
+              </p>
+              <div className="pointery-guide-row">
+                <button type="button">Cancel</button>
+                <button type="button" className="primary">Confirm</button>
+              </div>
+            </div>
+        </div>
+      </div>
+      <div className={`${card} flex flex-col`}>
+        <p className="text-2xl font-semibold tracking-tight">Clarify</p>
+        <p className="mt-1 text-[15px] leading-snug text-black/55">
+          Give short answers to the users, right where the question was asked.
+        </p>
+        <div className={shot}>
+            <div className="pointery-toast" role="status" style={{ position: "static", transform: "none" }}>
+              Pipeline is $20k across 4 open deals.
+            </div>
+        </div>
+      </div>
+    </div>
     </>
+  );
+}
+
+export default function Home() {
+  const [scrolled, setScrolled] = useState(false);
+  const [highlightInstall, setHighlightInstall] = useState(false);
+  const [year, setYear] = useState<number | null>(null);
+
+  // Mount-once clock read, deferred off the render path so prerender never evaluates `new Date()`.
+  useEffect(() => {
+    queueMicrotask(() => setYear(new Date().getFullYear()));
+  }, []);
+
+  useEffect(() => {
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        // Hysteresis: engage past 40px, release below 16px - no flicker at the edge.
+        setScrolled((prev) => (prev ? window.scrollY > 16 : window.scrollY > 40));
+      });
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  useEffect(() => {
+    const els = [document.getElementById("questions"), document.getElementById("faq")].filter((el): el is HTMLElement => el !== null);
+    if (els.length === 0) return;
+    const visible = new Set<string>();
+    const obs = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target.id);
+          else visible.delete(entry.target.id);
+        }
+        setHighlightInstall(visible.size > 0);
+      },
+      { threshold: 0.15 }
+    );
+    for (const el of els) obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  return (
+    <div className={`${figtree.className} min-h-screen bg-[#FDFFFC] text-[#020100]`}>
+      <style>{`::selection{background:#235789;color:#fff}`}</style>
+      <nav aria-label="Primary" className={`fixed inset-x-0 top-0 z-50 flex justify-center pt-[env(safe-area-inset-top)] transition-[padding] duration-300 ease-out ${scrolled ? "px-0" : "px-4"}`}>
+        <div className={`flex w-full items-center justify-between py-2.5 backdrop-blur transition-[max-width,margin-top,padding,border-radius,background-color,border-color,box-shadow] duration-300 ease-out ${scrolled ? "mt-0 max-w-full rounded-none border-b border-x-0 border-t-0 border-border bg-white/70 px-6 shadow-none sm:px-10" : "mt-4 max-w-[440px] rounded-xl border border-border bg-white/80 px-5 shadow-sm"}`}>
+          <Link href="/" aria-label="Pointery home" className="flex items-center gap-2 rounded-md text-base font-semibold text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#235789]">
+            <svg width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M 12 8 H 19 M 24 13 V 20 A 4 4 0 0 1 20 24 H 12 A 4 4 0 0 1 8 20 V 12 A 4 4 0 0 1 12 8" /></svg>
+            Pointery
+          </Link>
+          <div className="flex items-center gap-6 text-sm font-normal text-foreground">
+            <Link href="/docs" className="rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#235789]">Docs</Link>
+            <a
+              href="#install"
+              onClick={(e) => {
+                // Explicit smooth scroll: the global `scroll-behavior` rule is not
+                // applied by the running dev CSS pipeline, so anchor jumps land hard.
+                const el = document.getElementById("install");
+                if (!el) return;
+                e.preventDefault();
+                el.scrollIntoView({
+                  behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+                });
+                window.history.replaceState(null, "", "#install");
+              }}
+              className={`rounded-lg px-4 py-1.5 font-normal transition-colors duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#235789] ${highlightInstall ? "bg-[#235789] text-white" : "bg-transparent text-foreground"}`}
+            >
+              Install
+            </a>
+          </div>
+        </div>
+      </nav>
+      {/* Hero */}
+      <div id="get-started" className="scroll-mt-20 px-6 pb-16 pt-[120px] text-center">
+        <h1
+          className={`${figtree.className} mx-auto max-w-3xl text-5xl font-medium leading-[1.02] tracking-tight text-foreground`}
+        >
+          Let your users search &amp;
+          <br />take actions inside your app
+        </h1>
+        <p className="mx-auto mt-4 max-w-xl text-lg leading-snug text-muted-foreground">
+          One palette for your whole app with answers, walkthroughs, and
+          actions, right where your users are.
+        </p>
+        <p className="mx-auto mt-6 flex max-w-3xl flex-wrap items-center justify-center gap-3">
+          <CopyButton
+            value="Run npx pointery in ths app and initialize with the prompt in POINTERY_PROMPT.md."
+            label="Copy prompt to get started"
+            className="h-auto! rounded-lg! border-0! bg-[#235789]! px-4! py-2! text-sm! font-medium! text-white! shadow-none! hover:bg-[#1b456e]!"
+          />
+        </p>
+        <p className="mx-auto mt-3 text-[13px] text-black/45">Free to use · Bring your own key · No data leaves your app</p>
+      </div>
+      {/* Questions bento */}
+      <div id="questions" className="scroll-mt-20 px-6 pb-24">
+        <h2 className={`${figtree.className} mx-auto max-w-3xl text-center text-4xl font-medium leading-tight tracking-tight text-foreground`}>
+          For all types of questions they ask
+        </h2>
+        <div className="mx-auto mt-10 w-full max-w-5xl">
+          <Bento />
+        </div>
+      </div>
+      {/* FAQ */}
+      <div id="faq" className="scroll-mt-20 px-6 pb-24">
+        <h2 className={`${figtree.className} mx-auto max-w-3xl text-center text-4xl font-medium leading-tight tracking-tight text-foreground`}>
+          Answers to your questions
+        </h2>
+        <div className="mx-auto mt-10 w-full max-w-3xl">
+          <Faq />
+        </div>
+      </div>
+      {/* Final CTA */}
+      <div className="px-6 py-16 pb-24 scroll-mt-20" id="install">
+        <div className="relative mx-auto w-full max-w-5xl overflow-hidden rounded-3xl bg-[#020100] shadow-[0_32px_80px_-32px_rgb(11_5_0/0.35)]">
+          <div className="relative px-8 py-14 text-center md:py-20">
+            <h2 className={`${figtree.className} mx-auto max-w-2xl text-4xl font-medium leading-tight tracking-tight text-white`}>
+              Stop answering the same questions twice
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-lg leading-snug text-white/75">
+              Drop in the palette, map your app, bring your key. Your users get answers where they ask.
+            </p>
+            <p className="mx-auto mt-8 flex max-w-3xl flex-wrap items-center justify-center gap-3">
+              <CopyButton
+                value="Run npx pointery in ths app and initialize with the prompt in POINTERY_PROMPT.md."
+                label="Copy prompt to get started"
+                className="h-auto! rounded-lg! border-0! bg-white! px-4! py-2! text-sm! font-medium! text-[#235789]! shadow-none! hover:bg-neutral-100!"
+              />
+            </p>
+            <p className="mx-auto mt-3 text-[13px] text-white/55">Free to use · Bring your own key · No data leaves your app</p>
+          </div>
+        </div>
+      </div>
+      <footer className="border-t border-black/8 px-6 py-6">
+        <div className="mx-auto flex w-full max-w-5xl items-center justify-between text-sm text-black/50">
+          <span>© {year ?? ""} Pointery · MIT</span>
+          <span className="flex items-center gap-4">
+            <Link href="/docs" className="hover:text-black">Docs</Link>
+            <a href="https://github.com/farhantawfeeq56/pointery" className="hover:text-black">GitHub</a>
+            <a href="https://www.npmjs.com/package/pointery" className="hover:text-black">npm</a>
+          </span>
+        </div>
+      </footer>
+    </div>
   );
 }

@@ -14,6 +14,10 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Kit build output (rebuild with `npm run kit:build`): generated JS, never lint it.
     "packages/pointery/dist/**",
+    // vinext build output (rebuild with `npm run build:vinext`): generated bundles, never lint them.
+    ".cloudflare/**",
+    ".vinext/**",
+    "dist/**",
   ]),
 ]);
 

@@ -3,14 +3,15 @@
 :root {
   /* Brand — Pointery harness (our brand, not buyer kit theme) */
   --color-primary: #235789;
-  --color-primary-hover: #1E4A74;
+  --color-primary-hover: #1B456E;
   --color-secondary: #ED1C24;
   --color-accent: #F1D302;
 
   /* Backgrounds */
   --color-background: #FDFFFC;
-  --color-surface: #FDFFFC;
+  --color-surface: #FFFFFF;
   --color-surface-muted: #F2F2EF;
+  --color-surface-secondary: #ECF2F3;
 
   /* Text */
   --color-foreground: #020100;
@@ -22,12 +23,39 @@
   /* States */
   --color-destructive: #ED1C24;
   --color-success: #235789;
+
+  /* Selection — Clay-style tag palette (8), all deep like brand #235789 */
+  --color-sel-blue: #235789;
+  --color-sel-blue-bg: #E1EBF3;
+  --color-sel-blue-text: #1E4A74;
+  --color-sel-teal: #0E5A64;
+  --color-sel-teal-bg: #D9EFF2;
+  --color-sel-teal-text: #0C4A53;
+  --color-sel-green: #175E3A;
+  --color-sel-green-bg: #DDF0E2;
+  --color-sel-green-text: #124E30;
+  --color-sel-yellow: #7A6200;
+  --color-sel-yellow-bg: #FEF3B8;
+  --color-sel-yellow-text: #5C4A00;
+  --color-sel-orange: #9A4E08;
+  --color-sel-orange-bg: #FDEAD3;
+  --color-sel-orange-text: #7A3D06;
+  --color-sel-red: #A91D22;
+  --color-sel-red-bg: #FDE3E4;
+  --color-sel-red-text: #861519;
+  --color-sel-purple: #4F37A8;
+  --color-sel-purple-bg: #E8E4FA;
+  --color-sel-purple-text: #3E2A85;
+  --color-sel-slate: #3F3F3D;
+  --color-sel-slate-bg: #E9E9E6;
+  --color-sel-slate-text: #2F2F2D;
 }
 
 @theme inline {
   --color-background: var(--color-background);
   --color-surface: var(--color-surface);
   --color-surface-muted: var(--color-surface-muted);
+  --color-surface-secondary: var(--color-surface-secondary);
   --color-foreground: var(--color-foreground);
   --color-muted-foreground: var(--color-muted-foreground);
   --color-primary: var(--color-primary);
@@ -38,7 +66,7 @@
   --color-destructive: var(--color-destructive);
   --color-success: var(--color-success);
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 body {
@@ -47,14 +75,21 @@ body {
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 /* Demo CRM only. The tokens are pinned on the wrapper because /pointery and the
    landing page set :root overrides that stay in the DOM while hidden. */
 .demo-crm {
   --color-primary: #235789;
-  --color-primary-hover: #1E4A74;
+  --color-primary-hover: #1B456E;
   --color-secondary: #ED1C24;
-  --color-surface: #FDFFFC;
+  --color-surface: #FFFFFF;
   --color-surface-muted: #F2F2EF;
+  --color-surface-secondary: #ECF2F3;
   --color-foreground: #020100;
   --color-muted-foreground: #666663;
   --color-border: #E5E5E2;

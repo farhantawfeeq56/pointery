@@ -19,12 +19,19 @@
     "clear-completed-tasks"
   ],
   "labels": {
-    "placeholder": "Ask \"where is export?\" or \"how do I invite?\"",
+    "placeholder": "Ask anything",
     "empty": "No match - try “export”, “invite”, or “pipeline”.",
     "confirmTitle": "Run this action?"
   },
   "endpoint": "/api/ask",
   "routes": {
+    "/docs": {
+      "suggestions": [
+        "How do I install Pointery?",
+        "Where do I mount the palette?",
+        "How do actions work?"
+      ]
+    },
     "/demo": {
       "suggestions": [
         "Where are my tasks?",
