@@ -166,9 +166,9 @@ export default function Home() {
           </span>
           <div className="flex items-center gap-6 text-sm font-normal text-foreground">
             <Link href="/docs">Docs</Link>
-            <Link href="#" className="rounded-lg bg-[#235789] px-4 py-1.5 font-medium text-white">
+            <a href="#install" className="rounded-lg bg-[#235789] px-4 py-1.5 font-medium text-white">
               Install
-            </Link>
+            </a>
           </div>
         </div>
       </nav>
@@ -217,7 +217,7 @@ export default function Home() {
         </div>
       </div>
       {/* Final CTA */}
-      <div className="px-6 py-16 pb-24">
+      <div className="px-6 py-16 pb-24 scroll-mt-20" id="install">
         <div className="relative mx-auto w-full max-w-5xl overflow-hidden rounded-3xl bg-[#020100] shadow-[0_32px_80px_-32px_rgb(11_5_0/0.35)]">
           <div className="relative px-8 py-14 text-center md:py-20">
             <h2 className={`${figtree.className} mx-auto max-w-2xl text-4xl font-medium leading-tight tracking-tight text-white`}>
