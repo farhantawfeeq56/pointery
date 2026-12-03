@@ -1,4 +1,4 @@
-# POINTERY_PROMPT.md - the map-maker (ships with `npx pointery init`, per stack)
+# POINTERY_PROMPT.md - the map-maker (ships with `npx pointery init`, Next.js)
 
 Paste this into your coding agent (Cursor / Claude / Copilot). It scans your
 app and fills `pointery.context.json` - the ship-time index of stable UI anchors
@@ -78,19 +78,4 @@ keyless mode). Re-run whenever your UI changes.
 > (required - no keyless mode; never strip tuning to match a shorter snippet), and confirm `npx pointery init --check` is clean, done.
 
 **Rules for the agent:** no fake selectors, `confirm:true` on destructive,
-re-run on UI change. This file is versioned per stack (Next / Vue / HTML) -
-update it without re-publishing npm.
-
-## AGENTS.md - the sync rule (`npx pointery init` appends this)
-
-One block, delimited by `<!-- pointery:start -->` / `<!-- pointery:end -->`,
-so every future agent run keeps the map fresh without being asked:
-
-> `pointery.context.json` is the LLM context for in-app ask-anything.
-> Whenever you add, move, rename, or remove a user-facing control, value, or
-> route: update its `data-pointery` id in code AND its entry in
-> `pointery.context.json`, then run `npx pointery init --check`.
-
-`init` creates `AGENTS.md` if missing, appends the block if absent, skips if
-present, and refreshes it only with `--force`. Your existing file is never
-clobbered.
+re-run on UI change.

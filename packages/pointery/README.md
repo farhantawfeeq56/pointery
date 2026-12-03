@@ -12,18 +12,18 @@ npm i pointery
 npx pointery init
 ```
 
-`init` drops four things: `pointery.context.json` (starter map - the LLM
-context your `/api/ask` forwards as `{ query, context }`), `pointery.config.json`
-(theme/shortcut), `POINTERY_PROMPT.md` (the map-maker prompt to paste into your
-coding agent), and a sync block in `AGENTS.md` (keeps the map fresh on every
-later UI change). It never overwrites without `--force` - except `AGENTS.md`,
-where it appends/refreshes only its own delimited block. `npx pointery init --check`
-validates that every guide step points at a real target.
+`init` writes four things: `pointery.context.json` (starter map of your UI),
+`pointery.config.json` (shortcut, theme, labels), `POINTERY_PROMPT.md` (the
+map-maker prompt to paste into your coding agent), and a sync block in
+`AGENTS.md` (keeps the map fresh on later UI changes). It never overwrites
+without `--force`, except `AGENTS.md`, where it only appends or refreshes its
+own delimited block. `npx pointery init --check` reports where the map and the
+code have drifted apart.
 
-## Wire up (10 lines)
+## Wire up
 
 ```tsx
-// layout.tsx - mount once, next to {children}
+// app/layout.tsx - mount once, next to {children}
 import { Pointery } from "pointery";
 import "pointery/styles.css";
 
@@ -35,43 +35,77 @@ import "pointery/styles.css";
 import { createAskHandler, type PointeryContext } from "pointery";
 import context from "@/pointery.context.json";
 
-export const POST = createAskHandler(context as PointeryContext);
+export const POST = createAskHandler(context as PointeryContext, {
+  llm: {
+    url: process.env.POINTERY_LLM_URL ?? "",
+    key: process.env.POINTERY_LLM_KEY ?? "",
+    model: process.env.POINTERY_LLM_MODEL ?? "",
+  },
+});
 ```
+
+```bash
+# .env.local
+POINTERY_LLM_URL=https://api.openai.com/v1/chat/completions
+POINTERY_LLM_KEY=sk-...
+POINTERY_LLM_MODEL=gpt-4o-mini
+```
+
+The LLM is required. Without a URL, key and model every question returns a 503
+with `LLM_NOT_CONFIGURED`. The model defaults to `gpt-4o-mini` on
+api.openai.com and must be set for other providers.
+
+### Use your config file, or run your own actions
+
+`<Pointery/>` doesn't read `pointery.config.json` by itself, and functions such
+as `onAction` can't be passed from a server component. Put both in a client
+wrapper and mount that in your layout instead:
 
 ```tsx
-// optional: real side-effects for actions
-<Pointery onAction={async (name) => { /* your logic */ }} />;
+// components/pointery-wrapper.tsx
+"use client";
+
+import { Pointery, type PointeryProps } from "pointery";
+import config from "@/pointery.config.json";
+
+export default function PointeryWrapper() {
+  return (
+    <Pointery
+      {...(config as PointeryProps)}
+      onAction={async (name) => {
+        // your logic
+      }}
+    />
+  );
+}
 ```
 
-Without `onAction`, actions just log to localStorage, fire a
-`pointery:action` window event, and toast. Your data never leaves
-your app.
+`hiddenRoutes` in the config is for the wrapper to apply: return `null` on
+those paths. Without `onAction`, an action fires a `pointery:action` window
+event, is logged to localStorage, and shows a toast.
 
 ## The 3 parts
 
 1. **UI (this package):** `<Pointery/>` palette, toast, pulse on
    `data-pointery="..."` elements, guide walk, allowlisted actions.
-2. **Map (`pointery.context.json`, yours):** `{ entries, flows,
-   actions, pins? }` - a ship-time index of stable UI anchors (never
-   per-record ids, never live values). Built by your coding agent running our
-   prompt (`POINTERY_PROMPT.md`), not by us. Optional `pins[]` are
-   curated exact-phrase fast-paths checked before generic scoring.
-3. **Brain (your key, only when needed):** pass `llm: { url, key, model }` to
-   `createAskHandler` - local keywords answer `where/how/do` first (fast,
-   free); only on a local miss it forwards candidates - the
-   top-ranked slice of the map, never the whole file - as system context in one
-   LLM call to your own endpoint. OpenAI-compatible is the default wire
-   (OpenAI, OpenRouter, Ollama, …); native Anthropic/Gemini URLs are
-   auto-detected from the host. `model` passes through verbatim - copy the
-   exact id from your provider dashboard. Otherwise the bundled keyword resolver answers
-   locally. No calls to us, no data to us.
+2. **Map (`pointery.context.json`, yours):** `{ entries, flows, actions,
+   pins? }`, an index of stable UI anchors (never per-record ids, never live
+   values). Built by your coding agent running our prompt
+   (`POINTERY_PROMPT.md`), not by us. Optional `pins[]` are curated phrases
+   checked before keyword scoring.
+3. **Brain (your key):** `createAskHandler` matches keywords first, so clear
+   `where/how/do` questions cost nothing. The rest go to your LLM: the
+   best-matching entries with their purpose, other entries by name only.
+   OpenAI-compatible is the default (OpenAI, OpenRouter, Ollama, ...);
+   Anthropic and Gemini URLs are detected from the host. No calls to us, no
+   data to us.
 
 ## Props
 
 | Prop | Default | What |
 | ---- | ------- | ---- |
-| `trigger` | `"shift+a"` | Shortcut the user configures (the only toggle) |
-| `theme` | `{ primary: "#6d28d9", radius: 14 }` | Applied as `--pointery-*` CSS vars (`fontFamily` sets `--pointery-font`, defaults to bundled Figtree) |
+| `trigger` | `"shift+a"` | Shortcut that opens the palette, e.g. `"cmd+k"` |
+| `theme` | `{ primary: "#00A878", radius: 14 }` | Applied as `--pointery-*` CSS vars (`fontFamily` sets `--pointery-font`, defaults to bundled Figtree) |
 | `position` | `"top"` | `"top"` / `"center"` / `"bottom"` |
 | `suggestions` | built-in 5 | Buttons shown before typing |
 | `allowActions` | `[]` (blocked) | Actions the UI will run - anything else routes to spot/go/guide |
@@ -79,7 +113,8 @@ your app.
 | `endpoint` | `"/api/ask"` | Where queries are POSTed |
 | `onAction` | log + toast | `(name) => void \| Promise<void>` |
 
-White-label further with `--pointery-*` CSS vars.
+`node_modules/pointery/schema.json` lists every config key. White-label further with
+`--pointery-*` CSS vars.
 
 ## Validate your map
 

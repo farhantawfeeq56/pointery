@@ -15,13 +15,14 @@
     "dev:vinext": "vite dev --port 3001",
     "build:vinext": "vite build",
     "start:vinext": "vite preview",
-    "deploy:vinext": "vinext-cloudflare deploy"
+    "deploy:vinext": "vinext-cloudflare deploy",
+    "test": "npm run kit:build && node --test test/*.test.mjs"
   },
   "dependencies": {
     "@vinext/cloudflare": "^1.5.0",
     "motion": "^14.14.0",
     "next": "16.4.6",
-    "pointery": "0.4.0",
+    "pointery": "0.4.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-server-dom-webpack": "^19.3.1"
