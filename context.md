@@ -1163,3 +1163,9 @@ Vartest removed, V5 locked in (page feedback).
 
 - `app/cta-variants.tsx` - deleted; `app/page.tsx` inlines the V5 photo-backed card as the permanent final CTA (crimson-tree backdrop, white copy + white button).
 - Verified: tsc + eslint clean. Not run: build, browser.
+
+## Pass 161 (brand-assets, 2026-12-03)
+Navbar vartest2 (page feedback, temporary test chrome).
+
+- `app/page.tsx` - 2 nav variants behind keys 1-2 + floating bottom-right segmented toolbar (keys ignored while typing): 1 current scroll-morph (pill → full-width bar), 2 pill retained on scroll (`visualScrolled = variant===1 && scrolled`).
+- Verified: eslint clean. Not run: build, browser.
