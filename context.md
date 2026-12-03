@@ -1182,3 +1182,9 @@ Navbar bleed real fix + prerender `new Date()` fix (page feedback).
 
 - `app/page.tsx` - scrolled bar `bg-white/90` → solid `bg-white`. `elementFromPoint` proved the nav (z-50) was already on top everywhere - the "mocks coming out of the navbar" was scrolling content ghosting through the translucent bar, not z-index over-paint. Verified via agent-browser screenshots at 1239x608: bar is clean, cards clip at its edge.
 - Same file - footer `new Date().getFullYear()` moved into a `queueMicrotask`-deferred effect (`year` state, renders empty pre-mount). Fixes the blocking-prerender error on `/`; unrelated to the navbar bleed. `npm run build` green (`○ /` static), `npm run lint` clean (direct setState-in-effect needed the callback form).
+
+## Pass 164 (brand-assets, 2026-12-03)
+Navbar baseline-ui cleanup (no redesign, pill → bar behavior kept).
+
+- `app/page.tsx` - nav: dropped `transition-all duration-500` + custom cubic-bezier (was animating layout props max-w/mt/px). Layout now snaps, only paint props transition (`background-color,border-color,box-shadow`, 200ms ease-out). `backdrop-blur` kept static off the transition. Added `pt-[env(safe-area-inset-top)]`, `aria-label="Primary"`, logo `<span>` → home `Link`, focus-visible rings on all three links. Install highlight fade 300ms → 200ms.
+- Verified: eslint clean. Not run: build, browser.
