@@ -73,7 +73,7 @@ function Faq() {
             >
               <span className="text-[17px] font-semibold tracking-tight">{item.q}</span>
               <span
-                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${isOpen ? "rotate-45 border-black bg-black text-white" : "border-black/10 bg-black/[0.03] text-black/60"}`}
+                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${isOpen ? "rotate-45 border-black/10 bg-[#F7F7F7] text-black" : "border-black/10 bg-black/[0.03] text-black/60"}`}
                 aria-hidden
               >
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M7 1v12M1 7h12" /></svg>
