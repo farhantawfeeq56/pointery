@@ -169,8 +169,15 @@ export default function DocsPage() {
             <div className={`${card} mt-4 p-5!`}>
               <p className="text-sm font-semibold">Agent shortcut</p>
               <p className="mt-1 text-[13px] leading-snug text-black/55">
-                Paste <span className="font-mono">POINTERY_PROMPT.md</span> into your coding agent — it maps your UI for you (step 3).
+                Copy this prompt into your coding agent — it maps your UI for you (step 3).
               </p>
+              <div className="mt-3">
+                <CopyButton
+                  value="Run npx pointery in ths app and initialize with the prompt in POINTERY_PROMPT.md."
+                  label="Copy agent prompt"
+                  className="h-auto! rounded-lg! border-0! bg-[#235789]! px-3! py-1.5! text-[13px]! font-medium! text-white! shadow-none! hover:bg-[#1b456e]!"
+                />
+              </div>
             </div>
           </div>
         </aside>
