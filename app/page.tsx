@@ -245,8 +245,8 @@ export default function Home() {
   return (
     <div className={`${figtree.className} min-h-screen bg-[#FDFFFC] text-[#020100]`}>
       <style>{`::selection{background:#235789;color:#fff}`}</style>
-      <nav aria-label="Primary" className={`fixed inset-x-0 top-0 z-50 flex justify-center pt-[env(safe-area-inset-top)] ${scrolled ? "px-0" : "px-4"}`}>
-        <div className={`flex w-full items-center justify-between py-2.5 backdrop-blur transition-[background-color,border-color,box-shadow] duration-200 ease-out ${scrolled ? "mt-0 max-w-full rounded-none border-b border-x-0 border-t-0 border-border bg-white/70 px-6 shadow-none sm:px-10" : "mt-4 max-w-[440px] rounded-xl border border-border bg-white/80 px-5 shadow-sm"}`}>
+      <nav aria-label="Primary" className={`fixed inset-x-0 top-0 z-50 flex justify-center pt-[env(safe-area-inset-top)] transition-[padding] duration-300 ease-out ${scrolled ? "px-0" : "px-4"}`}>
+        <div className={`flex w-full items-center justify-between py-2.5 backdrop-blur transition-[max-width,margin-top,padding,border-radius,background-color,border-color,box-shadow] duration-300 ease-out ${scrolled ? "mt-0 max-w-full rounded-none border-b border-x-0 border-t-0 border-border bg-white/70 px-6 shadow-none sm:px-10" : "mt-4 max-w-[440px] rounded-xl border border-border bg-white/80 px-5 shadow-sm"}`}>
           <Link href="/" aria-label="Pointery home" className="flex items-center gap-2 rounded-md text-base font-semibold text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#235789]">
             <svg width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M 12 8 H 19 M 24 13 V 20 A 4 4 0 0 1 20 24 H 12 A 4 4 0 0 1 8 20 V 12 A 4 4 0 0 1 12 8" /></svg>
             Pointery

@@ -1188,3 +1188,9 @@ Navbar baseline-ui cleanup (no redesign, pill → bar behavior kept).
 
 - `app/page.tsx` - nav: dropped `transition-all duration-500` + custom cubic-bezier (was animating layout props max-w/mt/px). Layout now snaps, only paint props transition (`background-color,border-color,box-shadow`, 200ms ease-out). `backdrop-blur` kept static off the transition. Added `pt-[env(safe-area-inset-top)]`, `aria-label="Primary"`, logo `<span>` → home `Link`, focus-visible rings on all three links. Install highlight fade 300ms → 200ms.
 - Verified: eslint clean. Not run: build, browser.
+
+## Pass 165 (brand-assets, 2026-12-03)
+Navbar morph restored per feedback (tuned, not removed).
+
+- `app/page.tsx` - pill → bar glide is back: scoped transitions instead of `transition-all` (outer: `padding`; inner: `max-width,margin-top,padding,border-radius,background-color,border-color,box-shadow`), 500ms custom bezier → 300ms `ease-out`. `backdrop-blur` stays static off the transition. Safe-area + a11y fixes from pass 164 kept.
+- Verified: eslint clean. Not run: build, browser.
