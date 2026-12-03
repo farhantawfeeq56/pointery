@@ -23,6 +23,69 @@ const GUIDE_STEPS = [
   "Click Tag and type \u2018travel\u2019.",
 ];
 
+const FAQS = [
+  {
+    q: "What is Pointery?",
+    a: "A drop-in palette for your SaaS. Your users press a shortcut, ask anything, and Pointery highlights the right element, navigates to the right page, walks them through steps, answers, or runs an action.",
+  },
+  {
+    q: "How does it know where things are?",
+    a: "You keep a small pointery.context.json map of stable data-pointery ids, pages, flows, and allowlisted actions. Your coding agent generates it from POINTERY_PROMPT.md, and /api/ask sends only the top-ranked slice as context to the model.",
+  },
+  {
+    q: "Do I need my own LLM key?",
+    a: "Yes, bring your own key. The LLM call stays server-side in your /api/ask route using an OpenAI-compatible endpoint. Without a URL, the bundled keyword resolver answers so the demo still works.",
+  },
+  {
+    q: "Does any data go to Pointery?",
+    a: "No. There is no telemetry, no hosted dashboard, no Pointery-run backend. Queries go from your UI to your route to your model provider. Nothing comes to us.",
+  },
+  {
+    q: "Are actions safe?",
+    a: "The resolver output is untrusted text, so Pointery only executes actions declared in your context file. Mark anything destructive with confirm: true and the user must confirm before it runs.",
+  },
+  {
+    q: "How much setup is it?",
+    a: "Around 10 lines: install pointery, mount <Pointery/> once in your layout, run npx pointery init for the starter map and route, then add data-pointery ids to the controls you want reachable.",
+  },
+];
+
+function Faq() {
+  const [open, setOpen] = useState<number | null>(0);
+  return (
+    <div className="overflow-hidden rounded-3xl border border-black/8 bg-white shadow-[0_1px_2px_rgb(0_0_0/0.05)]">
+      {FAQS.map((item, i) => {
+        const isOpen = open === i;
+        return (
+          <div key={item.q} className={i > 0 ? "border-t border-black/8" : undefined}>
+            <button
+              type="button"
+              onClick={() => setOpen(isOpen ? null : i)}
+              aria-expanded={isOpen}
+              className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left transition-colors hover:bg-black/[0.02] sm:px-8"
+            >
+              <span className="text-[17px] font-semibold tracking-tight">{item.q}</span>
+              <span
+                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${isOpen ? "rotate-45 border-[#235789] bg-[#235789] text-white" : "border-black/10 bg-black/[0.03] text-black/60"}`}
+                aria-hidden
+              >
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M7 1v12M1 7h12" /></svg>
+              </span>
+            </button>
+            <div
+              className={`grid transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
+            >
+              <div className="overflow-hidden">
+                <p className="px-6 pb-6 text-[15px] leading-relaxed text-black/55 sm:px-8">{item.a}</p>
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 function Bento() {
   const card = "isolate rounded-3xl border border-black/8 bg-white p-7 shadow-[0_1px_2px_rgb(0_0_0/0.05)]";
   const shot = "relative mt-5 h-72 w-full overflow-hidden rounded-2xl";
@@ -226,6 +289,15 @@ export default function Home() {
         </h2>
         <div className="mx-auto mt-10 w-full max-w-5xl">
           <Bento />
+        </div>
+      </div>
+      {/* FAQ */}
+      <div className="scroll-mt-20 px-6 pb-24">
+        <h2 className={`${figtree.className} mx-auto max-w-3xl text-center text-4xl font-medium leading-tight tracking-tight text-foreground`}>
+          Answers to your questions
+        </h2>
+        <div className="mx-auto mt-10 w-full max-w-3xl">
+          <Faq />
         </div>
       </div>
       {/* Final CTA */}
