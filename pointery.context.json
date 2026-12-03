@@ -129,6 +129,48 @@
       ]
     },
     {
+      "id": "docs-install",
+      "page": "/docs",
+      "label": "Install",
+      "for": "npm install and init starter files",
+      "type": "section"
+    },
+    {
+      "id": "docs-wire",
+      "page": "/docs",
+      "label": "Mount and ask route",
+      "for": "Layout palette plus api ask and key",
+      "type": "section"
+    },
+    {
+      "id": "docs-map",
+      "page": "/docs",
+      "label": "Map",
+      "for": "pointery.context.json entries flows actions",
+      "type": "section"
+    },
+    {
+      "id": "docs-actions",
+      "page": "/docs",
+      "label": "Actions",
+      "for": "Allowlisted actions with confirmation",
+      "type": "section"
+    },
+    {
+      "id": "docs-config",
+      "page": "/docs",
+      "label": "Configure",
+      "for": "Theme trigger position suggestions per page",
+      "type": "section"
+    },
+    {
+      "id": "docs-verify",
+      "page": "/docs",
+      "label": "Verify and fix",
+      "for": "Checks and error codes",
+      "type": "section"
+    },
+    {
       "id": "pointery-settings-status",
       "page": "/pointery",
       "label": "Status",

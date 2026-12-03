@@ -25,6 +25,13 @@
   },
   "endpoint": "/api/ask",
   "routes": {
+    "/docs": {
+      "suggestions": [
+        "How do I install Pointery?",
+        "Where do I mount the palette?",
+        "How do actions work?"
+      ]
+    },
     "/demo": {
       "suggestions": [
         "Where are my tasks?",

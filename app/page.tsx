@@ -165,7 +165,7 @@ export default function Home() {
             Pointery
           </span>
           <div className="flex items-center gap-6 text-sm font-normal text-foreground">
-            <Link href="#">Docs</Link>
+            <Link href="/docs">Docs</Link>
             <Link href="#" className="rounded-lg bg-[#235789] px-4 py-1.5 font-medium text-white">
               Install
             </Link>
