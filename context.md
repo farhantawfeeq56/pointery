@@ -1176,3 +1176,9 @@ Navbar vartest locked to V1 + mock bleed fix (page feedback).
 - `app/page.tsx` - removed vartest2 chrome (variant state, keys 1-2, floating toolbar); scroll-morph stays the behavior.
 - Nav `z-20` → `z-50`: hero collage mocks (`BrandFullMini` draggables at z-20/z-30) painted over the fixed nav when the hero scrolled underneath; bento mocks are static/z-auto so the raised nav now wins unconditionally.
 - Verified: eslint clean. Not run: build, browser.
+
+## Pass 163 (brand-assets, 2026-12-03)
+Navbar bleed real fix + prerender `new Date()` fix (page feedback).
+
+- `app/page.tsx` - scrolled bar `bg-white/90` → solid `bg-white`. `elementFromPoint` proved the nav (z-50) was already on top everywhere - the "mocks coming out of the navbar" was scrolling content ghosting through the translucent bar, not z-index over-paint. Verified via agent-browser screenshots at 1239x608: bar is clean, cards clip at its edge.
+- Same file - footer `new Date().getFullYear()` moved into a `queueMicrotask`-deferred effect (`year` state, renders empty pre-mount). Fixes the blocking-prerender error on `/`; unrelated to the navbar bleed. `npm run build` green (`○ /` static), `npm run lint` clean (direct setState-in-effect needed the callback form).
