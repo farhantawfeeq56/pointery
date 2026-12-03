@@ -1201,3 +1201,9 @@ Landing links + copy cursor.
 - `app/page.tsx` - nav Install `#get-started` → `#install` (final CTA; smooth scroll already global in `globals.css` with reduced-motion guard). Footer Docs GitHub URL → internal `/docs` via `Link` (nav Docs already pointed there).
 - `components/interior/copy-button.tsx` - base class gains `cursor-pointer` (both "Copy prompt to get started" buttons inherit it).
 - Verified: eslint clean. Not run: build, browser.
+
+## Pass 167 (brand-assets, 2026-12-03)
+Install smooth scroll that actually works.
+
+- `app/page.tsx` - Install keeps `href="#install"` but now scrolls via `scrollIntoView({behavior:"smooth"})` (reduced-motion guarded, hash synced via `replaceState`). The `globals.css` `scroll-behavior: smooth` rule (from 783c567) never reaches the browser: computed style is `auto` and the served CSS chunk has zero `scroll-behavior` declarations even after hard reload - the :3000 dev pipeline is serving stale CSS while HTML is fresh. The explicit handler bypasses that.
+- Verified: agent-browser click → scrollY samples `0,9,254,2231,2556,2596,2612,2615` (animated glide, not a jump), hash `#install`. eslint clean. Not run: build.

@@ -255,6 +255,17 @@ export default function Home() {
             <Link href="/docs" className="rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#235789]">Docs</Link>
             <a
               href="#install"
+              onClick={(e) => {
+                // Explicit smooth scroll: the global `scroll-behavior` rule is not
+                // applied by the running dev CSS pipeline, so anchor jumps land hard.
+                const el = document.getElementById("install");
+                if (!el) return;
+                e.preventDefault();
+                el.scrollIntoView({
+                  behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+                });
+                window.history.replaceState(null, "", "#install");
+              }}
               className={`rounded-lg px-4 py-1.5 font-normal transition-colors duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#235789] ${highlightInstall ? "bg-[#235789] text-white" : "bg-transparent text-foreground"}`}
             >
               Install
