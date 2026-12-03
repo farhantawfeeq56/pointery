@@ -3,7 +3,7 @@ const GROUPS: { title: string; note?: string; colors: { name: string; hex: strin
     title: "Brand",
     colors: [
       { name: "Primary", hex: "#235789", token: "--color-primary" },
-      { name: "Primary hover", hex: "#1E4A74", token: "--color-primary-hover" },
+      { name: "Primary hover", hex: "#1B456E", token: "--color-primary-hover" },
       { name: "Secondary", hex: "#ED1C24", token: "--color-secondary" },
       { name: "Accent", hex: "#F1D302", token: "--color-accent" },
     ],
@@ -12,7 +12,7 @@ const GROUPS: { title: string; note?: string; colors: { name: string; hex: strin
     title: "Backgrounds",
     colors: [
       { name: "Background", hex: "#FDFFFC", token: "--color-background" },
-      { name: "Surface", hex: "#FDFFFC", token: "--color-surface" },
+      { name: "Surface", hex: "#FFFFFF", token: "--color-surface" },
       { name: "Surface muted", hex: "#F2F2EF", token: "--color-surface-muted" },
       { name: "Surface secondary", hex: "#ECF2F3", token: "--color-surface-secondary" },
     ],

@@ -3,13 +3,13 @@
 :root {
   /* Brand — Pointery harness (our brand, not buyer kit theme) */
   --color-primary: #235789;
-  --color-primary-hover: #1E4A74;
+  --color-primary-hover: #1B456E;
   --color-secondary: #ED1C24;
   --color-accent: #F1D302;
 
   /* Backgrounds */
   --color-background: #FDFFFC;
-  --color-surface: #FDFFFC;
+  --color-surface: #FFFFFF;
   --color-surface-muted: #F2F2EF;
   --color-surface-secondary: #ECF2F3;
 
@@ -79,9 +79,9 @@ body {
    landing page set :root overrides that stay in the DOM while hidden. */
 .demo-crm {
   --color-primary: #235789;
-  --color-primary-hover: #1E4A74;
+  --color-primary-hover: #1B456E;
   --color-secondary: #ED1C24;
-  --color-surface: #FDFFFC;
+  --color-surface: #FFFFFF;
   --color-surface-muted: #F2F2EF;
   --color-surface-secondary: #ECF2F3;
   --color-foreground: #020100;
