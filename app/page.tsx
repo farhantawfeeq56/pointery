@@ -129,6 +129,7 @@ function Bento() {
 
 export default function Home() {
   const [scrolled, setScrolled] = useState(false);
+  const [highlightInstall, setHighlightInstall] = useState(false);
   const [year, setYear] = useState<number | null>(null);
 
   // Mount-once clock read, deferred off the render path so prerender never evaluates `new Date()`.
@@ -153,7 +154,15 @@ export default function Home() {
     };
   }, []);
 
-
+  useEffect(() => {
+    const el = document.getElementById("questions");
+    if (!el) return;
+    const obs = new IntersectionObserver(([entry]) => setHighlightInstall(entry.isIntersecting), {
+      threshold: 0.15,
+    });
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
 
   return (
     <div className={`${figtree.className} min-h-screen bg-[#FDFFFC] text-[#020100]`}>
@@ -166,14 +175,17 @@ export default function Home() {
           </span>
           <div className="flex items-center gap-6 text-sm font-normal text-foreground">
             <Link href="/docs">Docs</Link>
-            <a href="#install" className="rounded-lg bg-[#235789] px-4 py-1.5 font-medium text-white">
+            <a
+              href="#get-started"
+              className={`rounded-lg px-4 py-1.5 font-normal transition-colors duration-300 ease-out ${highlightInstall ? "bg-[#235789] text-white" : "bg-transparent text-foreground"}`}
+            >
               Install
             </a>
           </div>
         </div>
       </nav>
       {/* Hero: headline on top, live brand 1-7 collage as the visual in the backdrop panel */}
-      <div className="px-6 pb-16 pt-[120px] text-center">
+      <div id="get-started" className="scroll-mt-20 px-6 pb-16 pt-[120px] text-center">
         <h1
           className={`${figtree.className} mx-auto max-w-3xl text-5xl font-medium leading-[1.02] tracking-tight text-foreground`}
         >
@@ -208,7 +220,7 @@ export default function Home() {
         </div>
       </div>
       {/* Questions bento */}
-      <div className="px-6 pb-24">
+      <div id="questions" className="scroll-mt-20 px-6 pb-24">
         <h2 className={`${figtree.className} mx-auto max-w-3xl text-center text-4xl font-medium leading-tight tracking-tight text-foreground`}>
           For all types of questions they ask
         </h2>
