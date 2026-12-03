@@ -218,12 +218,20 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    const el = document.getElementById("questions");
-    if (!el) return;
-    const obs = new IntersectionObserver(([entry]) => setHighlightInstall(entry.isIntersecting), {
-      threshold: 0.15,
-    });
-    obs.observe(el);
+    const els = [document.getElementById("questions"), document.getElementById("faq")].filter((el): el is HTMLElement => el !== null);
+    if (els.length === 0) return;
+    const visible = new Set<string>();
+    const obs = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target.id);
+          else visible.delete(entry.target.id);
+        }
+        setHighlightInstall(visible.size > 0);
+      },
+      { threshold: 0.15 }
+    );
+    for (const el of els) obs.observe(el);
     return () => obs.disconnect();
   }, []);
 
@@ -292,7 +300,7 @@ export default function Home() {
         </div>
       </div>
       {/* FAQ */}
-      <div className="scroll-mt-20 px-6 pb-24">
+      <div id="faq" className="scroll-mt-20 px-6 pb-24">
         <h2 className={`${figtree.className} mx-auto max-w-3xl text-center text-4xl font-medium leading-tight tracking-tight text-foreground`}>
           Answers to your questions
         </h2>
