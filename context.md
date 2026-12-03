@@ -1169,3 +1169,10 @@ Navbar vartest2 (page feedback, temporary test chrome).
 
 - `app/page.tsx` - 2 nav variants behind keys 1-2 + floating bottom-right segmented toolbar (keys ignored while typing): 1 current scroll-morph (pill → full-width bar), 2 pill retained on scroll (`visualScrolled = variant===1 && scrolled`).
 - Verified: eslint clean. Not run: build, browser.
+
+## Pass 162 (brand-assets, 2026-12-03)
+Navbar vartest locked to V1 + mock bleed fix (page feedback).
+
+- `app/page.tsx` - removed vartest2 chrome (variant state, keys 1-2, floating toolbar); scroll-morph stays the behavior.
+- Nav `z-20` → `z-50`: hero collage mocks (`BrandFullMini` draggables at z-20/z-30) painted over the fixed nav when the hero scrolled underneath; bento mocks are static/z-auto so the raised nav now wins unconditionally.
+- Verified: eslint clean. Not run: build, browser.
