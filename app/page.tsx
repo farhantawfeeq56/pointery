@@ -46,7 +46,14 @@ const FAQS = [
   },
   {
     q: "How much setup is it?",
-    a: "Around 10 lines: install pointery, mount <Pointery/> once in your layout, run npx pointery init for the starter map and route, then add data-pointery ids to the controls you want reachable.",
+    a: (
+      <>
+        Around 10 lines: install pointery, mount {"<Pointery/>"} once in your layout, run npx pointery init for the starter map and route, then add data-pointery ids to the controls you want reachable. Copy this prompt to get started:
+        <code className="mt-3 block rounded-xl bg-black/[0.04] px-4 py-3 font-mono text-[13px] leading-relaxed text-black/70">
+          Run npx pointery in ths app and initialize with the prompt in POINTERY_PROMPT.md.
+        </code>
+      </>
+    ),
   },
 ];
 
@@ -76,7 +83,7 @@ function Faq() {
               className={`grid transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
             >
               <div className="overflow-hidden">
-                <p className="px-6 pb-6 text-[15px] leading-relaxed text-black/55 sm:px-8">{item.a}</p>
+                <div className="px-6 pb-6 text-[15px] leading-relaxed text-black/55 sm:px-8">{item.a}</div>
               </div>
             </div>
           </div>
