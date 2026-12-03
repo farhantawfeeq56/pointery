@@ -1194,3 +1194,10 @@ Navbar morph restored per feedback (tuned, not removed).
 
 - `app/page.tsx` - pill → bar glide is back: scoped transitions instead of `transition-all` (outer: `padding`; inner: `max-width,margin-top,padding,border-radius,background-color,border-color,box-shadow`), 500ms custom bezier → 300ms `ease-out`. `backdrop-blur` stays static off the transition. Safe-area + a11y fixes from pass 164 kept.
 - Verified: eslint clean. Not run: build, browser.
+
+## Pass 166 (brand-assets, 2026-12-03)
+Landing links + copy cursor.
+
+- `app/page.tsx` - nav Install `#get-started` → `#install` (final CTA; smooth scroll already global in `globals.css` with reduced-motion guard). Footer Docs GitHub URL → internal `/docs` via `Link` (nav Docs already pointed there).
+- `components/interior/copy-button.tsx` - base class gains `cursor-pointer` (both "Copy prompt to get started" buttons inherit it).
+- Verified: eslint clean. Not run: build, browser.

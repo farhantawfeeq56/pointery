@@ -254,7 +254,7 @@ export default function Home() {
           <div className="flex items-center gap-6 text-sm font-normal text-foreground">
             <Link href="/docs" className="rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#235789]">Docs</Link>
             <a
-              href="#get-started"
+              href="#install"
               className={`rounded-lg px-4 py-1.5 font-normal transition-colors duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#235789] ${highlightInstall ? "bg-[#235789] text-white" : "bg-transparent text-foreground"}`}
             >
               Install
@@ -341,7 +341,7 @@ export default function Home() {
         <div className="mx-auto flex w-full max-w-5xl items-center justify-between text-sm text-black/50">
           <span>© {year ?? ""} Pointery · MIT</span>
           <span className="flex items-center gap-4">
-            <a href="https://github.com/farhantawfeeq56/pointery#readme" className="hover:text-black">Docs</a>
+            <Link href="/docs" className="hover:text-black">Docs</Link>
             <a href="https://github.com/farhantawfeeq56/pointery" className="hover:text-black">GitHub</a>
             <a href="https://www.npmjs.com/package/pointery" className="hover:text-black">npm</a>
           </span>
