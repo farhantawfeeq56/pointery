@@ -281,6 +281,7 @@ export default function Home() {
             className="h-auto! rounded-lg! border-0! bg-[#235789]! px-4! py-2! text-sm! font-medium! text-white! shadow-none! hover:bg-[#1b456e]!"
           />
         </p>
+        <p className="mx-auto mt-3 text-[13px] text-black/45">Free to use · Bring your own key · No data leaves your app</p>
         <div className="relative mx-auto mt-10 w-full max-w-5xl overflow-hidden rounded-2xl border border-border shadow-[0_32px_80px_-32px_rgb(11_5_0/0.35)]">
           <Image
             src="/brand/vintage-biplane-fields.webp"
@@ -332,6 +333,7 @@ export default function Home() {
                 className="h-auto! rounded-lg! border-0! bg-white! px-4! py-2! text-sm! font-medium! text-[#235789]! shadow-none! hover:bg-neutral-100!"
               />
             </p>
+            <p className="mx-auto mt-3 text-[13px] text-white/55">Free to use · Bring your own key · No data leaves your app</p>
           </div>
         </div>
       </div>
