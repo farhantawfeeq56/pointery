@@ -23,14 +23,13 @@ const badge =
 const arrow = "select-none text-black/30";
 
 const SECTIONS = [
-  ["Overview", "overview"],
+  ["What is Pointery", "what"],
+  ["Main Problem", "problem"],
   ["Solution", "solution"],
-  ["Core flows", "flows"],
-  ["Research", "research"],
-  ["Directions", "directions"],
-  ["Prototyping", "testing"],
-  ["Decisions", "decisions"],
-  ["Constraints", "constraints"],
+  ["Working", "working"],
+  ["Onboarding", "onboarding"],
+  ["Token efficiency", "tokens"],
+  ["Edge cases", "edge"],
   ["Reflection", "reflection"],
 ] as const;
 
@@ -267,13 +266,17 @@ export default function CaseStudy() {
             </dl>
           </header>
 
-          <section data-pointery="case-study-overview" className={card + " mt-4 scroll-mt-6"}>
-      <p className={eyebrow}>Overview</p>
-            <h2 className={h2} id="overview">Users don&apos;t browse, they ask</h2>
+          <section data-pointery="case-study-what" className={card + " mt-4 scroll-mt-6"}>
+      <p className={eyebrow}>What is Pointery</p>
+            <h2 className={h2} id="what">Ask anything in-app, get taken there</h2>
             <p className={body}>
-              SaaS users type “where is export?” or “how do I invite?” — search finds docs,
-              onboarding tours rot after one redesign. I framed it as an indexing problem:
-              index stable UI elements at ship time, resolve live instances at ask time.
+              Pointery is a drop-in kit for any SaaS: the user presses Shift+A, types
+              “where is export?”, and gets taken to the button — highlighted, navigated,
+              walked step-by-step, or run as an action after confirmation. Three parts:
+              a palette UI mounted once in the layout, a map of stable UI anchors
+              in <code>pointery.context.json</code>, and a hybrid brain in
+              <code>/api/ask</code> running on the customer&apos;s own key. The CRM in
+              the demo is only the demo — Pointery is the product.
             </p>
             <Trio
               items={[
@@ -296,91 +299,92 @@ export default function CaseStudy() {
             <LoopDiagram />
           </section>
 
-          <section data-pointery="case-study-flows" className={card + " mt-4 scroll-mt-6"}>
-      <p className={eyebrow}>Core flows</p>
-            <h2 className={h2} id="flows">Four verbs, one toast</h2>
+          <section data-pointery="case-study-problem" className={card + " mt-4 scroll-mt-6"}>
+      <p className={eyebrow}>Main Problem</p>
+            <h2 className={h2} id="problem">Docs don&apos;t click buttons</h2>
             <p className={body}>
-              Every ask resolves to exactly one verb. The palette closes instantly; the page
-              is the feedback. Guide open, Next, and Back stay silent — the step card is the
-              feedback — so there is exactly one toast per ask.
+              Search answers but never moves you. Onboarding tours narrate but rot after
+              one redesign. Chatbots explain but can&apos;t act. The gap is always the
+              last mile — from words to the element. And the obvious map designs all
+              failed: hardcoded answers went stale, keyword guessing fired actions instead
+              of navigating, the whole file went to the model every ask, and the admin
+              route shipped open. So the map holds identity + purpose + place only,
+              and live data stays out of it.
             </p>
-            <Trio
-              items={[
-                ["Spot", "Pulse the element in place (~50ms delay). “It is here.”"],
-                ["Go", "Navigate, wait ~450ms, then pulse. “Taking you there.”"],
-                ["Guide + action", "Step card with Next/Back · confirm dialog when confirm:true."],
-              ]}
-            />
+            <ul className="mt-3 space-y-2.5 text-[15px] leading-relaxed text-black/60">
+              <li><strong className="text-black">Stale answers.</strong> <code>$20,400</code> and per-row ids lived in the map — deleted; tables use <code>rows:true</code> with runtime <code>filter</code>.</li>
+              <li><strong className="text-black">Guessing resolver.</strong> “Where is export?” fired the export action — fixed with target-first scoring and thresholds.</li>
+              <li><strong className="text-black">Whole file to the model.</strong> Replaced with a top-K candidate slice, never the file.</li>
+            </ul>
           </section>
 
-          <section data-pointery="case-study-research" className={card + " mt-4 scroll-mt-6"}>
-      <p className={eyebrow}>Research</p>
-            <h2 className={h2} id="research">Docs don&apos;t click buttons</h2>
+          <section data-pointery="case-study-working" className={card + " mt-4 scroll-mt-6"}>
+      <p className={eyebrow}>Working</p>
+            <h2 className={h2} id="working">Free first, smart only on miss</h2>
             <p className={body}>
-              I inventoried where in-app help actually fails: search answers but never moves
-              you, tours narrate but break on redesign, chatbots explain but can&apos;t act.
-              The gap was always the last mile — from words to the element. So the map holds
-              identity + purpose + place only, and live data stays out of it.
-            </p>
-            <Trio
-              items={[
-                ["Lexical, not vectors", "At ~40 entries determinism beats embeddings — scoring over id + label + for + aliases wins."],
-                ["No live data", "$20,400 and per-row ids were deleted; tables use rows:true and runtime filter."],
-                ["BYOK + zero telemetry", "The LLM call stays server-side on the customer's key. No calls to us, no data to us."],
-              ]}
-            />
-          </section>
-
-          <section data-pointery="case-study-directions" className={card + " mt-4 scroll-mt-6"}>
-      <p className={eyebrow}>Exploring directions</p>
-            <h2 className={h2} id="directions">Full-LLM, full-local, or hybrid?</h2>
-            <p className={body}>
-              Three directions went on the table. Full-LLM answered paraphrase beautifully and
-              cost tokens on every “where is export?”. Full-local was free and deterministic
-              but died on paraphrase and row-search. The hybrid won: pins and local scoring
-              answer the head queries for 0 tokens, the model only sees the top slice on a miss.
+              Every ask resolves to exactly one outcome — spot, go, guide, action, or
+              answer — and the palette closes instantly; the page is the feedback.
+              Pins (curated exact phrases) and local scoring over id + label + for +
+              aliases answer the head queries for 0 tokens. Only a local miss reaches
+              the model, with the top slice of candidates — never the whole file —
+              and the reply is sanitized against the map before anything renders.
             </p>
             <BrainDiagram />
-          </section>
-
-          <section data-pointery="case-study-testing" className={card + " mt-4 scroll-mt-6"}>
-      <p className={eyebrow}>Prototyping and testing</p>
-            <h2 className={h2} id="testing">A golden set, kept honest</h2>
-            <p className={body}>
-              20 queries run against the resolver: 59/60 hits — explicitly a rigged head-query
-              set, never quoted without that caveat. Local covers where/how/do navigation; the
-              model covers paraphrase, <code>filter</code> row-search (“where is the Acme deal?”
-              pulses the matching row), answers, and multi-intent plans.
-            </p>
             <SchemaDiagram />
           </section>
 
-          <section data-pointery="case-study-decisions" className={card + " mt-4 scroll-mt-6"}>
-      <p className={eyebrow}>Design decisions</p>
-            <h2 className={h2} id="decisions">Take me there beats tell me</h2>
+          <section data-pointery="case-study-onboarding" className={card + " mt-4 scroll-mt-6"}>
+      <p className={eyebrow}>Onboarding</p>
+            <h2 className={h2} id="onboarding">Ships without me</h2>
+            <p className={body}>
+              <code>npx pointery init</code> drops the starter map, config, prompt, and a
+              settings page. The customer&apos;s agent reads the prompt, adds stable
+              <code>data-pointery</code> ids, and writes the map — then
+              <code>init --check</code> diffs map against DOM both ways and fails on
+              invented selectors or stale guides. Wiring is ~10 lines plus three env keys.
+              Config ships with a JSON schema so editors autocomplete and typos fail loudly.
+            </p>
+            <MakerDiagram />
+          </section>
+
+          <section data-pointery="case-study-tokens" className={card + " mt-4 scroll-mt-6"}>
+      <p className={eyebrow}>Token efficiency</p>
+            <h2 className={h2} id="tokens">The cheapest correct answer wins</h2>
+            <p className={body}>
+              Local and pin hits cost 0 tokens. A miss sends one compact call — the top
+              slice as pipe-separated lines, not JSON — at roughly 250–650 tokens
+              all-in, cached 5 minutes so repeats cost nothing. At an 80–90% local-hit
+              rate that blends to a fraction of a cent per thousand asks. A 20-query
+              golden set scores 59/60 — explicitly a rigged head-query set, never
+              quoted without that caveat.
+            </p>
+            <Trio
+              items={[
+                ["Local hits", "Pins + keyword scoring: 0 tokens, no latency, no key spend."],
+                ["LLM slice", "Top 8 entries / 3 flows / 3 actions only — never the whole file."],
+                ["Cache + caps", "5-minute cache, 200-char queries, 4-step plans max."],
+              ]}
+            />
+          </section>
+
+          <section data-pointery="case-study-edge" className={card + " mt-4 scroll-mt-6"}>
+      <p className={eyebrow}>Edge cases</p>
+            <h2 className={h2} id="edge">Fail safe, never silent</h2>
+            <p className={body}>
+              Fifteen empty states inventoried — blank submit, hanging ask, dead anchor,
+              zero-step walkthrough. Every failure pairs a plain sentence with a stable
+              code so support can look it up. Model output is untrusted text: the map is
+              an allowlist, <code>confirm</code> is re-echoed from the map, blocked
+              actions fall through to navigation, and a missing key fails closed with
+              503 instead of guessing.
+            </p>
             <ul className="mt-3 space-y-2.5 text-[15px] leading-relaxed text-black/60">
-              <li><strong className="text-black">Insight 1 — recall, not reliving.</strong> Users want the element, not an explanation. So <code>spot/go</code> outrank <code>answer</code> whenever an anchor exists.</li>
-              <li><strong className="text-black">Insight 2 — free first.</strong> Pins (Tier 0) → local scoring → LLM slice (8/3/3, never the whole file) → sanitize + guard + 5-min cache.</li>
-              <li><strong className="text-black">Insight 3 — fail safe.</strong> Model output is untrusted text; the map is an allowlist. <code>confirm</code> is re-echoed from the map, blocked actions fall through to navigation, no key fails closed with 503 instead of guessing.</li>
+              <li><strong className="text-black">Dead anchor.</strong> <code>pointery:missing</code> toast for users, dev-only console line naming the id.</li>
+              <li><strong className="text-black">Blocked action.</strong> “Needs approval — taking you there instead”, then navigate + pulse.</li>
+              <li><strong className="text-black">Hanging ask.</strong> 30s abort → <code>ASK_TIMEOUT</code>; non-JSON → <code>ASK_BAD_RESPONSE</code>; no key → <code>LLM_NOT_CONFIGURED</code>.</li>
             </ul>
           </section>
 
-          <section data-pointery="case-study-constraints" className={card + " mt-4 scroll-mt-6"}>
-      <p className={eyebrow}>Constraints</p>
-            <h2 className={h2} id="constraints">Lightweight isn&apos;t possible — yet it shipped anyway</h2>
-            <p className={body}>
-              Token budget, bundle budget, and timing budget all bit at once. The answers: cap
-              the LLM&apos;s view (counts, not tokens, at this size), cap the bundle (zero new
-              dependencies — the palette, resolver, and checker ship in the package), and cap
-              the motion (single trigger, Esc always exits in 160ms, instant under
-              reduced-motion, per-page routes so docs and demo feel different).
-            </p>
-            <MakerDiagram />
-            <ul className="mt-5 space-y-2.5 text-[15px] leading-relaxed text-black/60">
-              <li>15 empty states inventoried — blank submit, hanging ask (30s abort → <code>ASK_TIMEOUT</code>), non-JSON (<code>ASK_BAD_RESPONSE</code>), dead anchor (<code>pointery:missing</code> toast, dev-only console line).</li>
-              <li>Error contract: <code>{"{error: CODE, answer: sentence}"}</code> with a support lookup table (NOT_CONFIGURED / UNAUTHORIZED / RATE_LIMITED / UPSTREAM / UNREACHABLE).</li>
-            </ul>
-          </section>
 
           <section data-pointery="case-study-reflection" className={card + " mt-4 scroll-mt-6"}>
       <p className={eyebrow}>Reflection</p>

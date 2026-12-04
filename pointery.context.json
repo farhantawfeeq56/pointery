@@ -199,10 +199,17 @@
       "type": "section"
     },
     {
-      "id": "case-study-overview",
+      "id": "case-study-what",
       "page": "/case-study",
-      "label": "Overview",
-      "for": "Users ask instead of browsing",
+      "label": "What is Pointery",
+      "for": "Kit parts palette map brain",
+      "type": "section"
+    },
+    {
+      "id": "case-study-problem",
+      "page": "/case-study",
+      "label": "Main Problem",
+      "for": "Last mile help and map risks",
       "type": "section"
     },
     {
@@ -213,45 +220,31 @@
       "type": "section"
     },
     {
-      "id": "case-study-flows",
+      "id": "case-study-working",
       "page": "/case-study",
-      "label": "Core flows",
-      "for": "Spot go guide action answer verbs",
+      "label": "Working",
+      "for": "Hybrid brain and schema contract",
       "type": "section"
     },
     {
-      "id": "case-study-research",
+      "id": "case-study-onboarding",
       "page": "/case-study",
-      "label": "Research",
-      "for": "Docs search tours lexical BYOK",
+      "label": "Onboarding",
+      "for": "Init agent mapping wiring",
       "type": "section"
     },
     {
-      "id": "case-study-directions",
+      "id": "case-study-tokens",
       "page": "/case-study",
-      "label": "Directions",
-      "for": "Full LLM local hybrid choice",
+      "label": "Token efficiency",
+      "for": "Local first cost design",
       "type": "section"
     },
     {
-      "id": "case-study-testing",
+      "id": "case-study-edge",
       "page": "/case-study",
-      "label": "Prototyping and testing",
-      "for": "Golden queries schema contract",
-      "type": "section"
-    },
-    {
-      "id": "case-study-decisions",
-      "page": "/case-study",
-      "label": "Design decisions",
-      "for": "Take me there fail safe insights",
-      "type": "section"
-    },
-    {
-      "id": "case-study-constraints",
-      "page": "/case-study",
-      "label": "Constraints",
-      "for": "Tokens bundle timing edge cases",
+      "label": "Edge cases",
+      "for": "Empty states and error codes",
       "type": "section"
     },
     {

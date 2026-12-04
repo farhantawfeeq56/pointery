@@ -1208,6 +1208,13 @@ Install smooth scroll that actually works.
 - `app/page.tsx` - Install keeps `href="#install"` but now scrolls via `scrollIntoView({behavior:"smooth"})` (reduced-motion guarded, hash synced via `replaceState`). The `globals.css` `scroll-behavior: smooth` rule (from 783c567) never reaches the browser: computed style is `auto` and the served CSS chunk has zero `scroll-behavior` declarations even after hard reload - the :3000 dev pipeline is serving stale CSS while HTML is fresh. The explicit handler bypasses that.
 - Verified: agent-browser click → scrollY samples `0,9,254,2231,2556,2596,2612,2615` (animated glide, not a jump), hash `#install`. eslint clean. Not run: build.
 
+## Pass 168 (brand-assets, 2026-12-04)
+Case study rewritten to the 8-section structure (What / Problem / Solution / Working / Onboarding / Tokens / Edge / Reflection).
+
+- `app/case-study/page.tsx` - SECTIONS + anchors re-cut to `what/problem/solution/working/onboarding/tokens/edge/reflection` (+hero kept); diagrams kept as CSS blocks and re-homed (loop in Solution, brain+schema in Working, maker in Onboarding); copy grounded in the D:/farhan logs (map risks 1-5, hybrid brain, combo token costs, golden 59/60 rigged caveat, 15 empty states + error codes, fail-closed 503). Solution + Reflection sections unchanged.
+- `pointery.context.json` - case-study entries re-cut to the 9 live anchors (hero + 8 sections); `npx pointery init --check` ok.
+- Verified: `npm run lint`, `tsc --noEmit` clean. Not run: build, browser.
+
 ## Pass 14 (feat567, 2026-12-04)
 Case study rewritten like a real case study (Rachel Chen structure).
 
