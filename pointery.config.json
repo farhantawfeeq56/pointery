@@ -46,6 +46,13 @@
         "Walk me through closing a deal",
         "Where is the stage filter?"
       ]
+    },
+    "/case-study": {
+      "suggestions": [
+        "How does the hybrid brain work?",
+        "What is the schema contract?",
+        "How does the maker loop work?"
+      ]
     }
   },
   "closed": { "variant": "fab", "icon": "?", "label": "Ask" },

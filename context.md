@@ -1207,3 +1207,10 @@ Install smooth scroll that actually works.
 
 - `app/page.tsx` - Install keeps `href="#install"` but now scrolls via `scrollIntoView({behavior:"smooth"})` (reduced-motion guarded, hash synced via `replaceState`). The `globals.css` `scroll-behavior: smooth` rule (from 783c567) never reaches the browser: computed style is `auto` and the served CSS chunk has zero `scroll-behavior` declarations even after hard reload - the :3000 dev pipeline is serving stale CSS while HTML is fresh. The explicit handler bypasses that.
 - Verified: agent-browser click → scrollY samples `0,9,254,2231,2556,2596,2612,2615` (animated glide, not a jump), hash `#install`. eslint clean. Not run: build.
+
+## Pass 14 (feat567, 2026-12-04)
+Case study rewritten like a real case study (Rachel Chen structure).
+
+- `app/case-study/page.tsx` - 9 labeled sections (Overview / Solution / Core flows / Research / Directions / Prototyping / Decisions / Constraints / Reflection) with sticky side nav, palette-mock hero, and 4 real CSS diagrams replacing the mermaid copy-paste blocks (loop, hybrid brain with token badges, schema contract, maker loop).
+- `pointery.context.json` - case-study entries re-cut to the 10 live anchors (hero + 9 sections); `npx pointery init --check` ok.
+- Verified: `npm run lint`, `tsc --noEmit`, `npm run build` clean.

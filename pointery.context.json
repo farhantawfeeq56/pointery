@@ -190,6 +190,76 @@
       "label": "Context",
       "for": "Entries, flows and actions from disk",
       "type": "section"
+    },
+    {
+      "id": "case-study-hero",
+      "page": "/case-study",
+      "label": "Case study intro",
+      "for": "Ask anything overview and role",
+      "type": "section"
+    },
+    {
+      "id": "case-study-overview",
+      "page": "/case-study",
+      "label": "Overview",
+      "for": "Users ask instead of browsing",
+      "type": "section"
+    },
+    {
+      "id": "case-study-solution",
+      "page": "/case-study",
+      "label": "Solution",
+      "for": "Palette that takes you there",
+      "type": "section"
+    },
+    {
+      "id": "case-study-flows",
+      "page": "/case-study",
+      "label": "Core flows",
+      "for": "Spot go guide action answer verbs",
+      "type": "section"
+    },
+    {
+      "id": "case-study-research",
+      "page": "/case-study",
+      "label": "Research",
+      "for": "Docs search tours lexical BYOK",
+      "type": "section"
+    },
+    {
+      "id": "case-study-directions",
+      "page": "/case-study",
+      "label": "Directions",
+      "for": "Full LLM local hybrid choice",
+      "type": "section"
+    },
+    {
+      "id": "case-study-testing",
+      "page": "/case-study",
+      "label": "Prototyping and testing",
+      "for": "Golden queries schema contract",
+      "type": "section"
+    },
+    {
+      "id": "case-study-decisions",
+      "page": "/case-study",
+      "label": "Design decisions",
+      "for": "Take me there fail safe insights",
+      "type": "section"
+    },
+    {
+      "id": "case-study-constraints",
+      "page": "/case-study",
+      "label": "Constraints",
+      "for": "Tokens bundle timing edge cases",
+      "type": "section"
+    },
+    {
+      "id": "case-study-reflection",
+      "page": "/case-study",
+      "label": "Reflection",
+      "for": "Shipped result next steps",
+      "type": "section"
     }
   ],
   "flows": [

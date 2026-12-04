@@ -200,6 +200,7 @@ function Bento() {
 export default function Home() {
   const [scrolled, setScrolled] = useState(false);
   const [highlightInstall, setHighlightInstall] = useState(false);
+  const [heroReset, setHeroReset] = useState(0);
   const [year, setYear] = useState<number | null>(null);
 
   // Mount-once clock read, deferred off the render path so prerender never evaluates `new Date()`.
@@ -302,11 +303,21 @@ export default function Home() {
             priority
             className="absolute inset-0 h-full w-full object-cover object-[50%_25%]"
           />
-          <div className="relative flex h-[400px] items-center justify-center overflow-hidden px-4 md:h-[440px]">
-            <div className="relative origin-center scale-90 sm:scale-95 md:scale-100">
-              <BrandFullMini />
+          <div className="relative flex h-[300px] items-center justify-center overflow-hidden px-4 md:h-[440px]">
+            <div className="relative origin-center sm:scale-95 md:scale-100">
+              <BrandFullMini key={heroReset} />
             </div>
           </div>
+          <button
+            type="button"
+            onClick={() => setHeroReset((n) => n + 1)}
+            title="Reset hero layout"
+            aria-label="Reset hero layout"
+            className="absolute bottom-3 right-3 z-10 hidden items-center gap-1.5 rounded-full border border-white/20 bg-black/35 px-3 py-1 text-xs font-medium text-white/85 backdrop-blur transition hover:bg-black/55 hover:text-white md:flex"
+          >
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /></svg>
+            Reset
+          </button>
         </div>
       </div>
       {/* Questions bento */}
