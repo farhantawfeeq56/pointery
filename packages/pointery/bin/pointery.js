@@ -100,7 +100,7 @@ function readConfig(cwd) {
 
 // One-shot map-maker prompt. Same content ships as POINTERY_PROMPT.md
 // so `init` alone gives the buyer everything: package + prompt.
-const STARTER_PROMPT = `# POINTERY_PROMPT.md - the map-maker (ships with \`npx pointery init\`, Next.js)
+const STARTER_PROMPT = `# POINTERY_PROMPT.md - the map-maker (ships with \`npx pointery\`, Next.js)
 
 Paste this into your coding agent (Cursor / Claude / Copilot). It scans your
 app and fills \`pointery.context.json\` - the ship-time index of stable UI anchors
@@ -150,7 +150,7 @@ keyless mode). Re-run whenever your UI changes.
 >      the server drops it otherwise, and the keyword fallback never sets it.
 > 4. Keep it small: max ~40 entries, ~10 flows, only allowlisted actions.
 >    Delete stale ids for removed UI.
-> 5. Run \`npx pointery init --check\` and fix whatever it reports (two-way:
+> 5. Run \`npx pointery --check\` and fix whatever it reports (two-way:
 >    code anchors with no map entry AND map entries with no rendered anchor,
 >    plus guide steps pointing at missing targets, live \`$\` data, bloated maps
 >    (max ~40 entries, ~10 flows), instruction-style \`for\` text,
@@ -177,7 +177,7 @@ keyless mode). Re-run whenever your UI changes.
 > tokens into \`pointery.config.json\` (props only override it where you explicitly pass them), so it looks native on day one. Ensure
 > \`/api/ask\` calls \`createAskHandler(context, { llm: { url, key, model }, retrieve, limits, cache })\`
 > with \`retrieve/limits/cache\` (plus \`llm.temperature/maxTokens\`) read from \`pointery.config.json\` \`brain\`
-> (required - no keyless mode; never strip tuning to match a shorter snippet), and confirm \`npx pointery init --check\` is clean, done.
+> (required - no keyless mode; never strip tuning to match a shorter snippet), and confirm \`npx pointery --check\` is clean, done.
 
 **Rules for the agent:** no fake selectors, \`confirm:true\` on destructive,
 re-run on UI change.
