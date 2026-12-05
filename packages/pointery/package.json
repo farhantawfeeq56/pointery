@@ -1,6 +1,6 @@
 {
   "name": "pointery",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Ask anything in-app: palette, guides, and allowlisted actions for any SaaS.",
   "license": "MIT",
   "type": "module",
