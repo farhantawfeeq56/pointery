@@ -38,7 +38,7 @@ npx pointery
 One step: `npx pointery` installs the `pointery` package when it is missing
 (skipped with `--no-install`) and writes `pointery.context.json`,
 `pointery.config.json`, `POINTERY_PROMPT.md` and a sync block in `AGENTS.md`.
-`init` is the same command written out (`npx pointery init --force` overwrites).
+`init` is the same command written out (`npx pointery --force` overwrites).
 
 ```tsx
 // app/layout.tsx - mount once, next to {children}
@@ -66,7 +66,7 @@ The LLM settings are required: without them every question returns `LLM_NOT_CONF
 
 ## POINTERY_PROMPT.md - the map-maker
 
-`npx pointery init` writes it into your project. Paste it into your coding agent: it scans `app/**`, adds stable `data-pointery` ids, writes `pointery.context.json` using only real selectors, marks destructive actions `confirm: true`, and keeps the map current when the UI changes. `npx pointery init --check` catches drift between the code and the map.
+`npx pointery` writes it into your project. Paste it into your coding agent: it scans `app/**`, adds stable `data-pointery` ids, writes `pointery.context.json` using only real selectors, marks destructive actions `confirm: true`, and keeps the map current when the UI changes. `npx pointery --check` catches drift between the code and the map.
 
 There is one version, for Next.js. `<Pointery/>` is React and Next only.
 

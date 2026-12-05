@@ -4,7 +4,7 @@ import type { PointeryContext } from "./types.js";
  * Check a `pointery.context.json` for the mistakes agents commonly make:
  * missing fields, duplicate ids, flow steps pointing at ids that don't exist,
  * live per-user data baked into a ship-time index of stable anchors.
- * Returns human-readable errors (empty = valid). Used by `npx pointery init --check`.
+ * Returns human-readable errors (empty = valid). Used by `npx pointery --check`.
  */
 export function validateContext(ctx: PointeryContext): string[] {
   const errors: string[] = [];

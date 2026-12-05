@@ -40,8 +40,7 @@ function Step({ n, title, children }: { n: string; title: string; children: Reac
   );
 }
 
-const INSTALL = `npm i pointery
-npx pointery init`;
+const INSTALL = `npx pointery`;
 
 const LAYOUT = `// app/layout.tsx — mount once, next to {children}
 import { Pointery } from "pointery";
@@ -109,7 +108,7 @@ const THEME = `<Pointery
   suggestions={["Where is export?", "How do I invite a teammate?"]}
 />;`;
 
-const CHECKS = `npx pointery init --check
+const CHECKS = `npx pointery --check
 npx pointery config --validate`;
 
 const ERRORS: [string, string][] = [
@@ -173,7 +172,7 @@ export default function DocsPage() {
               </p>
               <div className="mt-3">
                 <CopyButton
-                  value="Run npm i pointery && npx pointery init in this app and initialize with the prompt in POINTERY_PROMPT.md."
+                  value="Run npx pointery in this app and initialize with the prompt in POINTERY_PROMPT.md."
                   label="Copy agent prompt"
                   className="h-auto! rounded-lg! border-0! bg-[#235789]! px-3! py-1.5! text-[13px]! font-medium! text-white! shadow-none! hover:bg-[#1b456e]!"
                 />
@@ -326,7 +325,7 @@ export default function DocsPage() {
             </p>
             <div className="mt-6 flex justify-center">
               <CopyButton
-                value="npm i pointery && npx pointery init"
+                value="npx pointery"
                 label="Copy install commands"
                 className="h-auto! rounded-lg! border-0! bg-white! px-4! py-2! text-sm! font-medium! text-[#235789]! shadow-none! hover:bg-neutral-100!"
               />
