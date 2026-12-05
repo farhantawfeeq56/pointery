@@ -68,7 +68,11 @@ The LLM settings are required: without them every question returns `LLM_NOT_CONF
 
 `npx pointery` writes it into your project. Paste it into your coding agent: it scans `app/**`, adds stable `data-pointery` ids, writes `pointery.context.json` using only real selectors, marks destructive actions `confirm: true`, and keeps the map current when the UI changes. `npx pointery --check` catches drift between the code and the map.
 
-There is one version, for Next.js. `<Pointery/>` is React and Next only.
+There is one version, written for Next.js. In another React app, tell your agent to scan `src/**` and read routes from your router config.
+
+## Frameworks
+
+`<Pointery/>` is React only. `pointery` targets the Next.js App Router and navigates with `next/navigation`. `pointery/react` has no Next dependency and works in any React app (Vite with React Router, the Next Pages Router, Remix): pass your router's navigate function as `navigate` and the current path as `route`. The brain, `createAskHandler`, is a standard `(Request) => Promise<Response>` handler that runs on any Fetch-compatible server. `npx pointery --check` scans `app/`, `pages/` and `src/`. Vue, Svelte and Angular are not supported.
 
 ## Customization
 

@@ -84,6 +84,76 @@ export default function PointeryWrapper() {
 those paths. Without `onAction`, an action fires a `pointery:action` window
 event, is logged to localStorage, and shows a toast.
 
+### Without the Next.js App Router (Vite, React Router, Pages Router)
+
+`import { Pointery } from "pointery"` navigates with `next/navigation`, so it
+needs the App Router. Every other React app imports from `pointery/react`,
+which has no Next dependency, and passes its router's navigate function. Without
+`navigate`, a `go` target does a full page load, which ends an open guide.
+Pass `route` too, so per-page `routes` overrides follow client-side
+navigation.
+
+```tsx
+// Vite + React Router: render inside your <BrowserRouter> / router provider
+import { Pointery } from "pointery/react";
+import "pointery/styles.css";
+import { useLocation, useNavigate } from "react-router";
+
+export function PointeryMount() {
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  return <Pointery navigate={(href) => navigate(href)} route={pathname} />;
+}
+```
+
+```tsx
+// Next.js Pages Router: pages/_app.tsx
+import type { AppProps } from "next/app";
+import { useRouter } from "next/router";
+import { Pointery } from "pointery/react";
+import "pointery/styles.css";
+
+export default function App({ Component, pageProps }: AppProps) {
+  const router = useRouter();
+  return (
+    <>
+      <Component {...pageProps} />
+      <Pointery navigate={(href) => router.push(href)} route={router.asPath.split(/[?#]/)[0]} />
+    </>
+  );
+}
+```
+
+The brain is framework-free: `createAskHandler` (also exported from
+`pointery/server`) returns a standard `(Request) => Promise<Response>`
+handler that only reads the JSON body. Mount it on any server that speaks
+Fetch (Hono, React Router actions, Cloudflare Workers, a Next App Router
+route next to your Pages Router), or wrap it for Express:
+
+```ts
+import express from "express";
+import { createAskHandler, type PointeryContext } from "pointery/server";
+import context from "./pointery.context.json" with { type: "json" };
+
+const ask = createAskHandler(context as PointeryContext, { llm: { url: process.env.POINTERY_LLM_URL ?? "", key: process.env.POINTERY_LLM_KEY ?? "", model: process.env.POINTERY_LLM_MODEL ?? "" } });
+
+const app = express();
+app.post("/api/ask", express.json(), async (req, res) => {
+  const r = await ask(new Request("http://localhost/api/ask", {
+    method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(req.body),
+  }));
+  res.status(r.status).json(await r.json());
+});
+```
+
+If the API lives on another origin, set the `endpoint` prop (or proxy
+`/api/ask` in your Vite dev server). `npx pointery --check` scans `app/`,
+`pages/` and `src/` for `data-pointery` anchors. `POINTERY_PROMPT.md` is
+written for Next.js: in another app, tell your coding agent to scan `src/**`
+and to read routes from your router config.
+
+Pointery's UI is React-only. Vue, Svelte and Angular are not supported.
+
 ## The 3 parts
 
 1. **UI (this package):** `<Pointery/>` palette, toast, pulse on
@@ -112,6 +182,8 @@ event, is logged to localStorage, and shows a toast.
 | `labels` | english | `placeholder`, `empty`, `confirmTitle` |
 | `endpoint` | `"/api/ask"` | Where queries are POSTed |
 | `onAction` | log + toast | `(name) => void \| Promise<void>` |
+| `navigate` | `router.push` (`pointery`) / full page load (`pointery/react`) | `(href) => void` for `go` targets |
+| `route` | `window.location.pathname` | Current path, for per-page `routes` |
 
 `node_modules/pointery/schema.json` lists every config key. White-label further with
 `--pointery-*` CSS vars.
