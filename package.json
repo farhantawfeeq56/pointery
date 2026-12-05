@@ -22,7 +22,7 @@
     "@vinext/cloudflare": "^1.5.0",
     "motion": "^14.14.0",
     "next": "16.4.6",
-    "pointery": "0.4.1",
+    "pointery": "1.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-server-dom-webpack": "^19.3.1"
