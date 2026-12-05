@@ -8,16 +8,16 @@ step-by-step.
 ## Install
 
 ```bash
-npm i pointery
-npx pointery init
+npx pointery
 ```
 
-`init` writes four things: `pointery.context.json` (starter map of your UI),
-`pointery.config.json` (shortcut, theme, labels), `POINTERY_PROMPT.md` (the
+One step: bare `npx pointery` installs the package when it is missing
+(skipped with `--no-install`), then writes four things:
+`pointery.context.json` (starter map of your UI), `pointery.config.json` (shortcut, theme, labels), `POINTERY_PROMPT.md` (the
 map-maker prompt to paste into your coding agent), and a sync block in
 `AGENTS.md` (keeps the map fresh on later UI changes). It never overwrites
 without `--force`, except `AGENTS.md`, where it only appends or refreshes its
-own delimited block. `npx pointery init --check` reports where the map and the
+own delimited block. `npx pointery --check` reports where the map and the
 code have drifted apart.
 
 ## Wire up

@@ -1,5 +1,5 @@
 // POINTERY_PROMPT.md is embedded in the CLI as STARTER_PROMPT (that copy is
-// what `npx pointery init` ships). This fails when the two drift apart.
+// what `npx pointery` ships). This fails when the two drift apart.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";

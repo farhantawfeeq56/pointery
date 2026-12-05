@@ -1,11 +1,13 @@
 #!/usr/bin/env node
-// `npx pointery init` - drop starter files into the consumer's app.
+// `npx pointery` - drop starter files into the consumer's app (bare runs init).
 // Zero dependencies. Never overwrites without --force.
 import fs from "fs";
 import path from "path";
+import { spawnSync } from "child_process";
 
 const args = process.argv.slice(2);
-const cmd = args[0];
+// Bare `npx pointery` (or flags only) means init - no subcommand to remember.
+const cmd = args[0] === undefined || args[0].startsWith("-") ? "init" : args[0];
 const force = args.includes("--force");
 const check = args.includes("--check");
 const cwd = process.cwd();
@@ -98,7 +100,7 @@ function readConfig(cwd) {
 
 // One-shot map-maker prompt. Same content ships as POINTERY_PROMPT.md
 // so `init` alone gives the buyer everything: package + prompt.
-const STARTER_PROMPT = `# POINTERY_PROMPT.md - the map-maker (ships with \`npx pointery init\`, Next.js)
+const STARTER_PROMPT = `# POINTERY_PROMPT.md - the map-maker (ships with \`npx pointery\`, Next.js)
 
 Paste this into your coding agent (Cursor / Claude / Copilot). It scans your
 app and fills \`pointery.context.json\` - the ship-time index of stable UI anchors
@@ -148,7 +150,7 @@ keyless mode). Re-run whenever your UI changes.
 >      the server drops it otherwise, and the keyword fallback never sets it.
 > 4. Keep it small: max ~40 entries, ~10 flows, only allowlisted actions.
 >    Delete stale ids for removed UI.
-> 5. Run \`npx pointery init --check\` and fix whatever it reports (two-way:
+> 5. Run \`npx pointery --check\` and fix whatever it reports (two-way:
 >    code anchors with no map entry AND map entries with no rendered anchor,
 >    plus guide steps pointing at missing targets, live \`$\` data, bloated maps
 >    (max ~40 entries, ~10 flows), instruction-style \`for\` text,
@@ -175,7 +177,7 @@ keyless mode). Re-run whenever your UI changes.
 > tokens into \`pointery.config.json\` (props only override it where you explicitly pass them), so it looks native on day one. Ensure
 > \`/api/ask\` calls \`createAskHandler(context, { llm: { url, key, model }, retrieve, limits, cache })\`
 > with \`retrieve/limits/cache\` (plus \`llm.temperature/maxTokens\`) read from \`pointery.config.json\` \`brain\`
-> (required - no keyless mode; never strip tuning to match a shorter snippet), and confirm \`npx pointery init --check\` is clean, done.
+> (required - no keyless mode; never strip tuning to match a shorter snippet), and confirm \`npx pointery --check\` is clean, done.
 
 **Rules for the agent:** no fake selectors, \`confirm:true\` on destructive,
 re-run on UI change.
@@ -185,11 +187,11 @@ re-run on UI change.
 // context file in sync, so the LLM never answers from a stale map.
 const AGENTS_START = "<!-- pointery:start -->";
 const AGENTS_END = "<!-- pointery:end -->";
-const AGENTS_BLOCK = `${AGENTS_START} - do not remove; \`npx pointery init --force\` refreshes this block.
+const AGENTS_BLOCK = `${AGENTS_START} - do not remove; \`npx pointery --force\` refreshes this block.
 ## Pointery - keep pointery.context.json in sync
 - \`pointery.context.json\` is the index of stable UI anchors for in-app ask-anything (\`/api/ask\` sends the top-ranked slice as system context in an OpenAI-compatible \`{ model, messages }\` call to our own model). Keep it small and current: max ~40 entries, ~10 flows, allowlisted actions only.
 - Whenever you add, move, rename, or remove a user-facing control or route: update its \`data-pointery="kebab-id"\` in code AND its entry in \`pointery.context.json\` (label + purpose; \`confirm: true\` for destructive actions). Keep ids stable; never invent selectors - only ids present in the rendered DOM.
-- After any UI change, run \`npx pointery init --check\` (two-way: fails on code anchors missing from the map AND map entries missing from rendered code, plus stale steps) and fix what it reports.
+- After any UI change, run \`npx pointery --check\` (two-way: fails on code anchors missing from the map AND map entries missing from rendered code, plus stale steps) and fix what it reports.
 - \`node_modules/pointery/schema.json\` is truth for \`pointery.config.json\` (position: top|center|bottom, animation: fade|slide|scale|none). After any config edit, run \`npx pointery config --validate\`.
 - When you add a new page where Pointery mounts: give it a \`routes\` entry in \`pointery.config.json\` so the palette follows the app's brand (primary/radius from theme tokens) and stays visible (position/animation that doesn't cover the page's key UI). Only tune per-page settings for pages you are adding - never restyle existing pages unprompted. Explicit user instructions always win over these defaults.
 - When the user asks to change how Pointery looks or behaves (shortcut, colors, position, launcher, suggestions, wording, timing): remind them it is all configurable in \`pointery.config.json\` - trigger, theme, closed launcher, position, animation, suggestions, allowActions, labels, timing, zIndex/width/blur, endpoint, plus per-page \`routes\` overrides (\`node_modules/pointery/schema.json\` lists everything). Apply the change to the config - never hardcode it.
@@ -248,14 +250,33 @@ if (cmd === "config" && args[1] === "--validate") {
   process.exit(errs.length ? 1 : 0);
 }
 
-if (cmd === "init") {
+// npx is enough: init installs the package when it is missing, using the
+// lockfile already in the project (falls back to npm). --no-install skips it.
+function pickManager(dir) {
+  if (fs.existsSync(path.join(dir, "pnpm-lock.yaml"))) return "pnpm add pointery";
+  if (fs.existsSync(path.join(dir, "yarn.lock"))) return "yarn add pointery";
+  if (fs.existsSync(path.join(dir, "bun.lockb")) || fs.existsSync(path.join(dir, "bun.lock"))) return "bun add pointery";
+  return "npm install pointery";
+}
+
+function ensureDep() {
+  if (args.includes("--no-install") || args.includes("--skip-install")) return;
+  let missing = false;
   try {
     const pkg = JSON.parse(fs.readFileSync(path.join(cwd, "package.json"), "utf8"));
     const deps = { ...(pkg.dependencies || {}), ...(pkg.devDependencies || {}) };
-    if (!deps.pointery && !fs.existsSync(path.join(cwd, "node_modules", "pointery"))) {
-      console.log("note: pointery is not installed here (npx ran without saving) - run: npm i pointery");
-    }
-  } catch { /* no package.json yet - starter files still apply */ }
+    missing = !deps.pointery && !fs.existsSync(path.join(cwd, "node_modules", "pointery"));
+  } catch { return; /* no package.json yet - starter files still apply */ }
+  if (!missing) return;
+  const installCmd = pickManager(cwd);
+  console.log("installing pointery via " + installCmd + "...");
+  const parts = installCmd.split(" ");
+  const r = spawnSync(parts[0], parts.slice(1), { stdio: "inherit", cwd });
+  if (r.status !== 0) console.log("could not auto-install pointery - run manually: npm i pointery");
+}
+
+if (cmd === "init") {
+  ensureDep();
   write("pointery.context.json", STARTER_CONTEXT);
   write("pointery.config.json", STARTER_CONFIG);
   write("POINTERY_PROMPT.md", STARTER_PROMPT);
@@ -330,6 +351,6 @@ if (cmd === "init") {
     process.exit(problems.length ? 1 : 0);
   }
 } else {
-  console.log("Usage: npx pointery init [--force] [--check] | npx pointery config --validate");
+  console.log("Usage: npx pointery [init] [--force] [--check] [--no-install] | npx pointery config --validate");
   process.exit(cmd ? 1 : 0);
 }

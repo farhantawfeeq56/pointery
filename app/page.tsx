@@ -41,9 +41,9 @@ const FAQS = [
     q: "How much setup is it?",
     a: (
       <>
-        Around 10 lines: install pointery (`npm i pointery && npx pointery init` for the starter map and route), mount {"<Pointery/>"} once in your layout, then add data-pointery ids to the controls you want reachable. Copy this prompt to get started:
+        Around 10 lines: install pointery (`npx pointery` for the starter map and route), mount {"<Pointery/>"} once in your layout, then add data-pointery ids to the controls you want reachable. Copy this prompt to get started:
         <code className="mt-3 block rounded-xl bg-black/[0.04] px-4 py-3 font-mono text-[13px] leading-relaxed text-black/70">
-          Run npm i pointery && npx pointery init in this app and initialize with the prompt in POINTERY_PROMPT.md.
+          Run npx pointery in this app and initialize with the prompt in POINTERY_PROMPT.md.
         </code>
       </>
     ),
@@ -268,7 +268,7 @@ export default function Home() {
         </p>
         <p className="mx-auto mt-6 flex max-w-3xl flex-wrap items-center justify-center gap-3">
           <CopyButton
-            value="Run npm i pointery && npx pointery init in this app and initialize with the prompt in POINTERY_PROMPT.md."
+            value="Run npx pointery in this app and initialize with the prompt in POINTERY_PROMPT.md."
             label="Copy prompt to get started"
             className="h-auto! rounded-lg! border-0! bg-[#235789]! px-4! py-2! text-sm! font-medium! text-white! shadow-none! hover:bg-[#1b456e]!"
           />
@@ -305,7 +305,7 @@ export default function Home() {
             </p>
             <p className="mx-auto mt-8 flex max-w-3xl flex-wrap items-center justify-center gap-3">
               <CopyButton
-                value="Run npm i pointery && npx pointery init in this app and initialize with the prompt in POINTERY_PROMPT.md."
+                value="Run npx pointery in this app and initialize with the prompt in POINTERY_PROMPT.md."
                 label="Copy prompt to get started"
                 className="h-auto! rounded-lg! border-0! bg-white! px-4! py-2! text-sm! font-medium! text-[#235789]! shadow-none! hover:bg-neutral-100!"
               />
