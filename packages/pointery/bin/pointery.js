@@ -249,6 +249,13 @@ if (cmd === "config" && args[1] === "--validate") {
 }
 
 if (cmd === "init") {
+  try {
+    const pkg = JSON.parse(fs.readFileSync(path.join(cwd, "package.json"), "utf8"));
+    const deps = { ...(pkg.dependencies || {}), ...(pkg.devDependencies || {}) };
+    if (!deps.pointery && !fs.existsSync(path.join(cwd, "node_modules", "pointery"))) {
+      console.log("note: pointery is not installed here (npx ran without saving) - run: npm i pointery");
+    }
+  } catch { /* no package.json yet - starter files still apply */ }
   write("pointery.context.json", STARTER_CONTEXT);
   write("pointery.config.json", STARTER_CONFIG);
   write("POINTERY_PROMPT.md", STARTER_PROMPT);
