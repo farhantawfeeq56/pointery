@@ -190,6 +190,10 @@ export type PointeryProps = {
   routes?: Record<string, PointeryRouteOverride>;
   /** Current route for `routes` matching. Defaults to `window.location.pathname`. */
   route?: string;
+  /** Client-side navigation for `go` targets, e.g. React Router's `useNavigate()`.
+   *  `pointery` (Next App Router) defaults to `router.push`; `pointery/react`
+   *  defaults to a full page load, which ends an open guide. */
+  navigate?: (href: string) => void;
   /** Override default action behavior (dispatches `pointery:action` + toast otherwise). */
   onAction?: (name: string) => void | Promise<void>;
 };

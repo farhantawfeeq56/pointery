@@ -23,6 +23,10 @@
       "types": "./dist/validate.d.ts",
       "default": "./dist/validate.js"
     },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "default": "./dist/react.js"
+    },
     "./schema.json": "./schema.json",
     "./styles.css": "./src/styles.css",
     "./package.json": "./package.json"
@@ -58,6 +62,11 @@
     "next": ">=14",
     "react": ">=18",
     "react-dom": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "next": {
+      "optional": true
+    }
   },
   "publishConfig": {
     "access": "public"

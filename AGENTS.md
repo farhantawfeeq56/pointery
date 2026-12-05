@@ -74,7 +74,7 @@ Rules for that code:
 
 - **Package-first: buyer-facing changes go in `packages/pointery`, never only in the harness.** `app/` is the demo - nothing there ships to buyers. Any behavior, copy, or wiring pattern a buyer should get belongs in the package (`src/`, `bin/`, or the embedded starters), with the harness updated to match - not the other way round. `app/`-only changes are for demo-specific needs (e.g. hiding our own landing-page palette) and must be called out as such.
 - The harness uses the workspace copy of `pointery`, not the registry one.
-- Subpath imports (`pointery/server`, `pointery/resolver`, `pointery/validate`) work without Next. The root import needs it.
+- Subpath imports (`pointery/server`, `pointery/resolver`, `pointery/validate`, `pointery/react`) work without Next. The root import needs it. `pointery/react` is the UI for other React apps: keep `PointeryUI.tsx` free of `next/*` imports (`test/react-entry.test.mjs` checks).
 - Keep relative imports in the package `.js`-suffixed, so Node ESM resolves them.
 - `POINTERY_PROMPT.md` is also embedded in the CLI as `STARTER_PROMPT`. Change both: `npm test` fails when they differ.
 - `npx pointery --check` runs `init` first, so it writes any missing starter files before checking.

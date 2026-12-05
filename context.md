@@ -1207,3 +1207,14 @@ Install smooth scroll that actually works.
 
 - `app/page.tsx` - Install keeps `href="#install"` but now scrolls via `scrollIntoView({behavior:"smooth"})` (reduced-motion guarded, hash synced via `replaceState`). The `globals.css` `scroll-behavior: smooth` rule (from 783c567) never reaches the browser: computed style is `auto` and the served CSS chunk has zero `scroll-behavior` declarations even after hard reload - the :3000 dev pipeline is serving stale CSS while HTML is fresh. The explicit handler bypasses that.
 - Verified: agent-browser click → scrollY samples `0,9,254,2231,2556,2596,2612,2615` (animated glide, not a jump), hash `#install`. eslint clean. Not run: build.
+
+## Pass 168 (28-non-next-react, 2026-12-05)
+Issue #28: Pointery UI outside the Next App Router. Decision: the next target is plain React, not one framework. One router-free entry covers Vite + React Router, the Pages Router and Remix, since the only Next coupling was `useRouter` for `go`.
+
+- `packages/pointery/src/PointeryUI.tsx` (moved from `Pointery.tsx`) - no Next import; navigates with the new `navigate` prop, default full page load (`window.location.assign`).
+- `src/Pointery.tsx` - thin App Router wrapper: `router.push` as `navigate` unless one is passed. Root `pointery` import unchanged for buyers.
+- `src/react.ts` + `exports["./react"]` - `pointery/react` entry (UI, resolver, validate, types). `next` peer is now optional (`peerDependenciesMeta`), so non-Next installs don't pull Next.
+- `bin/pointery.js` - `--check` anchor scan covers `app/`, `pages/` and `src/` (was `app/` only, so src-layout and Vite apps skipped the drift check silently).
+- Non-goals: Vue/Svelte/Angular; a second map-maker prompt (README tells non-Next users how to adapt it).
+- Docs: package README "Without the Next.js App Router" (React Router, Pages Router, Express wrapper for `createAskHandler`); root README "Frameworks".
+- Verified: `npm test` (new `test/react-entry.test.mjs`: no `next/*` in the `pointery/react` import graph, SSR render without an app router, `--check` finds `src/` anchors), lint, build; harness browser check: "how do I invite a teammate" soft-navigates to `/demo/contacts` with the guide open.

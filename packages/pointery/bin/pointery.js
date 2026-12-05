@@ -328,7 +328,8 @@ if (cmd === "init") {
     // with no rendered anchor (dead targets). Heuristic: static data-pointery
     // literals plus key: "..." literals (covers data-pointery={n.key} tables).
     try {
-      const appDir = path.join(cwd, "app");
+      // App Router (app/), Pages Router (pages/), Vite and src/-layout apps (src/).
+      const codeDirs = ["app", "pages", "src"].filter((d) => fs.existsSync(path.join(cwd, d)));
       const codeIds = new Set();
       const walk = (d) => {
         for (const f of fs.readdirSync(d, { withFileTypes: true })) {
@@ -340,10 +341,11 @@ if (cmd === "init") {
           for (const m of src.matchAll(/key\s*:\s*["']([a-z0-9][a-z0-9-]*)["']/g)) codeIds.add(m[1]);
         }
       };
-      if (fs.existsSync(appDir)) {
-        walk(appDir);
+      if (codeDirs.length) {
+        for (const d of codeDirs) walk(path.join(cwd, d));
+        const where = codeDirs.map((d) => d + "/**").join(", ");
         for (const id of codeIds) if (!ids.has(id)) problems.push(`code: data-pointery="${id}" has no entry in pointery.context.json`);
-        for (const id of ids) if (!codeIds.has(id)) problems.push(`entries: "${id}" has no data-pointery in app/** - stale or conditional anchor`);
+        for (const id of ids) if (!codeIds.has(id)) problems.push(`entries: "${id}" has no data-pointery in ${where} - stale or conditional anchor`);
       }
     } catch { /* unreadable tree - static checks above still apply */ }
     for (const e of validateConfigJson(readConfig(cwd))) problems.push("config: " + e);
