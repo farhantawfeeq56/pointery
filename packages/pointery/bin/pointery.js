@@ -1,11 +1,13 @@
 #!/usr/bin/env node
-// `npx pointery init` - drop starter files into the consumer's app.
+// `npx pointery` - drop starter files into the consumer's app (bare runs init).
 // Zero dependencies. Never overwrites without --force.
 import fs from "fs";
 import path from "path";
+import { spawnSync } from "child_process";
 
 const args = process.argv.slice(2);
-const cmd = args[0];
+// Bare `npx pointery` (or flags only) means init - no subcommand to remember.
+const cmd = args[0] === undefined || args[0].startsWith("-") ? "init" : args[0];
 const force = args.includes("--force");
 const check = args.includes("--check");
 const cwd = process.cwd();
@@ -248,14 +250,33 @@ if (cmd === "config" && args[1] === "--validate") {
   process.exit(errs.length ? 1 : 0);
 }
 
-if (cmd === "init") {
+// npx is enough: init installs the package when it is missing, using the
+// lockfile already in the project (falls back to npm). --no-install skips it.
+function pickManager(dir) {
+  if (fs.existsSync(path.join(dir, "pnpm-lock.yaml"))) return "pnpm add pointery";
+  if (fs.existsSync(path.join(dir, "yarn.lock"))) return "yarn add pointery";
+  if (fs.existsSync(path.join(dir, "bun.lockb")) || fs.existsSync(path.join(dir, "bun.lock"))) return "bun add pointery";
+  return "npm install pointery";
+}
+
+function ensureDep() {
+  if (args.includes("--no-install") || args.includes("--skip-install")) return;
+  let missing = false;
   try {
     const pkg = JSON.parse(fs.readFileSync(path.join(cwd, "package.json"), "utf8"));
     const deps = { ...(pkg.dependencies || {}), ...(pkg.devDependencies || {}) };
-    if (!deps.pointery && !fs.existsSync(path.join(cwd, "node_modules", "pointery"))) {
-      console.log("note: pointery is not installed here (npx ran without saving) - run: npm i pointery");
-    }
-  } catch { /* no package.json yet - starter files still apply */ }
+    missing = !deps.pointery && !fs.existsSync(path.join(cwd, "node_modules", "pointery"));
+  } catch { return; /* no package.json yet - starter files still apply */ }
+  if (!missing) return;
+  const installCmd = pickManager(cwd);
+  console.log("installing pointery via " + installCmd + "...");
+  const parts = installCmd.split(" ");
+  const r = spawnSync(parts[0], parts.slice(1), { stdio: "inherit", cwd });
+  if (r.status !== 0) console.log("could not auto-install pointery - run manually: npm i pointery");
+}
+
+if (cmd === "init") {
+  ensureDep();
   write("pointery.context.json", STARTER_CONTEXT);
   write("pointery.config.json", STARTER_CONFIG);
   write("POINTERY_PROMPT.md", STARTER_PROMPT);
@@ -330,6 +351,6 @@ if (cmd === "init") {
     process.exit(problems.length ? 1 : 0);
   }
 } else {
-  console.log("Usage: npx pointery init [--force] [--check] | npx pointery config --validate");
+  console.log("Usage: npx pointery [init] [--force] [--check] [--no-install] | npx pointery config --validate");
   process.exit(cmd ? 1 : 0);
 }

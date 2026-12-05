@@ -32,11 +32,13 @@ Loop: type → `/api/ask` → `{ spot, go, action, guide, plan, answer }` → UI
 ## Install
 
 ```bash
-npm i pointery
-npx pointery init
+npx pointery
 ```
 
-`init` writes `pointery.context.json`, `pointery.config.json`, `POINTERY_PROMPT.md` and a sync block in `AGENTS.md`.
+One step: `npx pointery` installs the `pointery` package when it is missing
+(skipped with `--no-install`) and writes `pointery.context.json`,
+`pointery.config.json`, `POINTERY_PROMPT.md` and a sync block in `AGENTS.md`.
+`init` is the same command written out (`npx pointery init --force` overwrites).
 
 ```tsx
 // app/layout.tsx - mount once, next to {children}
