@@ -2,13 +2,20 @@
 
 import { useEffect, useState } from "react";
 import { Figtree } from "next/font/google";
+import Image from "next/image";
 import Link from "next/link";
+import { BrandFullMini } from "./brand-full-mini";
 import { CopyButton } from "@/components/interior/copy-button";
 
 const figtree = Figtree({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
 });
+
+const ROAD = "/brand/winding-country-road-signpost.webp";
+const HAY = "/brand/golden-hay-bales.webp";
+const GATE = "/brand/golden-fields-beyond-gate.webp";
+const BARN = "/brand/golden-hour-barn-country.webp";
 
 const GUIDE_STEPS = [
   "Open your notebook.",
@@ -88,7 +95,7 @@ function Faq() {
 
 function Bento() {
   const card = "isolate rounded-3xl border border-black/8 bg-white p-7 shadow-[0_1px_2px_rgb(0_0_0/0.05)]";
-  const shot = "mt-5 flex h-72 w-full items-center justify-center overflow-hidden rounded-2xl bg-surface-muted p-4";
+  const shot = "relative mt-5 h-72 w-full overflow-hidden rounded-2xl";
   const [step, setStep] = useState(0);
   return (
     <>
@@ -100,6 +107,8 @@ function Bento() {
           Walk them through each step, inside the app without forcing them to read the docs
         </p>
         <div className={shot}>
+          <Image src={ROAD} alt="" aria-hidden fill className="object-cover" />
+          <div className="absolute inset-0 flex items-center justify-center bg-black/10 p-4">
             <div className="pointery-guide origin-center scale-[0.82]" role="dialog" aria-label="Walk me through tagging a note" style={{ position: "static", width: "240px" }}>
               <div className="pointery-guide-title">
                 Walk me through tagging a note <span>· {step + 1}/{GUIDE_STEPS.length}</span>
@@ -120,6 +129,7 @@ function Bento() {
                 )}
               </div>
             </div>
+          </div>
         </div>
       </div>
       <div className={`${card} flex flex-col`}>
@@ -130,6 +140,8 @@ function Bento() {
           </p>
         </div>
         <div className={shot}>
+          <Image src={HAY} alt="" aria-hidden fill className="object-cover" />
+          <div className="absolute inset-0 flex items-center justify-center bg-black/15 p-4">
             <div className="flex w-full max-w-[280px] items-center gap-2 rounded-2xl bg-white/95 p-2 shadow-lg backdrop-blur">
               <span
                 className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-black/5 text-lg leading-none text-black/70"
@@ -142,6 +154,7 @@ function Bento() {
                 ↑
               </span>
             </div>
+          </div>
         </div>
       </div>
       <div className={`${card} flex flex-col`}>
@@ -150,6 +163,8 @@ function Bento() {
           Let users finish the work without finding the button, major actions are done only after user confirmation.
         </p>
         <div className={shot}>
+          <Image src={GATE} alt="" aria-hidden fill className="object-cover" />
+          <div className="absolute inset-0 flex items-center justify-center bg-black/10 p-4">
             <div className="pointery-confirm origin-center scale-[0.82]" role="alertdialog" aria-label="Run this action?" style={{ position: "static", width: "240px" }}>
               <p>
                 <strong>Run this action?</strong>
@@ -160,6 +175,7 @@ function Bento() {
                 <button type="button" className="primary">Confirm</button>
               </div>
             </div>
+          </div>
         </div>
       </div>
       <div className={`${card} flex flex-col`}>
@@ -168,9 +184,12 @@ function Bento() {
           Give short answers to the users, right where the question was asked.
         </p>
         <div className={shot}>
+          <Image src={BARN} alt="" aria-hidden fill className="object-cover" />
+          <div className="absolute inset-0 flex items-center justify-center bg-black/15 p-4">
             <div className="pointery-toast" role="status" style={{ position: "static", transform: "none" }}>
               Pipeline is $20k across 4 open deals.
             </div>
+          </div>
         </div>
       </div>
     </div>
@@ -180,6 +199,7 @@ function Bento() {
 
 export default function Home() {
   const [scrolled, setScrolled] = useState(false);
+  const [heroReset, setHeroReset] = useState(0);
   const [highlightInstall, setHighlightInstall] = useState(false);
   const [year, setYear] = useState<number | null>(null);
 
@@ -274,6 +294,31 @@ export default function Home() {
           />
         </p>
         <p className="mx-auto mt-3 text-[13px] text-black/45">Free to use · Bring your own key · No data leaves your app</p>
+        <div className="relative mx-auto mt-10 w-full max-w-5xl overflow-hidden rounded-2xl border border-border shadow-[0_32px_80px_-32px_rgb(11_5_0/0.35)]">
+          <Image
+            src="/brand/vintage-biplane-fields.webp"
+            alt=""
+            aria-hidden
+            fill
+            priority
+            className="absolute inset-0 h-full w-full object-cover object-[50%_25%]"
+          />
+          <div className="relative flex h-[300px] items-center justify-center overflow-hidden px-4 md:h-[440px]">
+            <div className="relative origin-center sm:scale-95 md:scale-100">
+              <BrandFullMini key={heroReset} />
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => setHeroReset((n) => n + 1)}
+            title="Reset hero layout"
+            aria-label="Reset hero layout"
+            className="absolute bottom-3 right-3 z-10 hidden items-center gap-1.5 rounded-full border border-white/20 bg-black/35 px-3 py-1 text-xs font-medium text-white/85 backdrop-blur transition hover:bg-black/55 hover:text-white md:flex"
+          >
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /></svg>
+            Reset
+          </button>
+        </div>
       </div>
       {/* Questions bento */}
       <div id="questions" className="scroll-mt-20 px-6 pb-24">
