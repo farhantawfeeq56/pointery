@@ -73,6 +73,10 @@
     "llm": {
       "temperature": 0,
       "maxTokens": 300
+    },
+    "rateLimit": {
+      "windowMs": 60000,
+      "max": 60
     }
   }
 }

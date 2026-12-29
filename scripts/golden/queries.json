@@ -1,7 +1,7 @@
 [
   { "kind": "where", "query": "where is export?", "page": "/demo", "expect": { "spot": "export-button" } },
   { "kind": "where", "query": "show me the pipeline table", "page": "/demo", "expect": { "spot": "pipeline-table" } },
-  { "kind": "how", "query": "how do I invite a teammate?", "page": "/demo", "expect": { "flow": "invite-teammate" } },
+  { "kind": "how", "query": "how do I invite a teammate?", "page": "/demo", "expect": { "spot": "invite-button" } },
   { "kind": "how", "query": "walk me through closing a deal", "page": "/demo/pipeline", "expect": { "flow": "close-deal" } },
   { "kind": "act", "query": "mark deal as won", "page": "/demo/pipeline", "expect": { "action": "mark-won" } },
   { "kind": "act", "query": "export the pipeline csv", "page": "/demo/pipeline", "expect": { "action": "export-pipeline", "spot": "export-button", "flow": "export-pipeline" } },

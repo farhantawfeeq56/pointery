@@ -5,7 +5,7 @@
   "type": "object",
   "properties": {
     "$schema": { "type": "string" },
-    "trigger": { "type": "string", "description": "'+'-joined combo, e.g. shift+a. ctrl/cmd treated the same." },
+    "trigger": { "type": "string", "description": "'+'-joined combo, e.g. cmd+k (default). ctrl/cmd treated the same. Single-key or Shift+letter shortcuts can affect typing in app fields - prefer a modifier combo." },
     "theme": {
       "type": "object",
       "properties": {
@@ -143,6 +143,20 @@
             "maxTokens": { "type": "number" }
           },
           "additionalProperties": false
+        },
+        "rateLimit": {
+          "description": "Per-client fixed-window limit on /api/ask (defaults 60 per 60s). Set false to disable.",
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "windowMs": { "type": "number", "minimum": 1 },
+                "max": { "type": "number", "minimum": 1 }
+              },
+              "additionalProperties": false
+            },
+            { "const": false }
+          ]
         }
       },
       "additionalProperties": false

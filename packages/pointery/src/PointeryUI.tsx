@@ -1,133 +1,22 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { PointeryProps, PointeryResult, PointeryRouteOverride } from "./types.js";
-import { getSuggestions } from "./resolver.js";
+import type { PointeryProps, PointeryResult } from "./types.js";
+import {
+  actionSubject as subjectOfResult,
+  applyPointeryTheme,
+  fmt,
+  parseTrigger,
+  prettyTrigger,
+  pulse,
+  resolvePointeryConfig,
+  triggerMatches,
+} from "./ui-core.js";
+
+export { pulse, triggerMatches } from "./ui-core.js";
 
 type Toast = { id: number; text: string } | null;
 type GuideState = { title: string; steps: { text: string; go: string; spot: string; filter?: string }[]; i: number } | null;
-
-const DEFAULTS = {
-  trigger: "shift+a",
-  theme: { primary: "#00A878", radius: 14 },
-  position: "top" as const,
-  animation: "slide" as const,
-  suggestions: getSuggestions(),
-  allowActions: [],
-  labels: {
-    placeholder: 'Ask "where is export?" or "how do I invite?"',
-    empty: "No match - try “export”, “invite”, or “pipeline”.",
-    confirmTitle: "Run this action?",
-    asking: "Asking…",
-    blocked: "“{action}” needs approval - taking you there instead.",
-    done: "Completed “{action}”.",
-    unreachable: "Can't reach the helper - check your connection and try again. Error code: ASK_UNREACHABLE.",
-    missing: "Sorry - we can't locate that on this page.",
-    timeout: "That's taking too long - try again. Error code: ASK_TIMEOUT.",
-    badResponse: "Something's wrong on our end - unexpected reply. Error code: ASK_BAD_RESPONSE.",
-    emptyQuery: "Type anything to ask - I'll take it from there.",
-    guideComplete: "Guide completed.",
-    ambiguous: "Several rows match - showing “{title}”.",
-    confirmBody: "“{action}” needs your confirmation.",
-    back: "Back",
-    next: "Next",
-    doneBtn: "Done",
-    cancel: "Cancel",
-    confirmBtn: "Confirm",
-    fabLabel: "Ask Pointery",
-  },
-  endpoint: "/api/ask",
-  timing: { toastMs: 4200, pulseMs: 2600, closeMs: 160, focusMs: 30, navigateMs: 450, navigateIdleMs: 50, askMs: 30000 },
-  fab: true as boolean | string,
-  hiddenRoutes: ["/"],
-};
-
-// shortcut: {token} templates in labels - unknown tokens left as-is.
-const fmt = (t: string, vars: Record<string, string>) =>
-  t.replace(/\{(\w+)\}/g, (m, k) => vars[k] ?? m);
-
-export function pulse(key: string, filter?: string, ms = 2600) {
-  // Toast-friendly row title: join cells, not raw textContent (which glues words).
-  const rowTitle = (row: Element) => {
-    const cells = Array.from(row.querySelectorAll("td, th"))
-      .map((c) => (c.textContent ?? "").trim())
-      .filter(Boolean);
-    const text = cells.length ? cells.join(" · ") : ((row.textContent ?? "").trim().replace(/\s+/g, " "));
-    return text.slice(0, 60);
-  };
-  requestAnimationFrame(() => {
-    const el = document.querySelector(`[data-pointery="${key}"]`);
-    if (!el) {
-      // shortcut: dev-only console line names the dead anchor; users get the toast via pointery:missing.
-      if (process.env.NODE_ENV !== "production") console.warn(`[pointery] missing anchor "${key}" - no data-pointery in rendered DOM`);
-      window.dispatchEvent(new CustomEvent("pointery:missing", { detail: key }));
-      return;
-    }
-    // rows:true container + filter: pulse the matching row, else the container.
-    let target: Element = el;
-    const needle = filter?.trim().toLowerCase();
-    if (needle) {
-      const rows = el.querySelectorAll("tr, li, [role=row]");
-      const pool: Element[] = rows.length ? Array.from(rows) : Array.from(el.children);
-      const hits = pool.filter((n) => (n.textContent ?? "").toLowerCase().includes(needle));
-      if (hits.length > 1) {
-        // Close together (one unbroken run): a single ring around the group -
-        // box-shadow/outline don't paint reliably on individual table rows.
-        const parent = hits[0].parentElement;
-        const order = parent ? Array.from(parent.children) : [];
-        const at = hits.map((h) => order.indexOf(h));
-        const run = parent !== null && at.every((i) => i >= 0) && Math.max(...at) - Math.min(...at) + 1 === hits.length;
-        const title = rowTitle(hits[0]);
-        if (title) window.dispatchEvent(new CustomEvent("pointery:ambiguous", { detail: title }));
-        if (!run) {
-          // Scattered matches: pulse each one where it stands.
-          const first = hits[0];
-          first.scrollIntoView({ behavior: "smooth", block: "center" });
-          for (const h of hits) h.classList.remove("pointery-pulse");
-          // restart animation
-          void document.body.offsetWidth;
-          for (const h of hits) h.classList.add("pointery-pulse");
-          window.setTimeout(() => {
-            for (const h of hits) h.classList.remove("pointery-pulse");
-          }, ms);
-          return;
-        }
-        // run: target stays the container - one ring around the whole group.
-      } else if (hits[0]) target = hits[0];
-    }
-    target.scrollIntoView({ behavior: "smooth", block: "center" });
-    target.classList.remove("pointery-pulse");
-    // restart animation
-    void (target as HTMLElement).offsetWidth;
-    target.classList.add("pointery-pulse");
-    window.setTimeout(() => target.classList.remove("pointery-pulse"), ms);
-  });
-}
-
-// trigger format: "+"-joined combo, e.g. "shift+a", "cmd+k", "ctrl+shift+p".
-// ctrl/cmd are treated as the same primary mod so presets work cross-platform.
-function parseTrigger(t: string) {
-  const parts = t.toLowerCase().split("+").map((s) => s.trim()).filter(Boolean);
-  const key = parts.pop() ?? "";
-  return {
-    key,
-    shift: parts.includes("shift"),
-    mod: parts.includes("ctrl") || parts.includes("cmd") || parts.includes("meta") || parts.includes("control") || parts.includes("command"),
-    alt: parts.includes("alt") || parts.includes("opt") || parts.includes("option"),
-  };
-}
-
-function triggerMatches(e: KeyboardEvent, trigger: string) {
-  const t = parseTrigger(trigger);
-  if (!t.key || e.key.toLowerCase() !== t.key) return false;
-  // single-char triggers (e.g. "?") need shift to type - don't require it off.
-  if (!(t.key.length === 1 && !t.mod && !t.alt)) {
-    if (e.shiftKey !== t.shift) return false;
-  }
-  if (e.altKey !== t.alt) return false;
-  if (e.ctrlKey || e.metaKey ? !t.mod : t.mod) return false;
-  return true;
-}
 
 // Full page load: works everywhere, but drops in-page state (an open guide).
 // Pass `navigate` from your router for client-side navigation.
@@ -136,22 +25,7 @@ const hardNavigate = (href: string) => { window.location.assign(href); };
 /** Router-free `<Pointery/>`. `pointery` (Next App Router) wraps this with
  *  `next/navigation`; `pointery/react` exports it as-is for any React app. */
 export function PointeryUI(props: PointeryProps) {
-  // Per-page override: exact path wins, `"/demo/*"` matches anything under it (longest first).
-  const here = props.route ?? (typeof window !== "undefined" ? window.location.pathname : undefined);
-  let over: PointeryRouteOverride = {};
-  if (here && props.routes) {
-    if (props.routes[here]) over = props.routes[here];
-    else for (const k of Object.keys(props.routes).sort((a, b) => b.length - a.length))
-      if (k.endsWith("/*") && here.startsWith(k.slice(0, -1))) { over = props.routes[k]; break; }
-  }
-  const base = { ...props, ...over };
-  const cfg = {
-    ...DEFAULTS, ...base,
-    theme: { ...DEFAULTS.theme, ...props.theme, ...over.theme },
-    labels: { ...DEFAULTS.labels, ...props.labels, ...over.labels },
-    timing: { ...DEFAULTS.timing, ...props.timing, ...over.timing },
-    closed: { ...props.closed, ...over.closed },
-  };
+  const cfg = resolvePointeryConfig(props);
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
   const [toast, setToast] = useState<Toast>(null);
@@ -187,18 +61,7 @@ export function PointeryUI(props: PointeryProps) {
   const themeKey = JSON.stringify([cfg.theme.primary, cfg.theme.accent, cfg.theme.background, cfg.theme.text, cfg.theme.border, cfg.theme.radius, cfg.theme.fontFamily, cfg.zIndex, cfg.paletteWidth, cfg.overlayBlur, cfg.cssVars]);
   // apply theme vars (+ white-label passthrough)
   useEffect(() => {
-    const root = document.documentElement;
-    if (cfg.theme.primary) root.style.setProperty("--pointery-primary", cfg.theme.primary);
-    if (cfg.theme.accent) root.style.setProperty("--pointery-accent", cfg.theme.accent);
-    if (cfg.theme.background) root.style.setProperty("--color-surface", cfg.theme.background);
-    if (cfg.theme.text) root.style.setProperty("--color-text-primary", cfg.theme.text);
-    if (cfg.theme.border) root.style.setProperty("--color-border", cfg.theme.border);
-    if (cfg.theme.radius != null) root.style.setProperty("--pointery-radius", `${cfg.theme.radius}px`);
-    if (cfg.theme.fontFamily) root.style.setProperty("--pointery-font", cfg.theme.fontFamily);
-    if (cfg.zIndex != null) root.style.setProperty("--pointery-z", String(cfg.zIndex));
-    if (cfg.paletteWidth != null) root.style.setProperty("--pointery-width", `${cfg.paletteWidth}px`);
-    if (cfg.overlayBlur != null) root.style.setProperty("--pointery-overlay-blur", `${cfg.overlayBlur}px`);
-    if (cfg.cssVars) for (const [k, v] of Object.entries(cfg.cssVars)) root.style.setProperty(k.startsWith("--") ? k : `--pointery-${k}`, v);
+    applyPointeryTheme(cfg);
   // eslint-disable-next-line react-hooks/exhaustive-deps -- themeKey covers every value read above
   }, [themeKey]);
 
@@ -218,6 +81,15 @@ export function PointeryUI(props: PointeryProps) {
     window.addEventListener("pointery:missing", onMissing);
     return () => window.removeEventListener("pointery:missing", onMissing);
   }, [say, cfg.labels.missing]);
+
+  // Single-key triggers can clash with typing in app fields - warn once in dev.
+  useEffect(() => {
+    if (process.env.NODE_ENV === "production") return;
+    const t = parseTrigger(cfg.trigger);
+    if (t.key.length === 1 && !t.mod && !t.alt) {
+      console.warn(`[pointery] trigger "${cfg.trigger}" is a single-key shortcut - it can affect typing if your app has text fields. Prefer a modifier combo like "cmd+k".`);
+    }
+  }, [cfg.trigger]);
 
   // Esc always closes; cfg.trigger toggles - even while typing in the palette.
   useEffect(() => {
@@ -294,14 +166,7 @@ export function PointeryUI(props: PointeryProps) {
       }
       // Allowlist is enforced up front - blocked actions never execute.
       // Full action sentence: the row record reads inside the label ("Mark deal Acme as Won"), then the anchor ("on Pipeline table").
-      const subjectOf = () => {
-        const label = data.actionLabel ?? data.hint ?? data.action ?? "";
-        const record = (data.filter ?? "").trim();
-        const named = record
-          ? (/\bdeal\b/i.test(label) ? label.replace(/\bdeal\b/i, (m) => `${m} ${record}`) : `${label} (${record})`)
-          : label;
-        return named + (data.actionTarget ? ` on ${data.actionTarget}` : "");
-      };
+      const subjectOf = () => subjectOfResult(data);
       // Not allowlisted: tell the user, navigate if there's a destination - otherwise stop right here.
       if (data.action && !cfg.allowActions.includes(data.action)) {
         say(fmt(cfg.labels.blocked!, { action: subjectOf() }));
@@ -333,14 +198,8 @@ export function PointeryUI(props: PointeryProps) {
   const shut = cfg.closed === undefined && cfg.fab === false;
   const icon = closed.icon ?? legacyGlyph ?? "?";
   const label = closed.label ?? "Ask";
-  const prettyTrigger = cfg.trigger
-    .split("+").map((p) => p.trim()).filter(Boolean)
-    .map((p) =>
-      p === "shift" ? "⇧" : p === "ctrl" || p === "control" ? "Ctrl" :
-      p === "cmd" || p === "meta" || p === "command" ? "⌘" :
-      p === "alt" || p === "opt" || p === "option" ? "Alt" : p.toUpperCase()
-    ).join(" ");
-  const hint = closed.hint ?? prettyTrigger;
+  const pretty = prettyTrigger(cfg.trigger);
+  const hint = closed.hint ?? pretty;
   const showHint = closed.showHint ?? true;
   // Image icons (buyer logo): absolute/remote/data URLs render as <img>, else text glyph.
   const isImg = /^(https?:\/\/|data:|blob:|\/)/.test(icon);

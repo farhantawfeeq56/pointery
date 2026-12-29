@@ -64,7 +64,7 @@ export type PointeryContext = {
 export type PointeryCandidates = Pick<PointeryContext, "entries" | "flows" | "actions">;
 
 export type PointeryResult = {
-  /** Stable support code (e.g. LLM_NOT_CONFIGURED) - the human sentence rides in `answer`. */
+  /** Stable support code (e.g. LLM_REQUEST_FAILED) - the human sentence rides in `answer`. */
   error?: string;
   spot?: string;
   go?: string;
@@ -157,7 +157,7 @@ export type PointeryLabels = {
 };
 
 export type PointeryProps = {
-  trigger?: string; // any "+"-joined combo, e.g. "shift+a" (default) or "ctrl+shift+p" - ctrl/cmd treated the same
+  trigger?: string; // any "+"-joined combo, e.g. "cmd+k" (default) or "ctrl+shift+p" - ctrl/cmd treated the same
   theme?: PointeryTheme;
   /** Extra `--pointery-*` overrides (keys may include the prefix or not). */
   cssVars?: Record<string, string>;
@@ -206,7 +206,7 @@ export type PointeryRouteOverride = Pick<
   | "suggestions" | "allowActions" | "labels" | "endpoint"
 >;
 
-/** Customer's own LLM endpoint. Required at runtime - the handler 503s without it. OpenAI-compatible is the default wire (`{ model, messages }`); native Anthropic Messages / Gemini `generateContent` URLs are auto-detected from the host - same shape, no extra config. `model` passes through verbatim: copy the exact id from the provider dashboard (`gpt-4o-mini`, `claude-3-5-haiku-latest`, `gemini-2-flash`, `anthropic/claude-3-5-haiku` via OpenRouter, …). Key and cost are theirs. */
+/** Customer's own LLM endpoint. Optional: without `url` + `key` + `model` the handler stays keyword-only (local hits still work, misses return `{}`). OpenAI-compatible is the default wire (`{ model, messages }`); native Anthropic Messages / Gemini `generateContent` URLs are auto-detected from the host - same shape, no extra config. `model` passes through verbatim: copy the exact id from the provider dashboard (`gpt-4o-mini`, `claude-3-5-haiku-latest`, `gemini-2-flash`, `anthropic/claude-3-5-haiku` via OpenRouter, …). Key and cost are theirs. */
 export type PointeryLLMAdapter = {
   url: string;
   key?: string;
@@ -228,6 +228,8 @@ export type AskHandlerOptions = {
   limits?: { queryMax?: number; planMax?: number };
   /** LLM-response cache (defaults 5 min / 200 entries; ttlMs 0 disables). */
   cache?: { ttlMs?: number; max?: number };
+  /** Per-client fixed-window limit on POSTs (defaults 60 per 60s; in memory per handler). Set to false to disable. */
+  rateLimit?: { windowMs?: number; max?: number } | false;
   /** Return a result to short-circuit (e.g. block demo routes in prod), or null to continue. */
   guard?: (query: string, local: PointeryResult) => PointeryResult | null;
 };

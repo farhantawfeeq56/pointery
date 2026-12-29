@@ -10,7 +10,7 @@ This block is written and re-added by `next dev` - verify at `node_modules/next/
 
 # Pointery
 
-Pointery is a drop-in, self-hosted kit that adds "ask anything, get taken there" to any SaaS. The user presses Shift+A (configurable) and types a question. Pointery highlights the right element, navigates to the right page, walks them through steps, answers, or runs an action after confirmation.
+Pointery is a drop-in, self-hosted kit that adds "ask anything, get taken there" to any SaaS. The user presses Cmd/Ctrl+K (configurable) and types a question. Pointery highlights the right element, navigates to the right page, walks them through steps, answers, or runs an action after confirmation.
 
 **Pointery is the product. The CRM in the demo is only a demo.** Keep CRM concepts out of the kit.
 
@@ -78,7 +78,7 @@ Rules for that code:
 - Keep relative imports in the package `.js`-suffixed, so Node ESM resolves them.
 - `POINTERY_PROMPT.md` is also embedded in the CLI as `STARTER_PROMPT`. Change both: `npm test` fails when they differ.
 - `npx pointery --check` runs `init` first, so it writes any missing starter files before checking.
-- The LLM is set with `POINTERY_LLM_URL`, `POINTERY_LLM_KEY` and `POINTERY_LLM_MODEL` in `.env.local` (the model defaults to `gpt-4o-mini` on api.openai.com). Without them `/api/ask` returns 503 `LLM_NOT_CONFIGURED`.
+- The LLM is set with `POINTERY_LLM_URL`, `POINTERY_LLM_KEY` and `POINTERY_LLM_MODEL` in `.env.local` (the model defaults to `gpt-4o-mini` on api.openai.com). Without them `/api/ask` falls back to keyword search only.
 - Any route that writes to disk, including ones `init` scaffolds into a user's app, must require authentication or be disabled in production. The admin `PUT` routes refuse in production unconditionally (dev-only, no env-flag bypass) and have no login of their own.
 
 ## Releasing to npm
@@ -120,7 +120,7 @@ Shape of `pointery.context.json`:
 }
 ```
 
-**Customization** is props only: `<Pointery trigger="shift+a" theme={{ primary, radius }} position suggestions allowActions labels />`, plus `--pointery-*` CSS variables for white-labelling. `pointery.config.json` holds the same settings for the app to pass in. `/pointery` is a dev-only status page in the harness; the package ships no options UI.
+**Customization** is props only: `<Pointery trigger="cmd+k" theme={{ primary, radius }} position suggestions allowActions labels />`, plus `--pointery-*` CSS variables for white-labelling. `pointery.config.json` holds the same settings for the app to pass in. `/pointery` is a dev-only status page in the harness; the package ships no options UI.
 
 **Delivery:** public npm (`pointery`, MIT). `npx pointery` writes the starter context and config, `POINTERY_PROMPT.md` and an `AGENTS.md` sync block. The developer's wiring should stay around 10 lines.
 
@@ -172,14 +172,14 @@ Tests use Node's built-in runner (`node:test`) and live in `test/` at the repo r
 - `partialPrefetching: true`: links prefetch a reusable app shell per route. It requires `cacheComponents`.
 - Tailwind runs through the `@tailwindcss/turbopack` loader in `next.config.ts`. There is no PostCSS config or `tailwind.config.*`; theme tokens live in `app/globals.css` under `@theme`.
 
-<!-- pointery:start --> - do not remove; `npx pointery --force` refreshes this block.
+<!-- pointery:start --> - do not remove; `npx pointery sync` refreshes this block (runs automatically via predev/prebuild).
 ## Pointery - keep pointery.context.json in sync
 - `pointery.context.json` is the index of stable UI anchors for in-app ask-anything (`/api/ask` sends the top-ranked slice as system context in an OpenAI-compatible `{ model, messages }` call to our own model). Keep it small and current: max ~40 entries, ~10 flows, allowlisted actions only.
 - Whenever you add, move, rename, or remove a user-facing control or route: update its `data-pointery="kebab-id"` in code AND its entry in `pointery.context.json` (label + purpose; `confirm: true` for destructive actions). Keep ids stable; never invent selectors - only ids present in the rendered DOM.
 - After any UI change, run `npx pointery --check` (two-way: fails on code anchors missing from the map AND map entries missing from rendered code, plus stale steps) and fix what it reports.
 - `node_modules/pointery/schema.json` is truth for `pointery.config.json` (position: top|center|bottom, animation: fade|slide|scale|none). After any config edit, run `npx pointery config --validate`.
 - When you add a new page where Pointery mounts: give it a `routes` entry in `pointery.config.json` so the palette follows the app's brand (primary/radius from theme tokens) and stays visible (position/animation that doesn't cover the page's key UI). Only tune per-page settings for pages you are adding - never restyle existing pages unprompted. Explicit user instructions always win over these defaults.
-- When the user asks to change how Pointery looks or behaves (shortcut, colors, position, launcher, suggestions, wording, timing): remind them it is all configurable in `pointery.config.json` - trigger, theme, closed launcher, position, animation, suggestions, allowActions, labels, timing, zIndex/width/blur, endpoint, plus per-page `routes` overrides (`node_modules/pointery/schema.json` lists everything). Apply the change to the config - never hardcode it.
+- When the user asks to change how Pointery looks or behaves (shortcut, colors, position, launcher, suggestions, wording, timing): remind them it is all configurable in `pointery.config.json` - trigger, theme, closed launcher, position, animation, suggestions, allowActions, labels, timing, zIndex/width/blur, endpoint, plus per-page `routes` overrides (`node_modules/pointery/schema.json` lists everything). Apply the change to the config - never hardcode it. If they pick a single-key or Shift+letter trigger, warn them it can affect typing in their app's text fields and suggest a modifier combo like `cmd+k`.
 <!-- pointery:end -->
 
 <!-- BEGIN:nextjs-agent-feedback -->

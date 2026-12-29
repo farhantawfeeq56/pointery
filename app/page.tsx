@@ -34,7 +34,7 @@ const FAQS = [
   },
   {
     q: "Do I need my own LLM key?",
-    a: "Yes, bring your own key. The LLM call stays server-side in your /api/ask route using an OpenAI-compatible endpoint. Without a URL, the bundled keyword resolver answers so the demo still works.",
+    a: "Optional. The LLM call stays server-side in your /api/ask route using an OpenAI-compatible endpoint. Without a key, keyword search still answers local matches.",
   },
   {
     q: "Does any data go to Pointery?",

@@ -5,12 +5,12 @@ import rawConfig from "@/pointery.config.json";
 import { isDemoEnabled } from "@/lib/demo";
 
 const context = rawContext as PointeryContext;
-const brain = (rawConfig as { brain?: { retrieve?: { entries?: number; flows?: number; actions?: number }; limits?: { queryMax?: number; planMax?: number }; cache?: { ttlMs?: number; max?: number }; llm?: { temperature?: number; maxTokens?: number } } }).brain ?? {};
+const brain = (rawConfig as { brain?: { retrieve?: { entries?: number; flows?: number; actions?: number }; limits?: { queryMax?: number; planMax?: number }; cache?: { ttlMs?: number; max?: number }; llm?: { temperature?: number; maxTokens?: number }; rateLimit?: { windowMs?: number; max?: number } | false } }).brain ?? {};
 
-// BYOK seam (required): POINTERY_LLM_URL + POINTERY_LLM_KEY forward
+// BYOK seam (optional): POINTERY_LLM_URL + POINTERY_LLM_KEY forward
 // { query, candidates, page } (top-ranked slice, never the whole file)
 // to the customer's own model endpoint (their key, their cost).
-// Nothing goes to Pointery. Missing env fails closed with a 503.
+// Nothing goes to Pointery. Missing env runs keyword-only (no LLM).
 // Tuning (retrieve/limits/cache/temperature) lives in pointery.config.json `brain`.
 export const POST = createAskHandler(context, {
   llm: {
@@ -23,6 +23,7 @@ export const POST = createAskHandler(context, {
   retrieve: brain.retrieve,
   limits: brain.limits,
   cache: brain.cache,
+  rateLimit: brain.rateLimit,
   guard: (_query, local) =>
     // Never navigate into the demo CRM when it's disabled (production).
     !isDemoEnabled() && (local.go?.startsWith("/demo") || local.guide)

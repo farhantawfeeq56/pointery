@@ -39,10 +39,21 @@ test("root pointery still navigates with next/navigation", () => {
   assert.ok(bareImports("index.js").has("next/navigation"));
 });
 
-test("package exports pointery/react and next is an optional peer", () => {
+test("package exports pointery/react and pointery/vanilla; next and react are optional peers", () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(pkgDir, "package.json"), "utf8"));
   assert.equal(pkg.exports["./react"].default, "./dist/react.js");
+  assert.equal(pkg.exports["./vanilla"].default, "./dist/vanilla.js");
   assert.equal(pkg.peerDependenciesMeta?.next?.optional, true);
+  assert.equal(pkg.peerDependenciesMeta?.react?.optional, true);
+  assert.equal(pkg.peerDependenciesMeta?.["react-dom"]?.optional, true);
+});
+
+test("pointery/vanilla imports without React and rejects SSR clearly", async () => {
+  const mod = await import("../packages/pointery/dist/vanilla.js");
+  assert.equal(typeof mod.createPointery, "function");
+  assert.throws(() => mod.createPointery(), /needs a browser DOM/);
+  const src = fs.readFileSync(path.join(pkgDir, "dist", "vanilla.js"), "utf8");
+  assert.doesNotMatch(src, /from ["']react/);
 });
 
 test("--check finds anchors under src/ (Vite layout)", () => {

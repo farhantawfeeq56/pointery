@@ -4,6 +4,7 @@
 import fs from "fs";
 import path from "path";
 import { spawnSync } from "child_process";
+import { createHash } from "crypto";
 
 const args = process.argv.slice(2);
 // Bare `npx pointery` (or flags only) means init - no subcommand to remember.
@@ -28,7 +29,7 @@ const STARTER_CONTEXT = {
 
 const STARTER_CONFIG = {
   "$schema": "./node_modules/pointery/schema.json",
-  trigger: "shift+a",
+  trigger: "cmd+k",
   theme: { primary: "#00A878", radius: 14 },
   position: "top",
   animation: "slide",
@@ -53,6 +54,7 @@ const STARTER_CONFIG = {
     limits: { queryMax: 200, planMax: 4 },
     cache: { ttlMs: 300000, max: 200 },
     llm: { temperature: 0, maxTokens: 300 },
+    rateLimit: { windowMs: 60000, max: 60 },
   },
 };
 
@@ -104,9 +106,9 @@ const STARTER_PROMPT = `# POINTERY_PROMPT.md - the map-maker (ships with \`npx p
 
 Paste this into your coding agent (Cursor / Claude / Copilot). It scans your
 app and fills \`pointery.context.json\` - the ship-time index of stable UI anchors
-your LLM ranks on every ask (\`/api/ask\` sends the top-ranked slice as system
-context in an OpenAI-compatible \`{ model, messages }\` call to your own model - the LLM is required, there is no
-keyless mode). Re-run whenever your UI changes.
+your LLM (or keyword resolver) ranks on every ask (\`/api/ask\` sends the top-ranked
+slice as system context in an OpenAI-compatible \`{ model, messages }\` call to your own model when
+configured - without a key, keyword search still works). Re-run whenever your UI changes.
 
 ---
 
@@ -150,51 +152,81 @@ keyless mode). Re-run whenever your UI changes.
 >      the server drops it otherwise, and the keyword fallback never sets it.
 > 4. Keep it small: max ~40 entries, ~10 flows, only allowlisted actions.
 >    Delete stale ids for removed UI.
-> 5. Run \`npx pointery --check\` and fix whatever it reports (two-way:
+> 5. Config - ask me BEFORE changing anything in \`pointery.config.json\`.
+>    Never write or edit that file first: tell me what's configurable there,
+>    each with your proposed value for THIS app and why in a few words, then
+>    ask me item by item ("should I put trigger \`cmd+k\`, primary #235789,
+>    radius 14, position top, closed variant pill, ...?") and wait for my
+>    answer. Write only the values I approve, and keep every key the starter
+>    sets. The knobs:
+>    - \`trigger\`: ALWAYS ask, never pick it for me (default \`cmd+k\`). If I pick
+>      a single key or Shift+letter, tell me it can affect typing in my app's
+>      text fields and suggest a modifier combo like \`cmd+k\`.
+>    - \`theme\`, copy and \`timing\`: get context from my existing design system
+>      (CSS vars, Tailwind theme, tokens, type scale) and propose \`primary\`,
+>      \`accent\`, \`background\`, \`text\`, \`border\`, \`radius\`, \`fontFamily\`, plus
+>      \`timing\` values that match my app's motion feel, and \`suggestions\` /
+>      \`labels\` copy in my app's voice - say which token each value came from.
+>      \`suggestions\` = 3-5 real questions for THIS app built from the entry
+>      labels and flow titles you just indexed (the palette shows them as its
+>      default list) - never the "export" placeholder if the app has no export;
+>      rewrite the starter \`labels\` (placeholder, empty, confirm…) the same way.
+>    - \`closed\` launcher: explain first what it is - the button/hint that sits
+>      in the corner while the palette is closed - then the 5 \`variant\` shapes:
+>      fab (floating circle), pill (labeled floating button), tab (edge tab),
+>      helper (small avatar row), ghost (hint-only, no button) - default fab -
+>      plus \`icon\`, \`label\`, \`hint\`, \`showHint\`. Set the shape I pick properly.
+>    - \`position\` (top|center|bottom) and \`animation\` (fade|slide|scale|none):
+>      recommend one global setting or per-page \`routes\` overrides and say why
+>      (e.g. a page whose key UI the palette or launcher would cover).
+>    - Scope - \`hiddenRoutes\`, per-page \`routes\`, \`allowActions\`: infer from my
+>      code where you can (public/marketing routes to hide, real safe actions,
+>      destructive ones \`confirm:true\`) and ask me to confirm; ask me directly
+>      when it can't be inferred.
+>    - \`zIndex\`, \`paletteWidth\`, \`overlayBlur\`, \`endpoint\` and \`brain\`
+>      (\`retrieve\`, \`limits\`, \`cache\`, \`llm.temperature\`, \`llm.maxTokens\`):
+>      pick sensible defaults yourself, no need to ask.
+>    - \`brain.rateLimit\` (protects my LLM bill from one visitor spamming
+>      \`/api/ask\`): ALWAYS ask me how many asks per minute each visitor may
+>      make, or whether to turn it off - propose 60 per minute as the default.
+>      Write \`{ "windowMs": 60000, "max": N }\` or \`false\` to disable.
+>    \`node_modules/pointery/schema.json\` is truth for every key and allowed
+>    value; run \`npx pointery config --validate\` after any config edit. On
+>    re-runs (UI changed later) ask again only if you're about to change a
+>    config value.
+> 6. Run \`npx pointery --check\` and fix whatever it reports (two-way:
 >    code anchors with no map entry AND map entries with no rendered anchor,
 >    plus guide steps pointing at missing targets, live \`$\` data, bloated maps
 >    (max ~40 entries, ~10 flows), instruction-style \`for\` text,
->    or config errors - unknown keys, bad enums). \`node_modules/pointery/schema.json\` is truth
->    for \`pointery.config.json\`: position is top|center|bottom, animation is
->    fade|slide|scale|none. Run \`npx pointery config --validate\` after any config edit.
-> 6. Brain (my key, my bill, required - one step): walk me through it - add \`POINTERY_LLM_URL\` (my model endpoint: OpenAI-compatible chat-completions URL, or native Anthropic \`…/v1/messages\` / Gemini \`…:generateContent\` - auto-detected), \`POINTERY_LLM_KEY\`, AND \`POINTERY_LLM_MODEL\` (exact model id as the provider spells it: \`gpt-4o-mini\`, \`claude-3-5-haiku-latest\`, \`gemini-2-flash\`, …) to \`.env.local\` together, restart dev, and
->    verify with a real question built from THIS map (a flow title or entry label you just indexed - never the "export" placeholder if the app has no export). Without all three, \`/api/ask\` fails closed (503). OpenAI defaults the model to \`gpt-4o-mini\` when unset; every other provider needs it. Never print or commit the key.
-> 7. First-run copy: set \`suggestions\` to 3-5 real questions for THIS app, built
->    from the entry labels and flow titles you just indexed (the palette
->    shows them as its default list) - never the "export" placeholder if
->    the app has no export - and rewrite the starter \`labels\` placeholder/empty
->    copy the same way; then tell me the launcher comes in 5 shapes
->    (\`closed.variant\`: fab circle, pill labeled button, tab edge tab, helper
->    avatar row, ghost hint-only - default fab), set the one I pick, and re-run
->    step 5 plus \`npx pointery config --validate\`.
+>    or config errors - unknown keys, bad enums).
+> 7. Brain (my key, my bill, optional but recommended - one step): walk me through it - add \`POINTERY_LLM_URL\` (my model endpoint: OpenAI-compatible chat-completions URL, or native Anthropic \`…/v1/messages\` / Gemini \`…:generateContent\` - auto-detected), \`POINTERY_LLM_KEY\`, AND \`POINTERY_LLM_MODEL\` (exact model id as the provider spells it: \`gpt-4o-mini\`, \`claude-3-5-haiku-latest\`, \`gemini-2-flash\`, …) to \`.env.local\` together, restart dev, and
+>    verify with a real question built from THIS map (a flow title or entry label you just indexed - never the "export" placeholder if the app has no export). Without all three, \`/api/ask\` stays keyword-only (local matches still work, misses return no match). OpenAI defaults the model to \`gpt-4o-mini\` when unset; every other provider needs it. Never print or commit the key.
 >
 > Then show me the wiring diff: \`pointery.config.json\` is truth - mount \`<Pointery/>\` once in \`layout.tsx\`
 > via a client wrapper (e.g. \`components/pointery-wrapper.tsx\`) that passes the config file as props and listens for
 > \`pointery:config\`, gated off marketing pages (wrapper returns null on
 > \`/\`, or mount only in the \`(app)\` group layout). Keep every key the starter sets
-> (\`trigger, theme, position, animation, suggestions, allowActions, hiddenRoutes, closed, endpoint, timing, brain\`) flowing through - don't drop keys to match a shorter snippet. Sync the palette to my
-> brand at init: lift my primary color and corner radius from my theme /
-> tokens into \`pointery.config.json\` (props only override it where you explicitly pass them), so it looks native on day one. Ensure
-> \`/api/ask\` calls \`createAskHandler(context, { llm: { url, key, model }, retrieve, limits, cache })\`
-> with \`retrieve/limits/cache\` (plus \`llm.temperature/maxTokens\`) read from \`pointery.config.json\` \`brain\`
-> (required - no keyless mode; never strip tuning to match a shorter snippet), and confirm \`npx pointery --check\` is clean, done.
+> (\`trigger, theme, position, animation, suggestions, allowActions, hiddenRoutes, closed, endpoint, timing, brain\`) flowing through - don't drop keys to match a shorter snippet. Theme values in \`pointery.config.json\` are the ones I approved in step 5 (props only override it where you explicitly pass them). Ensure
+> \`/api/ask\` calls \`createAskHandler(context, { llm: { url, key, model }, retrieve, limits, cache, rateLimit })\`
+> with \`retrieve/limits/cache/rateLimit\` (plus \`llm.temperature/maxTokens\`) read from \`pointery.config.json\` \`brain\`
+> (keep the \`llm\` block and env wiring; without the key the handler stays keyword-only - never strip tuning to match a shorter snippet), and confirm \`npx pointery --check\` is clean, done.
 
 **Rules for the agent:** no fake selectors, \`confirm:true\` on destructive,
-re-run on UI change.
+ask before writing \`pointery.config.json\`, re-run on UI change.
 `;
 
 // Persistent rule for the buyer's AGENTS.md: every prod UI change keeps the
 // context file in sync, so the LLM never answers from a stale map.
 const AGENTS_START = "<!-- pointery:start -->";
 const AGENTS_END = "<!-- pointery:end -->";
-const AGENTS_BLOCK = `${AGENTS_START} - do not remove; \`npx pointery --force\` refreshes this block.
+const AGENTS_BLOCK = `${AGENTS_START} - do not remove; \`npx pointery sync\` refreshes this block (runs automatically via predev/prebuild).
 ## Pointery - keep pointery.context.json in sync
 - \`pointery.context.json\` is the index of stable UI anchors for in-app ask-anything (\`/api/ask\` sends the top-ranked slice as system context in an OpenAI-compatible \`{ model, messages }\` call to our own model). Keep it small and current: max ~40 entries, ~10 flows, allowlisted actions only.
 - Whenever you add, move, rename, or remove a user-facing control or route: update its \`data-pointery="kebab-id"\` in code AND its entry in \`pointery.context.json\` (label + purpose; \`confirm: true\` for destructive actions). Keep ids stable; never invent selectors - only ids present in the rendered DOM.
 - After any UI change, run \`npx pointery --check\` (two-way: fails on code anchors missing from the map AND map entries missing from rendered code, plus stale steps) and fix what it reports.
 - \`node_modules/pointery/schema.json\` is truth for \`pointery.config.json\` (position: top|center|bottom, animation: fade|slide|scale|none). After any config edit, run \`npx pointery config --validate\`.
 - When you add a new page where Pointery mounts: give it a \`routes\` entry in \`pointery.config.json\` so the palette follows the app's brand (primary/radius from theme tokens) and stays visible (position/animation that doesn't cover the page's key UI). Only tune per-page settings for pages you are adding - never restyle existing pages unprompted. Explicit user instructions always win over these defaults.
-- When the user asks to change how Pointery looks or behaves (shortcut, colors, position, launcher, suggestions, wording, timing): remind them it is all configurable in \`pointery.config.json\` - trigger, theme, closed launcher, position, animation, suggestions, allowActions, labels, timing, zIndex/width/blur, endpoint, plus per-page \`routes\` overrides (\`node_modules/pointery/schema.json\` lists everything). Apply the change to the config - never hardcode it.
+- When the user asks to change how Pointery looks or behaves (shortcut, colors, position, launcher, suggestions, wording, timing): remind them it is all configurable in \`pointery.config.json\` - trigger, theme, closed launcher, position, animation, suggestions, allowActions, labels, timing, zIndex/width/blur, endpoint, plus per-page \`routes\` overrides (\`node_modules/pointery/schema.json\` lists everything). Apply the change to the config - never hardcode it. If they pick a single-key or Shift+letter trigger, warn them it can affect typing in their app's text fields and suggest a modifier combo like \`cmd+k\`.
 ${AGENTS_END}`;
 
 const SNIPPET = `import { Pointery } from "pointery";
@@ -207,8 +239,8 @@ import "pointery/styles.css";
 // import { createAskHandler, type AskHandlerOptions, type PointeryContext } from "pointery";
 // import context from "@/pointery.context.json";
 // import config from "@/pointery.config.json";
-// const brain = config.brain as Pick<AskHandlerOptions, "retrieve" | "limits" | "cache"> & { llm?: { temperature?: number; maxTokens?: number } };
-// export const POST = createAskHandler(context as PointeryContext, { llm: { url: process.env.POINTERY_LLM_URL ?? "", key: process.env.POINTERY_LLM_KEY ?? "", model: process.env.POINTERY_LLM_MODEL ?? "", temperature: brain.llm?.temperature, maxTokens: brain.llm?.maxTokens }, retrieve: brain.retrieve, limits: brain.limits, cache: brain.cache });`;
+// const brain = config.brain as Pick<AskHandlerOptions, "retrieve" | "limits" | "cache" | "rateLimit"> & { llm?: { temperature?: number; maxTokens?: number } };
+// export const POST = createAskHandler(context as PointeryContext, { llm: { url: process.env.POINTERY_LLM_URL ?? "", key: process.env.POINTERY_LLM_KEY ?? "", model: process.env.POINTERY_LLM_MODEL ?? "", temperature: brain.llm?.temperature, maxTokens: brain.llm?.maxTokens }, retrieve: brain.retrieve, limits: brain.limits, cache: brain.cache, rateLimit: brain.rateLimit });`;
 
 function write(name, data) {
   const p = path.join(cwd, name);
@@ -221,32 +253,124 @@ function write(name, data) {
   console.log(`wrote ${name}`);
 }
 
-// Idempotent AGENTS.md upsert: create, append, or refresh only our block.
-function upsertAgents() {
-  const p = path.join(cwd, "AGENTS.md");
+// Managed files (prompt + AGENTS block) are refreshed on init and by `sync`,
+// which predev/prebuild run automatically after a package update. The user's
+// context/config are never touched here.
+const PKG_VERSION = JSON.parse(fs.readFileSync(new URL("../package.json", import.meta.url), "utf8")).version;
+const STATE_FILE = ".pointery/state.json";
+const DEPENDABOT_FILE = ".github/dependabot.yml";
+const DEPENDABOT_ENTRY = '  - package-ecosystem: "npm"\n    directory: "/"\n    schedule:\n      interval: "weekly"\n    groups:\n      pointery:\n        patterns:\n          - "pointery"';
+const sha = (s) => createHash("sha256").update(s).digest("hex");
+
+function readState(dir) {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(dir, STATE_FILE), "utf8"));
+  } catch {
+    return null;
+  }
+}
+
+function readPkgJson(dir) {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(dir, "package.json"), "utf8"));
+  } catch {
+    return null;
+  }
+}
+
+function upsertAgentsBlock(dir, quiet) {
+  const p = path.join(dir, "AGENTS.md");
   const existing = fs.existsSync(p) ? fs.readFileSync(p, "utf8") : "";
+  let next;
   if (existing.includes(AGENTS_START) && existing.includes(AGENTS_END)) {
-    if (!force) {
-      console.log("skip  AGENTS.md (pointery block present)");
-      return;
+    next = existing.replace(new RegExp(`${AGENTS_START}[\\s\\S]*?${AGENTS_END}`), () => AGENTS_BLOCK);
+    if (!next.endsWith("\n")) next += "\n";
+  } else {
+    const sep = existing === "" ? "" : existing.endsWith("\n") ? "\n" : "\n\n";
+    next = existing + sep + AGENTS_BLOCK + "\n";
+  }
+  if (next !== existing) fs.writeFileSync(p, next);
+  if (!quiet && next !== existing) console.log("synced  AGENTS.md");
+}
+
+function syncManaged(dir, quiet) {
+  fs.writeFileSync(path.join(dir, "POINTERY_PROMPT.md"), STARTER_PROMPT);
+  upsertAgentsBlock(dir, quiet);
+  const state = {
+    version: PKG_VERSION,
+    files: {
+      "POINTERY_PROMPT.md": sha(STARTER_PROMPT),
+      "AGENTS.md#pointery": sha(AGENTS_BLOCK),
+    },
+  };
+  const statePath = path.join(dir, STATE_FILE);
+  fs.mkdirSync(path.dirname(statePath), { recursive: true });
+  fs.writeFileSync(statePath, JSON.stringify(state, null, 2) + "\n");
+  if (!quiet) {
+    console.log("synced  POINTERY_PROMPT.md");
+    console.log("synced  " + STATE_FILE);
+  }
+}
+
+function addSyncHooks(dir, quiet) {
+  const pkg = readPkgJson(dir);
+  if (!pkg) return;
+  if (!pkg.scripts || typeof pkg.scripts !== "object") pkg.scripts = {};
+  let changed = false;
+  for (const hook of ["predev", "prebuild"]) {
+    if (!pkg.scripts[hook]) {
+      pkg.scripts[hook] = "pointery sync --quiet";
+      changed = true;
+      if (!quiet) console.log("added   package.json script " + hook + " (auto-updates on " + hook.slice(3) + ")");
+    } else if (!String(pkg.scripts[hook]).includes("pointery sync")) {
+      if (!quiet) console.log("skip    package.json " + hook + " already exists - add `pointery sync --quiet` to it for auto-updates");
     }
-    const next = existing.replace(
-      new RegExp(`${AGENTS_START}[\\s\\S]*?${AGENTS_END}`),
-      () => AGENTS_BLOCK
-    );
-    fs.writeFileSync(p, next.endsWith("\n") ? next : next + "\n");
-    console.log("wrote AGENTS.md (pointery block refreshed)");
+  }
+  if (changed) fs.writeFileSync(path.join(dir, "package.json"), JSON.stringify(pkg, null, 2) + "\n");
+}
+
+function ensureDependabot(dir, quiet) {
+  const p = path.join(dir, DEPENDABOT_FILE);
+  if (fs.existsSync(p)) {
+    if (!fs.readFileSync(p, "utf8").includes("pointery") && !quiet) {
+      console.log("note    " + DEPENDABOT_FILE + " exists - add this under updates so npm bumps land automatically:\n" + DEPENDABOT_ENTRY);
+    }
     return;
   }
-  const sep = existing === "" ? "" : existing.endsWith("\n") ? "\n" : "\n\n";
-  fs.writeFileSync(p, existing + sep + AGENTS_BLOCK + "\n");
-  console.log(existing === "" ? "wrote AGENTS.md" : "wrote AGENTS.md (pointery block appended)");
+  fs.mkdirSync(path.dirname(p), { recursive: true });
+  fs.writeFileSync(p, "version: 2\nupdates:\n" + DEPENDABOT_ENTRY + "\n");
+  if (!quiet) console.log("wrote   " + DEPENDABOT_FILE + " (weekly pointery updates)");
+}
+
+function hasSyncHook(dir) {
+  const pkg = readPkgJson(dir);
+  if (!pkg || !pkg.scripts) return false;
+  return [pkg.scripts.predev, pkg.scripts.prebuild].some((s) => typeof s === "string" && s.includes("pointery sync"));
+}
+
+function updateNudge(dir) {
+  if (!fs.existsSync(path.join(dir, "package.json")) || hasSyncHook(dir)) return;
+  const state = readState(dir);
+  if (!state) console.log("note: auto-updates are off - run `npx pointery@latest init` once (keeps your context/config).");
+  else if (state.version !== PKG_VERSION) console.log("note: generated files are at pointery " + state.version + ", package is " + PKG_VERSION + " - run `npx pointery sync` or `npx pointery@latest init`.");
+}
+
+function triggerWarning(trigger) {
+  if (typeof trigger !== "string") return null;
+  const parts = trigger.toLowerCase().split("+").map((s) => s.trim()).filter(Boolean);
+  const key = parts.pop() ?? "";
+  const modifier = parts.some((p) => ["ctrl", "cmd", "meta", "control", "command", "alt", "opt", "option"].includes(p));
+  if (key.length !== 1 || modifier) return null;
+  return `trigger "${trigger}" is a single-key shortcut - it can affect typing if your app has text fields. Prefer a modifier combo like "cmd+k".`;
 }
 
 if (cmd === "config" && args[1] === "--validate") {
   const cfg = readConfig(cwd);
   const errs = validateConfigJson(cfg);
+  const warning = triggerWarning(cfg?.trigger);
   console.log(errs.length ? "config invalid:\n- " + errs.join("\n- ") : "config ok");
+  if (warning) console.log("warning: " + warning);
+  updateNudge(cwd);
   process.exit(errs.length ? 1 : 0);
 }
 
@@ -275,12 +399,15 @@ function ensureDep() {
   if (r.status !== 0) console.log("could not auto-install pointery - run manually: npm i pointery");
 }
 
-if (cmd === "init") {
+if (cmd === "sync") {
+  syncManaged(cwd, args.includes("--quiet"));
+} else if (cmd === "init") {
   ensureDep();
   write("pointery.context.json", STARTER_CONTEXT);
   write("pointery.config.json", STARTER_CONFIG);
-  write("POINTERY_PROMPT.md", STARTER_PROMPT);
-  upsertAgents();
+  syncManaged(cwd, args.includes("--quiet"));
+  addSyncHooks(cwd, args.includes("--quiet"));
+  ensureDependabot(cwd, args.includes("--quiet"));
   console.log("\nNext: paste POINTERY_PROMPT.md into your coding agent to map your UI,");
   console.log("then mount <Pointery/> once in layout.tsx:\n\n" + SNIPPET);
   console.log("\nLauncher shapes: closed.variant = fab (circle, default) | pill (labeled button) | tab (edge tab) | helper (avatar row) | ghost (hint only).");
@@ -328,31 +455,42 @@ if (cmd === "init") {
     // with no rendered anchor (dead targets). Heuristic: static data-pointery
     // literals plus key: "..." literals (covers data-pointery={n.key} tables).
     try {
-      // App Router (app/), Pages Router (pages/), Vite and src/-layout apps (src/).
-      const codeDirs = ["app", "pages", "src"].filter((d) => fs.existsSync(path.join(cwd, d)));
+      // Any app layout: Next app/pages, Vite src/, plain HTML/JS, Vue and Svelte.
+      const skipDirs = new Set(["node_modules", ".git", ".next", ".svelte-kit", ".nuxt", ".output", ".vercel", ".cloudflare", "dist", "build", "out", "coverage", "vendor", "test", "tests", "__tests__", "e2e", ".github"]);
       const codeIds = new Set();
-      const walk = (d) => {
-        for (const f of fs.readdirSync(d, { withFileTypes: true })) {
-          const p = path.join(d, f.name);
-          if (f.isDirectory()) { if (f.name !== "node_modules" && f.name !== ".next") walk(p); continue; }
-          if (!/\.[jt]sx?$/.test(f.name)) continue;
+      let scanned = 0;
+      const walk = (dir) => {
+        for (const f of fs.readdirSync(dir, { withFileTypes: true })) {
+          const p = path.join(dir, f.name);
+          if (f.isDirectory()) {
+            if (skipDirs.has(f.name) || path.relative(cwd, p).replaceAll("\\", "/") === "packages/pointery") continue;
+            walk(p);
+            continue;
+          }
+          if (!/\.(jsx?|tsx?|mjs|cjs|vue|svelte|html)$/.test(f.name)) continue;
+          if (f.name.startsWith("pointery.config.")) continue;
+          scanned++;
           const src = fs.readFileSync(p, "utf8");
           for (const m of src.matchAll(/data-pointery\s*=\s*["']([^"']+)["']/g)) codeIds.add(m[1]);
-          for (const m of src.matchAll(/key\s*:\s*["']([a-z0-9][a-z0-9-]*)["']/g)) codeIds.add(m[1]);
+          // key: "..." only in files that actually wire data-pointery (tables/cards).
+          if (src.includes("data-pointery")) for (const m of src.matchAll(/key\s*:\s*["']([a-z0-9][a-z0-9-]*)["']/g)) codeIds.add(m[1]);
         }
       };
-      if (codeDirs.length) {
-        for (const d of codeDirs) walk(path.join(cwd, d));
-        const where = codeDirs.map((d) => d + "/**").join(", ");
+      walk(cwd);
+      if (scanned > 0) {
         for (const id of codeIds) if (!ids.has(id)) problems.push(`code: data-pointery="${id}" has no entry in pointery.context.json`);
-        for (const id of ids) if (!codeIds.has(id)) problems.push(`entries: "${id}" has no data-pointery in ${where} - stale or conditional anchor`);
+        for (const id of ids) if (!codeIds.has(id)) problems.push(`entries: "${id}" has no data-pointery in your app - stale or conditional anchor`);
       }
     } catch { /* unreadable tree - static checks above still apply */ }
-    for (const e of validateConfigJson(readConfig(cwd))) problems.push("config: " + e);
+    const cfg = readConfig(cwd);
+    for (const e of validateConfigJson(cfg)) problems.push("config: " + e);
+    const warning = triggerWarning(cfg?.trigger);
     console.log(problems.length ? "\ncheck failed:\n- " + problems.join("\n- ") : "\ncheck ok");
+    if (warning) console.log("warning: " + warning);
+    updateNudge(cwd);
     process.exit(problems.length ? 1 : 0);
   }
 } else {
-  console.log("Usage: npx pointery [init] [--force] [--check] [--no-install] | npx pointery config --validate");
+  console.log("Usage: npx pointery [init] [--force] [--check] [--no-install] | npx pointery sync [--quiet] | npx pointery config --validate");
   process.exit(cmd ? 1 : 0);
 }

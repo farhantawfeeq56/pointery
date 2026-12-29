@@ -102,7 +102,7 @@ const ON_ACTION = `// run real side-effects for allowlisted actions
 />;`;
 
 const THEME = `<Pointery
-  trigger="shift+a"
+  trigger="cmd+k"
   theme={{ primary: "#235789", radius: 14 }}
   position="bottom"
   suggestions={["Where is export?", "How do I invite a teammate?"]}
@@ -112,9 +112,9 @@ const CHECKS = `npx pointery --check
 npx pointery config --validate`;
 
 const ERRORS: [string, string][] = [
-  ["LLM_NOT_CONFIGURED", "Set POINTERY_LLM_URL + KEY + MODEL in .env.local, restart."],
   ["LLM_UNAUTHORIZED", "Key invalid or no model access — check the provider dashboard, rotate the key."],
   ["LLM_RATE_LIMITED", "Quota hit — wait, retry, check your plan."],
+  ["RATE_LIMITED", "Too many questions — wait for Retry-After, or raise brain.rateLimit."],
   ["LLM_UPSTREAM_ERROR", "Provider 5xx — check provider status, retry."],
   ["LLM_REQUEST_FAILED", "Server can't reach the endpoint — check URL, egress, DNS."],
   ["ASK_UNREACHABLE", "/api/ask down or offline — check the route is mounted."],
@@ -123,7 +123,7 @@ const ERRORS: [string, string][] = [
 ];
 
 const PROPS: [string, string, string][] = [
-  ["trigger", '"shift+a"', "Palette shortcut. Cmd/Ctrl+K always works too."],
+  ["trigger", '"cmd+k"', "Palette shortcut. Cmd/Ctrl treated the same. Single-key/Shift+letter triggers can affect typing in app fields."],
   ["theme", "{ primary, radius }", "Brand color + corner radius. CSS vars --pointery-* go further."],
   ["position / animation", "top · slide", "top | center | bottom · fade | slide | scale | none."],
   ["suggestions", "built-in 5", "Buttons shown before typing. Make them real questions from your map."],
@@ -221,7 +221,7 @@ export default function DocsPage() {
                 </tbody>
               </table>
             </div>
-            <p className="mt-3 text-[13px] text-black/50">Never overwrites without <span className="font-mono">--force</span>.</p>
+            <p className="mt-3 text-[13px] text-black/50">Your map and config are never overwritten without <span className="font-mono">--force</span>. The prompt and AGENTS block refresh from the installed package via <span className="font-mono">pointery sync</span> (run automatically by <span className="font-mono">predev</span>/<span className="font-mono">prebuild</span>).</p>
           </section>
 
           <section id="wire" data-pointery="docs-wire" className={`${card} scroll-mt-24`}>
@@ -236,7 +236,7 @@ export default function DocsPage() {
               <li>OpenAI-compatible is the default wire (OpenAI, OpenRouter, Ollama…).</li>
               <li>Native Anthropic <span className="font-mono">…/v1/messages</span> and Gemini <span className="font-mono">…:generateContent</span> URLs are auto-detected — same three fields.</li>
               <li>Copy the model id verbatim from your provider dashboard. OpenAI defaults to <span className="font-mono">gpt-4o-mini</span> when unset; every other provider needs it.</li>
-              <li>Restart dev after editing <span className="font-mono">.env.local</span>. Without all three, <span className="font-mono">/api/ask</span> fails closed (503) instead of guessing.</li>
+              <li>Restart dev after editing <span className="font-mono">.env.local</span>. Without all three, <span className="font-mono">/api/ask</span> stays keyword-only: local matches still work, misses return no match.</li>
             </ul>
           </section>
 
