@@ -305,7 +305,9 @@
       "aliases": [
         "invite a teammate"
       ],
-      "guide": "invite-teammate"
+      "spot": "invite-button",
+      "go": "/demo/contacts",
+      "hint": "Invite teammate"
     }
   ]
 }

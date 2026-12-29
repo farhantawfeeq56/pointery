@@ -118,8 +118,8 @@ export default function PointerySettingsPage() {
         <span className={`rounded-full px-3 py-1 font-medium ${askOk ? "py-ok" : "py-idle"}`}>
           /api/ask {askOk == null ? "…" : askOk ? "reachable ✓" : "unreachable"}
         </span>
-        <span className={`rounded-full px-3 py-1 font-medium ${llm?.configured ? "py-ok" : "py-err"}`}>
-          {llm == null ? "brain …" : llm.configured ? `LLM → ${llm.host || "env"}${llm.model ? ` / ${llm.model}` : ""} ✓` : "LLM required - missing key/url/model"}
+        <span className={`rounded-full px-3 py-1 font-medium ${llm?.configured ? "py-ok" : "py-idle"}`}>
+          {llm == null ? "brain …" : llm.configured ? `LLM → ${llm.host || "env"}${llm.model ? ` / ${llm.model}` : ""} ✓` : "keyword-only - no LLM key/url/model"}
         </span>
         {counts && <span className="py-subtle rounded-full px-3 py-1 font-medium">{counts}</span>}
         <span className={`rounded-full px-3 py-1 font-medium ${errors.length === 0 ? "py-ok" : "py-err"}`}>
@@ -128,8 +128,8 @@ export default function PointerySettingsPage() {
       </div>
       {llm && !llm.configured && (
           <div data-pointery="pointery-settings-brain" className="text-xs">
-              <p className="font-medium" style={{ color: "var(--color-error)" }}>Brain setup needed</p>
-              <p className="mt-1 text-zinc-500">Add all three to <code className="font-mono">.env.local</code> together, then restart. Without all three, /api/ask fails closed (503).</p>
+              <p className="font-medium text-zinc-700">Keyword-only mode</p>
+              <p className="mt-1 text-zinc-500">Keyword search works without a key. Add all three to <code className="font-mono">.env.local</code> together, then restart, to enable LLM answers, paraphrase and row filters.</p>
               <pre className="py-code mt-2 overflow-x-auto rounded-lg p-3 font-mono text-xs leading-5">{ENV_SNIPPET}</pre>
             </div>
       )}

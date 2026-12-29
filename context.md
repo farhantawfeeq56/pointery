@@ -1218,3 +1218,58 @@ Issue #28: Pointery UI outside the Next App Router. Decision: the next target is
 - Non-goals: Vue/Svelte/Angular; a second map-maker prompt (README tells non-Next users how to adapt it).
 - Docs: package README "Without the Next.js App Router" (React Router, Pages Router, Express wrapper for `createAskHandler`); root README "Frameworks".
 - Verified: `npm test` (new `test/react-entry.test.mjs`: no `next/*` in the `pointery/react` import graph, SSR render without an app router, `--check` finds `src/` anchors), lint, build; harness browser check: "how do I invite a teammate" soft-navigates to `/demo/contacts` with the guide open.
+
+## Pass 169 (feat/v1.2.0, 2026-12-28)
+Default shortcut + single-key trigger safety.
+
+- `packages/pointery/src/PointeryUI.tsx` - default trigger `shift+a` → `cmd+k`. `triggerMatches` now requires Shift for `shift+<letter>` (was skipped for single-char triggers), and ignores single-key shortcuts while typing in `INPUT`/`TEXTAREA`/`SELECT`/contenteditable (including the palette input). Dev-only console warning when a single-key/Shift+letter trigger is configured.
+- Default/example/docs updated to `cmd+k`: `types.ts`, `bin/pointery.js` starter config, `schema.json`, both READMEs, harness `/docs`, `AGENTS.md` + sync block, `POINTERY_PROMPT.md` (and embedded CLI copy).
+- `bin/pointery.js` - `config --validate` and `--check` print a non-fatal warning for single-key/Shift+letter triggers suggesting a modifier combo.
+- `test/trigger.test.mjs` (new) - trigger matching, field-typing guard, default trigger render; `test/prompt-sync.test.mjs` normalizes CRLF for Windows checkouts.
+- Verified: `npm test` (31 pass), `npm run lint`, `npm run build`; CLI warning check with a temp `shift+a` config. Browser not checked.
+
+## Pass 170 (feat/v1.2.0, 2026-12-30)
+Config interview before any config write.
+
+- `POINTERY_PROMPT.md` + embedded `STARTER_PROMPT` in `packages/pointery/bin/pointery.js` - new step 5: the agent lists every configurable knob in `pointery.config.json` with a proposed value for the app, asks the user item by item, and writes only approved values (ask again on re-runs only when changing a value). Old first-run copy step (suggestions/labels/launcher variant) folded into it; check is now step 6, brain step 7; wiring section points theme at the approved values. Rule line adds "ask before writing `pointery.config.json`".
+- Verified: `node --test test/prompt-sync.test.mjs` passes (both copies match).
+- Refined step 5 per knob: `trigger` always asked; theme/copy/timing proposed from the app's own design system + voice; closed launcher explained before the 5 shapes; position/animation = recommend global vs per-page `routes`; scope (`hiddenRoutes`/`routes`/`allowActions`) inferred from code then confirmed, asked directly if not inferable; `brain`/zIndex/paletteWidth/overlayBlur/endpoint left to agent defaults.
+
+## Pass 171 (feat/v1.2.0, 2026-12-28)
+Keyword search works without an API key.
+
+- `packages/pointery/src/server.ts` - removed the fail-closed 503 when `llm.url`/`key`/`model` is missing. The handler now runs keyword resolution first and only calls the LLM when all three are configured; without them local hits answer and misses return `{}`.
+- `packages/pointery/src/types.ts`, both READMEs, `AGENTS.md`, `POINTERY_PROMPT.md` + embedded CLI copy, harness `/docs`, `/pointery` status and landing FAQ updated to describe optional LLM / keyword-only mode. Removed `LLM_NOT_CONFIGURED` from the docs error table.
+- `test/handler.test.mjs` (new) - local hit without LLM config, unmatched query returns 200 `{}` instead of 503, partial config stays keyword-only.
+- Verified: `npm test` (34 pass), `npm run lint`. Browser not checked.
+
+## Pass 172 (feat/v1.2.0, 2026-12-28)
+Rate limit on `/api/ask`.
+
+- `packages/pointery/src/server.ts` - in-memory per-handler fixed-window limiter in `createAskHandler` (default 60 requests / 60s per client IP from `X-Forwarded-For` first hop, `X-Real-IP`, `CF-Connecting-IP`, else a shared `local` bucket). Over the limit returns `429` JSON `{ error: "RATE_LIMITED", answer }` with `Retry-After`. Expired buckets are swept when the map exceeds 1000 entries. Disable with `rateLimit: false`.
+- `packages/pointery/src/types.ts`, `schema.json`, `src/validate.ts` - `brain.rateLimit: { windowMs?, max? } | false` option, schema `anyOf` allowing `false`, validator rejects unknown keys/non-positive numbers.
+- `app/api/ask/route.ts`, `pointery.config.json` - harness reads `brain.rateLimit` and sets 60/60000 explicitly.
+- `POINTERY_PROMPT.md` + embedded CLI `STARTER_PROMPT` - step 5 now always asks the user for `brain.rateLimit` (max per minute or off, propose 60), instead of leaving it to agent defaults; wiring section passes `rateLimit`. Starter config in `bin/pointery.js` includes `rateLimit`.
+- Docs: both READMEs, harness `/docs` error table (`RATE_LIMITED`), package README handler note.
+- `test/handler.test.mjs` - 429/Retry-After per-IP bucket test and disabled-limiter test.
+- Verified: `npm test` (38 pass), `npm run lint`. Browser not checked.
+
+## Pass 173 (feat/v1.2.0, 2026-12-28)
+Framework-free UI entry: Vue, Svelte, Angular and plain JS.
+
+- `packages/pointery/src/ui-core.ts` (new) - React-free shared config resolution, theme vars, labels/trigger helpers, `pulse`, `actionSubject`; `PointeryUI.tsx` now imports and re-exports them (no behavior change for React).
+- `packages/pointery/src/vanilla.ts` (new) - `createPointery(options)` returns `{ open, close, update, destroy }`; imperative DOM build of the same palette, suggestions, toast, guide, confirm/action, launcher variants, route overrides, hidden routes, theme vars and keyboard shortcut. Exports the same resolver/validate/types surface as `pointery/react`; no React/Next imports.
+- `packages/pointery/package.json` - `./vanilla` export; React/ReactDOM peers marked optional so non-React installs do not pull React; vanilla/Vue/Svelte keywords.
+- `packages/pointery/bin/pointery.js` - `--check` scans the whole app (excluding build/vendor/test dirs) for JS/TS, JSX/TSX, Vue, Svelte and HTML anchors; `key: "..."` IDs only read from files that use `data-pointery`; skips when no source files exist (fresh init).
+- Docs: package README plain-JS/CDN/Vue/Svelte/Angular usage and `hiddenRoutes` note; root README frameworks paragraph.
+- Tests: `test/react-entry.test.mjs` checks vanilla export, optional peers, no React import, SSR error; `test/init-install.test.mjs` covers HTML/Vue/Svelte `--check` pass and unmapped-anchor failure.
+- Verified: `npm run kit:build`, `npm test` (40 pass), `pointery --check`; browser smoke test of vanilla palette open/filter/Enter, navigate/pulse/toast, guide next/done. Not checked: installing Vue/Svelte/Angular apps.
+
+## Pass 174 (feat/v1.2.0, 2026-12-29)
+Auto-updates for existing installs.
+
+- `packages/pointery/bin/pointery.js` - new `sync` command: refreshes managed files (`POINTERY_PROMPT.md` + `AGENTS.md` block) from the installed package, writes `.pointery/state.json` (package version + managed-file hashes), never touches `pointery.context.json` / `pointery.config.json`. `init` now runs it, adds `predev`/`prebuild`: `pointery sync --quiet` (skips + notes existing scripts), creates grouped `.github/dependabot.yml` when absent (notes snippet when present), and `config --validate` nudges installs without sync hooks or with stale state version.
+- `AGENTS.md` block header now says `npx pointery sync` refreshes it (matches embedded block).
+- Docs: both READMEs (auto-update wiring + Updating section) and harness `/docs`.
+- `test/sync.test.mjs` (new) - init wiring (hooks/dependabot/state), existing script + dependabot preserved, sync refreshes managed files only, old-install migration keeps context/config, nudge on missing hooks/drift.
+- Verified: `node --test test/sync.test.mjs` (6 pass), full `npm test`, `npm run lint`.

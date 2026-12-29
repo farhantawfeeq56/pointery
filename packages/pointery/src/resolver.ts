@@ -229,9 +229,14 @@ export function resolveQuery(query: string, context: PointeryContext, page?: str
     if (s > bestActionScore) { bestActionScore = s; bestAction = a; }
   }
 
-  // "where …" wants a place; "how/walk/guide …" wants steps.
+  // "where …" wants a place; "how …" is the same: pulse the control.
+  // A flow only becomes a guide for explicit walkthrough wording or 2+ action steps.
   const wantsEntry = /^(where|show me|take me|go to|find|open)/.test(q);
-  const wantsGuide = /^(how|walk|guide|steps|tutorial)/.test(q) || bestFlowScore >= 12;
+  const wantsSteps = /^(walk|guide|steps|tutorial)/.test(q);
+  const actionSteps = bestFlow
+    ? bestFlow.steps.map((id) => byId(entries, id)).filter((e): e is PointeryEntry => Boolean(e)).filter((e) => e.type !== "nav")
+    : [];
+  const wantsGuide = wantsSteps || (bestFlowScore >= 12 && actionSteps.length >= 2);
   if (wantsEntry && bestEntry && bestEntryScore >= MIN_ENTRY_SCORE) {
     return { spot: bestEntry.id, go: bestEntry.page, hint: bestEntry.label };
   }
@@ -244,6 +249,11 @@ export function resolveQuery(query: string, context: PointeryContext, page?: str
     const guide = buildGuide(bestFlow, entries);
     const first = guide.steps[0];
     return { guide, spot: first?.spot, go: first?.go, hint: guide.title };
+  }
+  // Flow with a single action step (rest is nav): pulse the control itself.
+  if (bestFlow && !wantsSteps && actionSteps.length === 1 && bestFlowScore >= Math.max(6, bestEntryScore - 4)) {
+    const target = actionSteps[0];
+    return { spot: target.id, go: target.page, hint: bestFlow.title };
   }
   if (bestAction && bestActionScore >= 12 && bestActionScore >= bestEntryScore) {
     const anchor = (bestAction.at ? byId(entries, bestAction.at) : undefined) ?? bestEntry;

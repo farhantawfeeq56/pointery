@@ -136,7 +136,7 @@ export function validateConfig(cfg: unknown): string[] {
     if (!brain || typeof brain !== "object" || Array.isArray(brain)) errors.push("brain must be an object");
     else {
       const b = brain as Record<string, unknown>;
-      for (const k of Object.keys(b)) if (!["retrieve", "limits", "cache", "llm"].includes(k)) errors.push(`brain: unknown key "${k}"`);
+      for (const k of Object.keys(b)) if (!["retrieve", "limits", "cache", "llm", "rateLimit"].includes(k)) errors.push(`brain: unknown key "${k}"`);
       numObj("brain.retrieve", []);
       const sub = (sk: string, fields: string[]) => {
         const v = b[sk];
@@ -151,6 +151,18 @@ export function validateConfig(cfg: unknown): string[] {
       sub("limits", ["queryMax", "planMax"]);
       sub("cache", ["ttlMs", "max"]);
       sub("llm", ["temperature", "maxTokens"]);
+      if (b.rateLimit !== undefined && b.rateLimit !== false) {
+        sub("rateLimit", ["windowMs", "max"]);
+        const rl = b.rateLimit;
+        if (rl && typeof rl === "object" && !Array.isArray(rl)) {
+          for (const k of Object.keys(rl)) if (!["windowMs", "max"].includes(k)) errors.push(`brain.rateLimit: unknown key "${k}"`);
+          const rlo = rl as Record<string, unknown>;
+          for (const f of ["windowMs", "max"]) {
+            const n = rlo[f];
+            if (typeof n === "number" && n <= 0) errors.push(`brain.rateLimit.${f} must be positive (got ${n})`);
+          }
+        }
+      }
     }
   }
   return errors;

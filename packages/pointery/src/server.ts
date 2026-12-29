@@ -122,15 +122,15 @@ function systemPromptFor(
 
 /**
  * Build a `POST(req)` handler for the consumer's `/api/ask` route.
- * The LLM is required: without `opts.llm` (`url` + `key` + `model`) every ask
- * fails closed with a 503 + "LLM not configured" answer instead of
- * returning a guessed keyword result. Keyword scoring still runs first
- * (curated `pins[]` before generic scoring, combo clauses before single)
- * to save cost - confident hits return at once - but misses need the model:
- * the top-ranked candidates (described) plus the names of the other entries
- * go as system context in one LLM call to the customer's own endpoint (their key, their cost -
- * nothing comes to us). OpenAI-compatible is the default wire; native
- * Anthropic/Gemini endpoints are auto-detected from the URL host.
+ * Keyword scoring always runs first (curated `pins[]` before generic
+ * scoring, combo clauses before single) and confident hits return at once.
+ * Without `opts.llm` (`url` + `key` + `model`) the handler is keyword-only:
+ * local hits still answer and misses return `{}`. When configured, misses
+ * go to the model: the top-ranked candidates (described) plus the names of
+ * the other entries go as system context in one LLM call to the customer's
+ * own endpoint (their key, their cost - nothing comes to us).
+ * OpenAI-compatible is the default wire; native Anthropic/Gemini endpoints
+ * are auto-detected from the URL host.
  *
  * Local wins `where/how/do` navigation, guides and allowlisted actions
  * (fast, free). The LLM handles only what keywords can't: answers,
@@ -196,15 +196,46 @@ const cacheKey = (q: string, page: string | undefined, allowed?: string[], model
 // Stable support codes: the user-facing sentence rides in `answer`, the code
 // lets support look the cause + fix up in the README table.
 const LLM_ERROR_COPY: Record<string, string> = {
-  LLM_NOT_CONFIGURED: "Something's wrong on our end - setup isn't finished. Report error code LLM_NOT_CONFIGURED to the site owner.",
   LLM_UNAUTHORIZED: "Something's wrong on our end - the helper was refused. Report error code LLM_UNAUTHORIZED to the site owner.",
   LLM_RATE_LIMITED: "The helper is busy - try again in a bit. Error code: LLM_RATE_LIMITED.",
   LLM_UPSTREAM_ERROR: "Something's wrong on our end - the helper failed. Report error code LLM_UPSTREAM_ERROR to the site owner.",
   LLM_REQUEST_FAILED: "Something's wrong on our end - couldn't get an answer. Report error code LLM_REQUEST_FAILED to the site owner.",
 };
 
+/** Client bucket key: proxy headers first (first X-Forwarded-For hop), else a shared fallback. */
+function clientKey(req: Request): string {
+  const xff = req.headers.get("x-forwarded-for");
+  if (xff) return xff.split(",")[0].trim() || "unknown";
+  return req.headers.get("x-real-ip")?.trim() || req.headers.get("cf-connecting-ip")?.trim() || "local";
+}
+
 export function createAskHandler(context: PointeryContext, opts: AskHandlerOptions = {}) {
+  const rl = opts.rateLimit === false ? null : {
+    windowMs: opts.rateLimit?.windowMs ?? 60_000,
+    max: opts.rateLimit?.max ?? 60,
+  };
+  const buckets = new Map<string, { count: number; resetAt: number }>();
   return async function POST(req: Request): Promise<Response> {
+    if (rl && rl.max > 0) {
+      const now = Date.now();
+      if (buckets.size > 1000) {
+        for (const [k, b] of buckets) if (now >= b.resetAt) buckets.delete(k);
+      }
+      const key = clientKey(req);
+      let bucket = buckets.get(key);
+      if (!bucket || now >= bucket.resetAt) {
+        bucket = { count: 0, resetAt: now + rl.windowMs };
+        buckets.set(key, bucket);
+      }
+      bucket.count++;
+      if (bucket.count > rl.max) {
+        const retryAfter = Math.max(1, Math.ceil((bucket.resetAt - now) / 1000));
+        return Response.json(
+          { error: "RATE_LIMITED", answer: "Too many questions - wait a moment and try again. Error code: RATE_LIMITED." },
+          { status: 429, headers: { "retry-after": String(retryAfter) } },
+        );
+      }
+    }
     const body = await req.json().catch(() => ({} as Record<string, unknown>));
     const query = typeof body.query === "string" ? body.query : "";
     const page = typeof body.page === "string" ? body.page : undefined;
@@ -217,15 +248,11 @@ export function createAskHandler(context: PointeryContext, opts: AskHandlerOptio
     // Cap what we forward - long pastes cost tokens without helping retrieval.
     const q = query.trim().slice(0, queryMax);
 
-    // Compulsory brain: fail closed instead of guessing from keywords alone.
-    // URL + key + model are asked for together in `.env.local` (one step, one restart).
-    const llmModel = opts.llm?.model?.trim() || defaultModelFor(opts.llm?.url ?? "");
-    if (!opts.llm?.url || !opts.llm?.key || !llmModel) {
-      return Response.json(
-        { error: "LLM_NOT_CONFIGURED", answer: LLM_ERROR_COPY.LLM_NOT_CONFIGURED },
-        { status: 503 },
-      );
-    }
+    // URL + key + model are asked for together in `.env.local`. Missing any
+    // one means keyword-only mode - local hits still work, misses just return {}.
+    const llm = opts.llm;
+    const llmModel = llm?.model?.trim() || defaultModelFor(llm?.url ?? "");
+    const llmReady = Boolean(llm?.url && llm?.key && llmModel);
 
     // Free combo path: each "and/then" clause resolved locally into a plan.
     const combo = sanitizeResult(resolveCombo(q, context, page, planMax) ?? {}, context, opts.allowActions, planMax);
@@ -243,7 +270,7 @@ export function createAskHandler(context: PointeryContext, opts: AskHandlerOptio
     }
 
     let llmError: string | null = null;
-    if (opts.llm?.url && q) {
+    if (llmReady && llm && q) {
       const key = cacheKey(q, page, opts.allowActions, llmModel, temperature);
       const hit = llmCache.get(key);
       if (cacheTtl > 0 && hit && Date.now() - hit.at < cacheTtl) {
@@ -262,17 +289,18 @@ export function createAskHandler(context: PointeryContext, opts: AskHandlerOptio
         // Same prompt on every wire: map slice as system context, JSON-only reply.
         // OpenAI-compatible is the default; native Anthropic/Gemini bodies are
         // built from the URL host, so hundreds of models work with no extra config.
-        const provider = providerFor(opts.llm.url);
+        const provider = providerFor(llm.url);
         const systemPrompt = systemPromptFor(context, candidates, maxFlows, page);
         const userPrompt = `${q}${page ? ` (current page: ${page})` : ""}`;
+        const llmKey = llm.key ?? "";
         const headers: Record<string, string> = { "content-type": "application/json" };
         if (provider === "anthropic") {
-          headers["x-api-key"] = opts.llm.key;
+          headers["x-api-key"] = llmKey;
           headers["anthropic-version"] = "2023-06-01";
         } else if (provider === "gemini") {
-          headers["x-goog-api-key"] = opts.llm.key;
-        } else if (opts.llm.key) {
-          headers.authorization = `Bearer ${opts.llm.key}`;
+          headers["x-goog-api-key"] = llmKey;
+        } else if (llmKey) {
+          headers.authorization = `Bearer ${llmKey}`;
         }
         // shortcut: Anthropic needs max_tokens; Bearer auth would 401 there, key header above.
         const llmBody: unknown =
@@ -290,7 +318,7 @@ export function createAskHandler(context: PointeryContext, opts: AskHandlerOptio
                   { role: "user", content: userPrompt },
                 ],
               };
-        const r = await fetch(opts.llm.url, {
+        const r = await fetch(llm.url, {
           method: "POST",
           headers,
           body: JSON.stringify(llmBody),
@@ -339,7 +367,7 @@ export function createAskHandler(context: PointeryContext, opts: AskHandlerOptio
 
     const override: PointeryResult | null = opts.guard?.(query, local) ?? null;
     if (override) return Response.json(override);
-    // Local miss + brain failure: say what's wrong (with a support code), not "no match".
+    // Local miss + configured brain failure: say what's wrong (with a support code), not "no match".
     const emptyLocal = !local.spot && !local.go && !local.action && !local.guide && !local.plan && !local.answer;
     if (emptyLocal && llmError) {
       return Response.json({ error: llmError, answer: LLM_ERROR_COPY[llmError] ?? LLM_ERROR_COPY.LLM_REQUEST_FAILED });

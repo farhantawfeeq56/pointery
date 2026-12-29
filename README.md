@@ -2,7 +2,7 @@
 
 [![npm](https://img.shields.io/npm/v/pointery)](https://www.npmjs.com/package/pointery)
 
-Pointery is a drop-in, self-hosted kit for any SaaS. The user presses Shift+A (configurable), types "where is export?" or "how do I invite a teammate?", and Pointery highlights the button, navigates to the right page, and walks them step by step. It can also answer with a short sentence next to what it points at, and run allowlisted actions with confirmation.
+Pointery is a drop-in, self-hosted kit for any SaaS. The user presses Cmd/Ctrl+K (configurable), types "where is export?" or "how do I invite a teammate?", and Pointery highlights the button, navigates to the right page, and walks them step by step. It can also answer with a short sentence next to what it points at, and run allowlisted actions with confirmation.
 
 It is published on npm as [`pointery`](https://www.npmjs.com/package/pointery), public and MIT-licensed.
 
@@ -38,7 +38,19 @@ npx pointery
 One step: `npx pointery` installs the `pointery` package when it is missing
 (skipped with `--no-install`) and writes `pointery.context.json`,
 `pointery.config.json`, `POINTERY_PROMPT.md` and a sync block in `AGENTS.md`.
-`init` is the same command written out (`npx pointery --force` overwrites).
+`init` is the same command written out.
+
+It also wires automatic updates: a grouped `.github/dependabot.yml` (when the
+file is absent) and `predev`/`prebuild` scripts that run `pointery sync`,
+which refreshes `POINTERY_PROMPT.md` and the `AGENTS.md` block from the
+installed package without touching your map or config. `npx pointery --force`
+overwrites the map and config too; `npx pointery sync` refreshes the managed
+files by hand.
+
+**Already installed?** Run `npx pointery@latest init` once on the new version
+to turn on auto-updates - your `pointery.context.json` and
+`pointery.config.json` are kept. After that, let Dependabot bump the package
+and the next dev/build refreshes the generated files for you.
 
 ```tsx
 // app/layout.tsx - mount once, next to {children}
@@ -62,7 +74,7 @@ export const POST = createAskHandler(context as PointeryContext, {
 });
 ```
 
-The LLM settings are required: without them every question returns `LLM_NOT_CONFIGURED`. The model defaults to `gpt-4o-mini` on api.openai.com and must be set for other providers.
+The LLM settings are optional: without them keyword search still answers, and unmatched questions return no match. The model defaults to `gpt-4o-mini` on api.openai.com and must be set for other providers.
 
 ## POINTERY_PROMPT.md - the map-maker
 
@@ -72,15 +84,17 @@ There is one version, written for Next.js. In another React app, tell your agent
 
 ## Frameworks
 
-`<Pointery/>` is React only. `pointery` targets the Next.js App Router and navigates with `next/navigation`. `pointery/react` has no Next dependency and works in any React app (Vite with React Router, the Next Pages Router, Remix): pass your router's navigate function as `navigate` and the current path as `route`. The brain, `createAskHandler`, is a standard `(Request) => Promise<Response>` handler that runs on any Fetch-compatible server. `npx pointery --check` scans `app/`, `pages/` and `src/`. Vue, Svelte and Angular are not supported.
+`<Pointery/>` targets the Next.js App Router and navigates with `next/navigation`. `pointery/react` has no Next dependency and works in any React app (Vite with React Router, the Next Pages Router, Remix): pass your router's navigate function as `navigate` and the current path as `route`. Non-React apps - Vue, Svelte, Angular and plain JavaScript - import `createPointery` from `pointery/vanilla`; it renders the same UI with no React dependency and takes the same options. The brain, `createAskHandler`, is a standard `(Request) => Promise<Response>` handler that runs on any Fetch-compatible server. `npx pointery --check` scans your app's JS/TS, Vue, Svelte and HTML files for anchors.
 
 ## Customization
 
 All through props, with no hosted dashboard:
 
-`<Pointery trigger="shift+a" theme={{ primary, radius, fontFamily }} position animation closed suggestions allowActions labels routes />`
+`<Pointery trigger="cmd+k" theme={{ primary, radius, fontFamily }} position animation closed suggestions allowActions labels routes />`
 
 CSS variables (`--pointery-*`) cover white-labelling. `pointery.config.json` holds the same settings for your app to pass in as props; `node_modules/pointery/schema.json` lists every key, and `npx pointery config --validate` checks the file.
+
+Avoid single-key or Shift+letter triggers like `shift+a` if your app has text fields - they can affect typing. Prefer a modifier combo such as `cmd+k`.
 
 Actions are blocked unless listed in `allowActions`, and ask for confirmation unless the map sets `confirm: false`. Pass `onAction` to run your own logic.
 
@@ -90,9 +104,9 @@ Every failure shows the user a plain sentence plus a stable code. User reports t
 
 | Code | User sees | Support fix |
 |---|---|---|
-| LLM_NOT_CONFIGURED | setup isn't finished | set `POINTERY_LLM_URL` + `POINTERY_LLM_KEY` + `POINTERY_LLM_MODEL` in `.env.local`, restart |
 | LLM_UNAUTHORIZED | the helper was refused | key invalid or no model access - check provider dashboard, rotate key |
 | LLM_RATE_LIMITED | the helper is busy | quota / rate limit - wait, retry, check plan |
+| RATE_LIMITED | too many questions | client hit the `/api/ask` rate limit (default 60 per 60s per IP) - wait for `Retry-After`, raise `brain.rateLimit` |
 | LLM_UPSTREAM_ERROR | the helper failed | provider error - check provider status, URL and model id, retry |
 | LLM_REQUEST_FAILED | couldn't get an answer | server can't reach the LLM endpoint - check URL, egress, DNS |
 | ASK_UNREACHABLE | can't reach the helper | `/api/ask` down or offline - check endpoint mounted, connection |
